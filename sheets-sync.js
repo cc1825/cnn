@@ -9,7 +9,7 @@
  *  · Google Identity Services (https://accounts.google.com/gsi/client) — OAuth 토큰만 받는다
  *  · Drive REST API  — 시트 찾기 (files.list)
  *  · Sheets API       — 시트 만들기 / 탭 만들기 / 표 읽기·쓰기
- *  · 권한: drive.file + spreadsheets
+ *  · 권한: drive.file 하나 (앱이 직접 만든 시트는 이 권한만으로 Sheets API 읽기/쓰기 가능)
  *
  * 시트 모양
  *  · `단어장` 탭 : word | display | pos | mean | note | ex | audio | t0 | t1 | added | status | updatedAt
@@ -24,7 +24,7 @@
   'use strict';
 
   var GOOGLE_CLIENT_ID = '401223802817-8nd69s4dmfpaeod2l6122h41a523ral3.apps.googleusercontent.com';
-  var SCOPE = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets';
+  var SCOPE = 'https://www.googleapis.com/auth/drive.file';
   var GIS_SRC = 'https://accounts.google.com/gsi/client';
   var DRIVE_FILES = 'https://www.googleapis.com/drive/v3/files';
   var SHEETS_API = 'https://sheets.googleapis.com/v4/spreadsheets';

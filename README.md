@@ -130,7 +130,7 @@ index.html  data.js  sheets-sync.js  README.md  .nojekyll
 - **오디오 길이**: 팟캐스트 CDN이 요청마다 엔딩 광고를 동적으로 붙여 전체 길이가 589.7s↔612.5s로 달라집니다.
   뉴스 본문 구간은 두 파일에서 초 단위로 같음을(10–530초 교차상관 0.0s) 확인했으므로 문장 타임스탬프는 그대로 유효하고,
   플레이어의 전체 시간만 실제 음원 길이(10:12 등)로 표시됩니다.
-- **Google 시트 동기화**: Client ID는 다국어 놀이터와 같은 것을 쓰고(`cc1825.github.io` 승인됨), 권한은 `drive.file` + `spreadsheets`입니다.
+- **Google 시트 동기화**: Client ID는 다국어 놀이터와 같은 것을 쓰고(`cc1825.github.io` 승인됨), 권한은 `drive.file` 하나만 요청합니다(앱이 직접 만든 스프레드시트는 `drive.file`만으로 Sheets API 읽기/쓰기가 됩니다 — 추가 인증 요구를 피하려고 `spreadsheets` 스코프를 뺐습니다).
   실제 로그인은 승인된 출처에서만 되므로 로컬 `127.0.0.1` 테스트에서는 가짜 GIS·API 응답으로 흐름만 검증했습니다.
   OAuth 동의 화면이 '테스트' 상태면 등록한 테스트 사용자만 로그인됩니다.
 - **에피소드 추가하기**: `build/transcript.py`에 새 날짜 대본을 넣고 `python3 build/align.py && python3 build/make_data.py`로
