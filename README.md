@@ -7,20 +7,20 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 
 ## 에피소드 (실제 소스)
 
-`data.js`의 `window.EPISODES`에 **최신순 2편**이 들어 있습니다.
+`data.js`의 `window.EPISODES`에 **최신순 3편**이 들어 있습니다.
 
-| 항목 | 2026-12-07 (최신) | 2026-12-04 (직전) |
-|---|---|---|
-| 프로그램 | CNN 5 Things (CNN Podcasts) | 〃 |
-| 에피소드 | **Musk’s Mega-Merger Talks Fall Through** | **The US Lost 6,000 Jobs in November. What Happened?** |
-| 발행 | 2026-12-07 (월) 22:24 UTC | 2026-12-04 (금) 17:07 UTC |
-| 길이 | 9분 49초 (589.3s, ffprobe) | 7분 49초 (469.6s, ffprobe) |
-| 진행 | Afoma DK (게스트: John Fritze, David Goldman / 인터뷰 녹음: Chris McCatton 외) | David Rind (게스트: Rana Foroohar, Claire Sebastian / 인터뷰 녹음: Trump) |
-| 구성 | 6섹션·67문장·203청크 | 6섹션·57문장·141청크 |
-| 오디오 | `…traffic.megaphone.fm/WMHY4615456001.mp3` | `…traffic.megaphone.fm/WMHY6003992776.mp3` |
-| 폴백 오디오 | `https://dcs-cached.megaphone.fm/WMHY4615456001.mp3` | `https://dcs-cached.megaphone.fm/WMHY6003992776.mp3` |
-| 원본 페이지 | https://www.cnn.com/audio/podcasts/5-things/episodes/5d56c8a2-b04d-11f0-a7a7-d368d3494ea3 | https://www.cnn.com/audio/podcasts/5-things/episodes/a88e6a32-b04d-11f0-b754-b7a1a78b6b2c |
-| RSS | https://feeds.megaphone.fm/WMHY2007701094 | 〃 |
+| 항목 | 2026-12-08 (최신) | 2026-12-07 | 2026-12-04 |
+|---|---|---|---|
+| 프로그램 | CNN 5 Things (CNN Podcasts) | 〃 | 〃 |
+| 에피소드 | **AOC Sets Her Sights on the Senate** | **Musk’s Mega-Merger Talks Fall Through** | **The US Lost 6,000 Jobs in November. What Happened?** |
+| 발행 | 2026-12-08 (화) 16:44 UTC | 2026-12-07 (월) 22:24 UTC | 2026-12-04 (금) 17:07 UTC |
+| 길이 | 8분 45초 (524.9s, 브라우저 수신본) | 9분 49초 (589.3s, ffprobe) | 7분 49초 (469.6s, ffprobe) |
+| 진행 | David Rind (게스트: David Goldman / 인터뷰 녹음: Ocasio-Cortez, Zelensky) | Afoma DK (게스트: John Fritze, David Goldman / 인터뷰 녹음: Chris McCatton 외) | David Rind (게스트: Rana Foroohar, Claire Sebastian / 인터뷰 녹음: Trump) |
+| 구성 | 6섹션·58문장·159청크 | 6섹션·67문장·203청크 | 6섹션·57문장·141청크 |
+| 오디오 | `…traffic.megaphone.fm/WMHY5536284173.mp3` | `…traffic.megaphone.fm/WMHY4615456001.mp3` | `…traffic.megaphone.fm/WMHY6003992776.mp3` |
+| 폴백 오디오 | `https://dcs-cached.megaphone.fm/WMHY5536284173.mp3` | `https://dcs-cached.megaphone.fm/WMHY4615456001.mp3` | `https://dcs-cached.megaphone.fm/WMHY6003992776.mp3` |
+| 원본 페이지 | https://www.cnn.com/audio/podcasts/5-things/episodes/aoc-sets-her-sights-on-the-senate-1 | https://www.cnn.com/audio/podcasts/5-things/episodes/5d56c8a2-b04d-11f0-a7a7-d368d3494ea3 | https://www.cnn.com/audio/podcasts/5-things/episodes/a88e6a32-b04d-11f0-b754-b7a1a78b6b2c |
+| RSS | https://feeds.megaphone.fm/WMHY2007701094 | 〃 | 〃 |
 
 오디오 URL은 리다이렉트되지만 **`Accept-Ranges: bytes` + `Access-Control-Allow-Origin: *`** 로 응답해
 `<audio>` 로드·`duration`·구간 `seek` 가 모두 브라우저에서 그대로 동작합니다(프록시 불필요).
@@ -31,10 +31,11 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 2. 실제 MP3를 받아 **faster-whisper(small.en)로 단어 단위 타임스탬프**를 뽑고, 작성한 문장을
    ASR 단어열에 정렬(difflib)해 **문장별 start/end 초**를 계산했습니다.
 3. 청크(의미 덩어리)별 시각은 문장 구간 안에서 글자 길이 비례로 배분합니다(±0.3초 수준).
-4. 광고는 대본에서 제외했습니다. 실제 오디오에는 프리롤(0:00–0:32), 중간 광고(5:06–5:39),
-   엔딩 광고(8:45–)가 들어 있어 앱이 이를 표시하고 건너뛸 수 있게 했습니다.
+4. 광고는 대본에서 제외했습니다. 실제 오디오에는 프리롤, 중간 광고, 엔딩 광고가 들어 있어 앱이 이를 표시하고 건너뛸 수 있게 했습니다.
+5. **광고는 받는 클라이언트마다 다르게 삽입됩니다.** 같은 URL이라도 `curl` 기본 UA로 받으면 광고가 붙은 파일(예: 12-08은 10,908,735바이트 · 프리롤 31.5초), 브라우저 UA로 받으면 광고가 다른/없는 파일(10,566,011바이트 · 프리롤 없음)이 옵니다. 그래서 타임스탬프는 **브라우저가 실제로 받는 파일**을 브라우저 UA로 내려받아 만들고, 라이브 검증에서 `<audio>`가 받은 바이트 수·`duration`·SHA-256이 그 파일과 같은지 확인합니다.
 
 전체 대본은 에피소드마다 **6개 섹션**(오프닝 00 + 뉴스 01–05)입니다.
+- 2026-12-08: 58문장 — 오카시오-코르테스의 상원 출마 선언, 마이크로소프트의 AI 금지 경고(데이비드 골드먼), 트럼프의 셧다운 위협에 대한 젤렌스키의 답, 벨기에 하렌 교도소 탈옥, 마라이어 캐리의 슈퍼볼 애국가.
 - 2026-12-07: 67문장 — 대법원 부모 권리, 테슬라–스페이스X 합병, 샌안토니오 ICE 총격, 브루클린 지하철 살인 사건, MH370 재수색.
 - 2026-12-04: 57문장 — 11월 고용보고서(라나 포루하르), 존 볼턴 선고, 트럼프의 젠슨 황 발언, 러시아 사로프 연구소 사고(클레어 세바스티안), 중국 휴머노이드 로봇 윤리 규칙.
 
@@ -42,16 +43,17 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 
 ```
 index.html        앱 전체 (화면·플레이어·단어장 로직이 한 파일 안에) + PWA 메타·manifest 링크
-data.js           에피소드 아카이브 — window.EPISODES = [ … ] (최신순 2편 · 6섹션 67/57문장 · 914단어 사전)
+data.js           에피소드 아카이브 — window.EPISODES = [ … ] (최신순 3편 · 6섹션 58/67/57문장 · 1,207단어 사전)
 manifest.webmanifest  홈 화면 앱 설정 (이름 데일리 모닝 CNN · standalone · 테마 #CC0000)
 icon-180.png · icon-192.png · icon-512.png   앱 아이콘 (CNN 톤 빨강 #CC0000 + 흰색 CNN 레터링)
 sheets-sync.js    내 단어장 ↔ Google 시트 동기화 (GitHub Pages 판 전용, 미니앱에는 없음)
 build/            콘텐츠 소스와 생성 스크립트 (저장소에는 올리지 않음)
   transcript.py   〃 2026-12-07 대본·청크·한국어 직독직해 원본
   transcript_1204.py  2026-12-04 대본·청크·한국어 직독직해 원본
-  words_a_l.py, words_m_z.py, words_1204.py   단어 사전(품사·뜻·문맥)
+  transcript_1208.py  2026-12-08 대본·청크·한국어 직독직해 원본
+  words_a_l.py, words_m_z.py, words_1204.py, words_1208.py   단어 사전(품사·뜻·문맥)
   align.py, align_ep.py   ASR 단어열 정렬 → aligned*.json (align_ep은 모듈·파일 인자)
-  make_data.py, make_data2.py   data.js 생성 (사전 누락 검사 포함 · EPISODES 배열)
+  make_data.py, make_data2.py, make_data3.py   data.js 생성 (사전 누락 검사 포함 · EPISODES 배열)
   asr_small.json, asr_1204.json   ASR 단어 타임스탬프
   asr_ep1204.py   whisper(단어 단위) ASR 실행 스크립트
   sync_miniapp.py data.js·index.html → 미니앱 판(외부 링크·Google 시트 블록 제거, 오디오 episode.mp3)
