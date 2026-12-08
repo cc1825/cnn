@@ -1,0 +1,138 @@
+# CNN 5 Things — 오늘의 다섯 가지 (영어공부 웹앱)
+
+CNN 팟캐스트 **5 Things**의 실제 최신 에피소드 오디오와 전체 대본으로 만든 영어 학습 웹앱입니다.
+종이 신문 에디토리얼 톤(크림색 지면 · 홍색 번호 · Bodoni/Hahmlet)을 그대로 쓰고, 문장마다 실제 앵커 목소리로
+구간 재생되고, 청크 단위로 영·한이 같은 색으로 켜지고, 모든 단어를 탭해 뜻을 보고 단어장에 담을 수 있습니다.
+
+## 에피소드 (실제 소스)
+
+| 항목 | 값 |
+|---|---|
+| 프로그램 | CNN 5 Things (CNN Podcasts) |
+| 에피소드 | **Musk’s Mega-Merger Talks Fall Through** |
+| 발행 | 2026-12-07 (월) |
+| 길이 | 9분 49초 (589.3s, ffprobe 실측) |
+| 진행 | Afoma DK (게스트: John Fritze, David Goldman / 인터뷰 녹음: Chris McCatton 외) |
+| 오디오 | `https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/swap.fm/track/2nzGkisFXQswLYT5s325/traffic.megaphone.fm/WMHY4615456001.mp3` |
+| 폴백 오디오 | `https://dcs-cached.megaphone.fm/WMHY4615456001.mp3` (첫 URL 실패 시 자동 전환) |
+| 원본 페이지 | https://www.cnn.com/audio/podcasts/5-things/episodes/5d56c8a2-b04d-11f0-a7a7-d368d3494ea3 |
+| RSS | https://feeds.megaphone.fm/WMHY2007701094 |
+
+오디오 URL은 리다이렉트되지만 **`Accept-Ranges: bytes` + `Access-Control-Allow-Origin: *`** 로 응답해
+`<audio>` 로드·`duration`·구간 `seek` 가 모두 브라우저에서 그대로 동작합니다(프록시 불필요).
+
+### 대본과 타임스탬프를 만든 방법
+
+1. 공개된 에피소드 대본(팟캐스트 트랜스크립트 아카이브)으로 **문장 내용**을 잡았습니다.
+2. 실제 MP3를 받아 **faster-whisper(small.en)로 단어 단위 타임스탬프**를 뽑고, 작성한 문장을
+   ASR 단어열에 정렬(difflib)해 **문장별 start/end 초**를 계산했습니다.
+3. 청크(의미 덩어리)별 시각은 문장 구간 안에서 글자 길이 비례로 배분합니다(±0.3초 수준).
+4. 광고는 대본에서 제외했습니다. 실제 오디오에는 프리롤(0:00–0:32), 중간 광고(5:06–5:39),
+   엔딩 광고(8:45–)가 들어 있어 앱이 이를 표시하고 건너뛸 수 있게 했습니다.
+
+전체 대본은 **67문장 / 6개 섹션**(오프닝 00 + 뉴스 01–05): 대법원 부모 권리, 테슬라–스페이스X 합병,
+샌안토니오 ICE 총격, 브루클린 지하철 살인 사건, MH370 재수색.
+
+## 파일
+
+```
+index.html        앱 전체 (화면·플레이어·단어장 로직이 한 파일 안에)
+data.js           에피소드 아카이브 — window.EPISODES = [ … ] (최신순, 6섹션·67문장·573단어 사전)
+sheets-sync.js    내 단어장 ↔ Google 시트 동기화 (GitHub Pages 판 전용, 미니앱에는 없음)
+build/            콘텐츠 소스와 생성 스크립트 (저장소에는 올리지 않음)
+  transcript.py   대본·청크·한국어 직독직해 원본 (여기를 고치면 data.js 재생성)
+  words_a_l.py, words_m_z.py   단어 사전(품사·뜻·문맥)
+  align.py        ASR 단어열 정렬 → aligned.json
+  make_data.py    data.js 생성 (사전 누락 검사 포함 · EPISODES 배열)
+  sync_miniapp.py data.js·index.html → 미니앱 판(외부 링크·Google 시트 블록 제거, 오디오 episode.mp3)
+  asr_small.json  ASR 단어 타임스탬프
+test_mobile.py    Playwright 390×844 검증 (날짜 화살표·미니 에피소드 전환·단어장 오디오 포함)
+test_desktop.py   Playwright 1280×800 검증
+test_sheets.py    Playwright Google 시트 동기화 검증 (가짜 GIS·Drive·Sheets 응답)
+test_miniapp.py   미니앱 판 검증 (외부 요청 0 · episode.mp3 재생·구간 이동)
+shot-home.png / shot-study.png / shot-vocab.png   모바일 스크린샷
+shot-desktop-home.png / shot-desktop-study.png    데스크톱 스크린샷
+```
+
+미니앱 판은 `../cnn-daily-miniapp/`(index.html · data.js · episode.mp3)에 있고, `python3 build/sync_miniapp.py`로 다시 만든다.
+
+## 로컬 실행
+
+```bash
+cd work/cnn-5things-app
+python3 -m http.server 8099
+# http://127.0.0.1:8099/index.html
+```
+
+빌드 도구·번들러가 없는 정적 파일이므로 서버 없이 `index.html`을 열어도 대부분 동작합니다
+(오디오는 외부 URL, 단어장은 localStorage).
+
+## 배포 (GitHub Pages)
+
+**라이브: https://cc1825.github.io/cnn/** — `cc1825/cnn` 저장소 `main` 브랜치 루트, GitHub Pages(main · `/`).
+
+저장소에는 정적 프로덕션 파일만 올립니다.
+
+```
+index.html  data.js  sheets-sync.js  README.md  .nojekyll
+```
+
+`build/`·테스트 스크립트·스크린샷은 저장소에 넣지 않습니다(로컬 작업 폴더에만 있음).
+빌드 명령이 없는 정적 사이트라 푸시하면 그대로 서빙되고, `main`에 푸시할 때마다 자동으로 다시 배포됩니다.
+
+## 기능
+
+- **에피소드 아카이브 (날짜 탐색)**: 마스트헤드 날짜 양옆의 `◀` `▶` 세모 버튼으로 지난/다음 날짜 에피소드로 넘어갑니다.
+  에피소드가 하나뿐이면 두 버튼이 흐리게(disabled) 보이고, 여러 개면 없는 쪽만 잠깁니다.
+  `data.js`의 `window.EPISODES` 배열(최신순)에 객체를 더하면 그대로 늘어납니다. 지난 날짜의 `들은 토픽`은 따로 기록됩니다.
+- **미니 플레이어(하단 고정)**: 재생/일시정지, −5초/+5초, 배속 0.8x·1.0x·1.2x, 진행바(클릭 seek), 현재/전체 시간.
+  첫 재생 시 프리롤 광고(0:32)는 자동으로 건너뜁니다. 마지막 위치는 기기에 저장돼 이어 듣습니다.
+- **문장별 `▶ 듣기`**: 해당 문장 시작 지점으로 이동해 재생하고 문장 끝에서 자동 정지.
+  재생 중인 문장은 종이색 음영과 붉은 번호로 표시되고, 청크가 시간에 따라 차례로 켜집니다.
+- **청크 1:1 색 연동**: 영어 청크 막대(▍)와 한국어 청크가 같은 팔레트(8색)를 쓰고, 어느 쪽을 눌러도
+  양쪽이 동시에 켜집니다. 한국어 청크에는 옅은 색 밑줄이 늘 깔려 있어 짝이 바로 보입니다.
+  재생이 문장을 지나가거나 멈추면 그 문장의 자동 하이라이트는 꺼지고, 일시정지 상태에서 직접 탭한 청크만 남습니다.
+- **모든 단어 탭 → 뜻풀이 시트**: 573개 고유 단어 전부에 품사·한국어 뜻·문맥 설명. 예문은 그 단어가 나온 문장.
+  사전에 없는 표기가 0건임을 테스트로 확인합니다(`window.__dictMiss` 비어 있음).
+- **내 단어장(localStorage)**: 카드 오른쪽 위에 수집 날짜(`2026.12.08`), `공부 중`/`외움` 필터와 개수,
+  `외웠어요 ✓`/`다시 공부`, 삭제, `뜻 가리기` 플래시카드 토글(카드를 누르면 열림), 예문 포함.
+  단어를 담을 때 그 에피소드의 음원(`audio`)과 문장 구간(`t0`,`t1`)을 함께 저장하므로, 다른 날짜를 보다가도
+  `▶ 문장 듣기`를 누르면 그 단어가 나온 원 방송 구간이 재생됩니다(다른 음원이면 `<audio>`의 `src`를 바꿔 재생).
+- **Google 시트 동기화 (선택)**: `내 단어장` 위 `Google 시트 연결` 버튼 → Google 로그인 → 내 드라이브에
+  `CNN 5 Things 단어장` 스프레드시트를 찾거나 만들어 단어를 표로 저장합니다.
+  단어 추가·`외웠어요/다시 공부`·삭제 때 잠시 뒤 자동으로 병합·저장되고, 다른 기기에서 로그인하면 시트의 단어를 받아
+  이 기기 단어장과 합칩니다(같은 단어는 `updatedAt`이 새 쪽, 지운 단어는 `_deleted` 탭의 표시로 되살아나지 않음).
+  표 열: `word·display·pos·mean·note·ex·audio·t0·t1·added·status·updatedAt`. 수동 `지금 동기화`·`시트 열기`·`연결 해제` 제공.
+- **광고 안내**: 04번 토픽 상단에 중간 광고 구간(5:06–5:39)과 `광고 건너뛰기 →` 버튼.
+
+## 검증 결과 (Playwright, 최종 실행 ALL PASS)
+
+390×844 모바일 · 1280×800 데스크톱 · 390×844 미니앱 판 · Google 시트 동기화(가짜 응답):
+
+- `NEWS IN FIVE, LEARNED IN ENGLISH` 줄이 DOM·화면 어디에도 없음
+- 날짜 양옆 `◀` `▶` 버튼: 390/1280 모두 날짜와 겹침·넘침 없이 같은 줄에 놓이고, 에피소드 1개일 때 둘 다 disabled
+- 에피소드 2개(테스트로 하루 더 주입)일 때 `◀`로 날짜·음원·`0/6` 진행이 함께 바뀌고 `▶`로 복귀
+- 실제 MP3 `<audio>` readyState 4, 재생·구간 이동 정상, 배속 0.8/1.0/1.2 전환 정상
+- 문장 `▶ 듣기` → 해당 초로 seek(±2s) 후 재생, 문장 끝 자동 정지
+- 청크 클릭 시 영어/한국어 동일 인덱스 활성, 한국어 청크 클릭도 영어 청크를 켬
+- 재생 중인 문장만 자동 하이라이트되고, 다음 문장으로 넘어가거나 문장이 끝나 멈추면 사라짐(일시정지 중 직접 탭한 청크는 유지)
+- 6개 토픽 전환 + 총 67문장, 모든 단어 뜻 조회 성공(미해결 0)
+- 단어장: 담기 → `ep`·`audio`·`t0`·`t1` 저장 → `2026.12.08` 표시 → `외움` 이동/복귀 → 필터 → 뜻 가리기/열기 → 새로고침 후 유지
+- 단어장 `▶ 문장 듣기`: 같은 에피소드면 기존 `<audio>`로, 다른 날짜를 보는 중이면 `src`를 그 에피소드 음원으로 바꿔 `t0~t1` 재생
+- Google 시트: 연결 → `CNN 5 Things 단어장` 생성(`단어장` 탭 + 숨김 `_deleted` 탭, 머리글 12열) → 단어 추가·`외움` 전환·다른 기기 단어 끌어오기·삭제(행 제거 + tombstone)까지 시트 값으로 확인
+- 미니앱 판: 외부 요청 0건, `episode.mp3`(589.7s) 재생·구간 이동 정상, Google 시트 UI 없음
+- 콘솔 에러 0건, 가로 넘침 0(`scrollWidth == innerWidth`)
+
+## 메모
+
+- 대본은 학습 목적의 개인 사용을 전제로 앱 안에만 담았습니다. 외부 공개 배포 시 CNN 대본 인용 범위를 확인하세요.
+- 고유명사 표기는 음성 기준(예: Isaguirre Cardoza, Liang Jie Tai, Chris McCatton)이며, 공식 표기와 다를 수 있습니다.
+- **오디오 길이**: 팟캐스트 CDN이 요청마다 엔딩 광고를 동적으로 붙여 전체 길이가 589.7s↔612.5s로 달라집니다.
+  뉴스 본문 구간은 두 파일에서 초 단위로 같음을(10–530초 교차상관 0.0s) 확인했으므로 문장 타임스탬프는 그대로 유효하고,
+  플레이어의 전체 시간만 실제 음원 길이(10:12 등)로 표시됩니다.
+- **Google 시트 동기화**: Client ID는 다국어 놀이터와 같은 것을 쓰고(`cc1825.github.io` 승인됨), 권한은 `drive.file` + `spreadsheets`입니다.
+  실제 로그인은 승인된 출처에서만 되므로 로컬 `127.0.0.1` 테스트에서는 가짜 GIS·API 응답으로 흐름만 검증했습니다.
+  OAuth 동의 화면이 '테스트' 상태면 등록한 테스트 사용자만 로그인됩니다.
+- **에피소드 추가하기**: `build/transcript.py`에 새 날짜 대본을 넣고 `python3 build/align.py && python3 build/make_data.py`로
+  `data.js`를 다시 만든 뒤, 새 에피소드 객체를 `EPISODES` 맨 앞에 두고 `python3 build/sync_miniapp.py`로 미니앱 판을 갱신합니다.
+- 콘텐츠를 고칠 때: `build/transcript.py` 수정 → `python3 build/align.py && python3 build/make_data.py`.
