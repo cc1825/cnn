@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="데일리 모닝 CNN">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f3ea">
-<meta name="description" content="CNN 5 Things 2026-12-07 실제 방송으로 배우는 영어 — 문장별 구간 재생, 청크별 영·한 색 연동, 573단어 사전과 내 단어장.">
-<meta property="og:title" content="CNN 5 Things — 오늘의 다섯 가지">
+<meta name="description" content="CNN 5 Things 실제 방송으로 배우는 영어 — 문장별 구간 재생, 청크별 영·한 색 연동, 모든 단어 뜻풀이와 내 단어장.">
+<meta property="og:title" content="데일리 모닝 CNN — 오늘의 다섯 가지">
 <meta property="og:description" content="실제 CNN 팟캐스트 오디오와 전체 대본으로 배우는 영어 학습 앱">
-<title>CNN 5 Things — 오늘의 다섯 가지</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f6f3ea'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%238e2419' text-anchor='middle'%3E5%3C/text%3E%3C/svg%3E">
+<title>데일리 모닝 CNN</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hahmlet:wght@300..800&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
@@ -644,7 +650,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     $('#epMeta').textContent = '· ' + lenText(D.duration) + (EPLIST.length > 1 ? ' · ' + (curEp+1) + ' / ' + EPLIST.length : '');
     $('#epSub').textContent = D.episodeKo || '';
     $('#srcLine').textContent = '원본: ' + D.show + ' 「' + D.episode + '」 (' + D.dateKo + ') · 광고 구간은 빼고 뉴스 대본만 실었습니다';
-    document.title = 'CNN 5 Things — ' + fmtDate(D.date) + ' · 오늘의 다섯 가지';
+    document.title = '데일리 모닝 CNN — ' + fmtDate(D.date) + ' · 오늘의 다섯 가지';
     updateNav();
     updatePlayerTitle();
   }
