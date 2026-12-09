@@ -788,7 +788,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
       var b = document.createElement('span'); b.className = 'dot' + (sn[s.no] ? ' on' : ''); dots.appendChild(b);
     });
     var n = D.sections.filter(function(s){ return sn[s.no]; }).length;
-    $('#cntRead').innerHTML = n + '<i>/' + D.sections.length + '</i>';    $('#cntWord').innerHTML = vocab.length + '<i>개</i>';
+    var epWords = vocab.filter(function(v){ return v.ep === D.date; }).length;
+    $('#cntRead').innerHTML = n + '<i>/' + D.sections.length + '</i>';    $('#cntWord').innerHTML = epWords + '<i>개</i>';
     $('#endline').innerHTML = '오늘의 다섯 가지 · <b>' + n + '/' + D.sections.length + '</b> 들음';
     var badge = $('#tabBadge');
     badge.textContent = vocab.length;
