@@ -57,6 +57,7 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 ```
 index.html        앱 전체 (화면·플레이어·단어장 로직이 한 파일 안에) + PWA 메타·manifest 링크
 data.js           에피소드 아카이브 — window.EPISODES = [ … ] (최신순 3편 · 6섹션 58/67/57문장 · 1,207단어 사전)
+ipa.js            앱 사전 단어 1,153개의 발음기호(IPA) 표 — 네트워크 없이 단어장 카드에 표시 (open-dict-data/ipa-dict en_US, MIT)
 speak.js          편별 '말해 보기' — 토론 질문 5개 + 영어 문장·해석 (window.CNN5_SPEAK[날짜])
 manifest.webmanifest  홈 화면 앱 설정 (이름 데일리 모닝 CNN · standalone · 테마 #CC0000)
 icon-180.png · icon-192.png · icon-512.png   앱 아이콘 (CNN 톤 빨강 #CC0000 + 흰색 CNN 레터링)
@@ -110,7 +111,7 @@ python3 -m http.server 8099
 저장소에는 정적 프로덕션 파일만 올립니다.
 
 ```
-index.html  data.js  speak.js  sheets-sync.js  manifest.webmanifest  icon-180.png  icon-192.png  icon-512.png  README.md  .nojekyll
+index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  icon-180.png  icon-192.png  icon-512.png  README.md  .nojekyll
 ```
 
 `build/`·테스트 스크립트·스크린샷은 저장소에 넣지 않습니다(로컬 작업 폴더에만 있음).
@@ -148,7 +149,7 @@ index.html  data.js  speak.js  sheets-sync.js  manifest.webmanifest  icon-180.pn
 - **모든 단어 탭 → 뜻풀이 시트**: 두 에피소드의 고유 단어 **914개**(12-07: 573 · 12-04에서 341개 추가) 전부에 품사·한국어 뜻·문맥 설명. 예문은 그 단어가 나온 문장.
   사전에 없는 표기가 0건임을 빌드 검사와 테스트로 확인합니다(`window.__dictMiss` 비어 있음).
 - **내 단어장(localStorage)**: 카드 맨 윗줄이 **단어 + 발음기호(IPA)**, 오른쪽에 **`▶ 발음`**(기기 TTS, en-US)이 있습니다. 품사 배지(`n.`/`v.` …)는 한글 뜻 앞으로 옮겼습니다.
-  발음기호는 단어를 담을 때 dictionaryapi.dev(무료·키 불필요)에서 한 번만 받아 저장하고, 받지 못한 단어는 그 칸만 생략합니다. 예전에 담아 둔 단어도 화면을 열면 조용히 채웁니다.
+  발음기호는 `ipa.js` 표(앱 사전 단어 1,153개, open-dict-data/ipa-dict)에서 네트워크 없이 바로 붙습니다. 표에 없는 고유명사·숫자만 dictionaryapi.dev 에 한 번 물어보고, 그것도 없으면 그 칸만 생략합니다.
   `공부 중`/`외움` 필터와 개수, `외웠어요 ✓`/`다시 공부`, 삭제, `뜻 가리기` 플래시카드 토글(카드를 누르면 열림), 예문 포함.
   단어를 담을 때 그 에피소드의 음원(`audio`)과 문장 구간(`t0`,`t1`)을 함께 저장하므로, 다른 날짜를 보다가도
   `▶ 문장 듣기`를 누르면 그 단어가 나온 원 방송 구간이 재생됩니다(다른 음원이면 `<audio>`의 `src`를 바꿔 재생).
@@ -179,7 +180,7 @@ index.html  data.js  speak.js  sheets-sync.js  manifest.webmanifest  icon-180.pn
 
 ## 검증 결과 — 2026-12-09 저녁 요청 5건 (로컬 · Playwright)
 
-- **내 단어장**: 날짜를 빼고 그 자리에 `▶ 발음`(기기 TTS, en-US). 단어와 품사 배지 사이에 IPA, 품사 배지는 한글 뜻 앞으로. IPA 를 받지 못한 단어는 그 칸만 생략. 예전에 담은 단어도 화면을 열면 조용히 채웁니다. 담기 경로로 `declaring` 을 담아 `/dɪˈklɛəɹɪŋ/` 이 저장되는 것 확인.
+- **내 단어장**: 날짜를 빼고 그 자리에 `▶ 발음`(기기 TTS, en-US). 단어와 품사 배지 사이에 IPA, 품사 배지는 한글 뜻 앞으로. IPA 는 `ipa.js` 표에서 즉시(네트워크 없이), 표에 없는 단어만 사전 API 로 보충. 담기 경로로 `declaring` 을 담아 `/dɪˈklɛəɹɪŋ/` 이 붙는 것 확인.
 - **진입 0초**: 이전 재생 위치(`cnn5.things.pos.v2.*`=250)를 남겨 두고 새로 열어도 슬라이더 0:00. 광고 감지가 끝난 뒤에도 0초 유지(감지가 멈춘 슬라이더를 옮기지 않음).
 - **토픽 진입 위치**: 03 → 236.17초(그 토픽 첫 문장의 실제 음원 시각), 04 → 336.52초(중간 광고 뒤). 슬라이더 ▶ 로 03.01 이 236.17에서 시작(1.6초 뒤 237.68). iOS Safari 시크 흉내(`CNN_IOS=1`)에서도 동일.
 - **광고 시점 저장**: 두 번째 진입에 `AD.status='cache'`, 지문 감지 없음(`AD.detail==null`), 프리롤 30.24·중간 33.68 즉시 적용. 길이를 999로 바꿔 둔 저장값은 쓰지 않고 다시 잼. `↻` → 재감지 + 같은 본문 위치 유지 + 안내 토스트.
