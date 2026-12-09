@@ -1171,7 +1171,9 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
    'he she they we you i his her their our your my me us them him not no do does did have has had will would can could should ' +
    'may might must than then there here what which who whom whose when where why how all any some more most other another such ' +
    'only also just very much many about after before again against between during into over under out off own same too up ' +
-   's t re ve ll d m oh um uh yeah ok okay right now well says said say told').split(' ').forEach(function(w){ STOPW[w] = 1; });
+   's t re ve ll d m oh um uh yeah ok okay right now well says said say told really actually basically '
+   + 'thing things something anything nothing someone everyone everybody people going gonna wanna want wanted know think thought '
+   + 'according around still even back way lot much many first last next good great big new old right sure ').split(' ').forEach(function(w){ STOPW[w] = 1; });
 
   function shortMean(m){
     var s = String(m || '').replace(/^\([^)]*\)\s*/, '').split(/[,;·]/)[0].trim();
