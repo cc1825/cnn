@@ -9,20 +9,20 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 
 ## 에피소드 (실제 소스)
 
-`data.js`의 `window.EPISODES`에 **최신순 3편**이 들어 있습니다.
+`data.js`의 `window.EPISODES`에 **최신순 4편**이 들어 있습니다.
 
-| 항목 | 2026-12-08 (최신) | 2026-12-07 | 2026-12-04 |
-|---|---|---|---|
-| 프로그램 | CNN 5 Things (CNN Podcasts) | 〃 | 〃 |
-| 에피소드 | **AOC Sets Her Sights on the Senate** | **Musk’s Mega-Merger Talks Fall Through** | **The US Lost 6,000 Jobs in November. What Happened?** |
-| 발행 | 2026-12-08 (화) 16:44 UTC | 2026-12-07 (월) 22:24 UTC | 2026-12-04 (금) 17:07 UTC |
-| 길이 | 8분 38초 (518.1s, 브라우저 수신본) | 9분 50초 (590.1s) | 7분 48초 (468.2s) |
-| 진행 | David Rind (게스트: David Goldman / 인터뷰 녹음: Ocasio-Cortez, Zelensky) | Afoma DK (게스트: John Fritze, David Goldman / 인터뷰 녹음: Chris McCatton 외) | David Rind (게스트: Rana Foroohar, Claire Sebastian / 인터뷰 녹음: Trump) |
-| 구성 | 6섹션·58문장·159청크 | 6섹션·67문장·203청크 | 6섹션·57문장·141청크 |
-| 오디오 | `…traffic.megaphone.fm/WMHY5536284173.mp3` | `…traffic.megaphone.fm/WMHY4615456001.mp3` | `…traffic.megaphone.fm/WMHY6003992776.mp3` |
-| 폴백 오디오 | `https://dcs-cached.megaphone.fm/WMHY5536284173.mp3` | `https://dcs-cached.megaphone.fm/WMHY4615456001.mp3` | `https://dcs-cached.megaphone.fm/WMHY6003992776.mp3` |
-| 원본 페이지 | https://www.cnn.com/audio/podcasts/5-things/episodes/aoc-sets-her-sights-on-the-senate-1 | https://www.cnn.com/audio/podcasts/5-things/episodes/5d56c8a2-b04d-11f0-a7a7-d368d3494ea3 | https://www.cnn.com/audio/podcasts/5-things/episodes/a88e6a32-b04d-11f0-b754-b7a1a78b6b2c |
-| RSS | https://feeds.megaphone.fm/WMHY2007701094 | 〃 | 〃 |
+| 항목 | 2026-12-09 (최신) | 2026-12-08 | 2026-12-07 | 2026-12-04 |
+|---|---|---|---|---|
+| 프로그램 | CNN 5 Things (CNN Podcasts) | 〃 | 〃 | 〃 |
+| 에피소드 | **Trump Turns Up His Fed Pressure Campaign** | **AOC Sets Her Sights on the Senate** | **Musk’s Mega-Merger Talks Fall Through** | **The US Lost 6,000 Jobs in November. What Happened?** |
+| 발행 | 2026-12-09 (수) 16:45 UTC | 2026-12-08 (화) 16:44 UTC | 2026-12-07 (월) 22:24 UTC | 2026-12-04 (금) 17:07 UTC |
+| 길이 | 7분 47초 (466.9s, 브라우저 수신본) | 8분 38초 (518.1s) | 9분 50초 (590.1s) | 7분 48초 (468.2s) |
+| 진행 | David Rind (게스트: Matt Egan / 인터뷰 녹음: Isobel Yeung·Nika) | David Rind (게스트: David Goldman / 인터뷰 녹음: Ocasio-Cortez, Zelensky) | Afoma DK (게스트: John Fritze, David Goldman / 인터뷰 녹음: Chris McCatton 외) | David Rind (게스트: Rana Foroohar, Claire Sebastian / 인터뷰 녹음: Trump) |
+| 구성 | 6섹션·52문장·155청크 | 6섹션·58문장·159청크 | 6섹션·67문장·203청크 | 6섹션·57문장·141청크 |
+| 오디오 | `…traffic.megaphone.fm/WMHY5452073106.mp3` | `…traffic.megaphone.fm/WMHY5536284173.mp3` | `…traffic.megaphone.fm/WMHY4615456001.mp3` | `…traffic.megaphone.fm/WMHY6003992776.mp3` |
+| 폴백 오디오 | `https://dcs-cached.megaphone.fm/WMHY5452073106.mp3` | `https://dcs-cached.megaphone.fm/WMHY5536284173.mp3` | `https://dcs-cached.megaphone.fm/WMHY4615456001.mp3` | `https://dcs-cached.megaphone.fm/WMHY6003992776.mp3` |
+| 원본 페이지 | https://www.cnn.com/audio/podcasts/5-things/episodes/a95bb514-b04d-11f0-b754-2bd800709688 | https://www.cnn.com/audio/podcasts/5-things/episodes/aoc-sets-her-sights-on-the-senate-1 | https://www.cnn.com/audio/podcasts/5-things/episodes/5d56c8a2-b04d-11f0-a7a7-d368d3494ea3 | https://www.cnn.com/audio/podcasts/5-things/episodes/a88e6a32-b04d-11f0-b754-b7a1a78b6b2c |
+| RSS | https://feeds.megaphone.fm/WMHY2007701094 | 〃 | 〃 | 〃 |
 
 오디오 URL은 리다이렉트되지만 **`Accept-Ranges: bytes` + `Access-Control-Allow-Origin: *`** 로 응답해
 `<audio>` 로드·`duration`·구간 `seek` 가 모두 브라우저에서 그대로 동작합니다(프록시 불필요).
@@ -41,13 +41,14 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 1. 공개된 에피소드 대본(팟캐스트 트랜스크립트 아카이브)으로 **문장 내용**을 잡았습니다.
 2. 실제 MP3를 받아 **faster-whisper(small.en)로 단어 단위 타임스탬프**를 뽑고, 작성한 문장을
    ASR 단어열에 정렬(difflib)해 **문장별 start/end 초**를 계산했습니다.
-3. **문장 시작은 발화 시작 0.30초 앞**으로 잡습니다(직전 문장과 겹치지 않게, 붙어 있는 문장은 직전 문장의 끝을 살짝 당겨 자리를 만듭니다 — 플레이어가 `end+0.3`초에서 멈추므로 직전 문장 꼬리는 그대로 들립니다). 세 편 모두 0.28~0.30초 여유임을 `score_starts.py`로 확인했습니다.
+3. **문장 시작은 발화 시작 0.30초 앞**으로 잡습니다(직전 문장과 겹치지 않게, 붙어 있는 문장은 직전 문장의 끝을 살짝 당겨 자리를 만듭니다 — 플레이어가 `end+0.3`초에서 멈추므로 직전 문장 꼬리는 그대로 들립니다). 네 편 모두 0.28~0.30초 여유임을 `score_starts.py`로 확인했습니다.
    VAD를 켠 whisper는 첫 단어를 100~250ms 늦게 잡는 일이 있어 그대로 쓰면 `▶ 듣기`에서 첫 음절이 잘립니다. 이 규칙은 `build/align_ep3.py` 안에 있습니다.
 4. 청크(의미 덩어리)별 시각은 문장 구간 안에서 글자 길이 비례로 배분합니다(±0.3초 수준).
 5. 광고는 대본에서 제외하고, 기준 음원의 광고 경계를 `preBase`·`midBase`·`midAt`·`midAfterSec` 로만 남겼습니다. 앱이 기기별 실제 광고 길이를 찾아 자동으로 건너뜁니다.
-6. **광고는 받는 클라이언트마다 다르게 삽입됩니다.** 그래서 타임스탬프는 기준 음원(브라우저 UA로 받은 파일)에서 만들고, 앱이 실행 중에 그 기기가 받은 음원에서 지문을 찾아 보정합니다. 기준 음원과 다른 변형이 와도 본문 위치는 지문으로 정확히 잡힙니다(2026-12-09 실측: 세 회차 모두 0.05초 이내).
+6. **광고는 받는 클라이언트마다 다르게 삽입됩니다.** 그래서 타임스탬프는 기준 음원(브라우저 UA로 받은 파일)에서 만들고, 앱이 실행 중에 그 기기가 받은 음원에서 지문을 찾아 보정합니다. 기준 음원과 다른 변형이 와도 본문 위치는 지문으로 정확히 잡힙니다(2026-12-10 실측: 네 회차 모두 0.03초 이내).
 
 전체 대본은 에피소드마다 **6개 섹션**(오프닝 00 + 뉴스 01–05)입니다.
+- 2026-12-09: 52문장 — 트럼프 보좌관 내털리 하프가 연준 이사들에게 보낸 금리 인하 요구 이메일(맷 이건 해설), 대법원의 ‘제3국 추방’ 구두변론(이저벨 영·니카 인터뷰), 독감도 코로나도 아닌 ‘미스터리 바이러스’, 가디 에이젠코트의 네타냐후 총리 자리 도전, 리야드 왕국타워에 대한 후티 공격.
 - 2026-12-08: 58문장 — 오카시오-코르테스의 상원 출마 선언, 마이크로소프트의 AI 금지 경고(데이비드 골드먼), 트럼프의 셧다운 위협에 대한 젤렌스키의 답, 벨기에 하렌 교도소 탈옥, 마라이어 캐리의 슈퍼볼 애국가.
 - 2026-12-07: 67문장 — 대법원 부모 권리, 테슬라–스페이스X 합병, 샌안토니오 ICE 총격, 브루클린 지하철 살인 사건, MH370 재수색.
 - 2026-12-04: 57문장 — 11월 고용보고서(라나 포루하르), 존 볼턴 선고, 트럼프의 젠슨 황 발언, 러시아 사로프 연구소 사고(클레어 세바스티안), 중국 휴머노이드 로봇 윤리 규칙.
@@ -56,8 +57,8 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 
 ```
 index.html        앱 전체 (화면·플레이어·단어장 로직이 한 파일 안에) + PWA 메타·manifest 링크
-data.js           에피소드 아카이브 — window.EPISODES = [ … ] (최신순 3편 · 6섹션 58/67/57문장 · 1,207단어 사전)
-ipa.js            앱 사전 단어 1,153개의 발음기호(IPA) 표 — 네트워크 없이 단어장 카드에 표시 (open-dict-data/ipa-dict en_US, MIT)
+data.js           에피소드 아카이브 — window.EPISODES = [ … ] (최신순 4편 · 6섹션 52/58/67/57문장 · 1,463단어 사전)
+ipa.js            앱 사전 단어 1,400개의 발음기호(IPA) 표 — 네트워크 없이 단어장 카드에 표시 (open-dict-data/ipa-dict en_US, MIT)
 speak.js          편별 '말해 보기' — 토론 질문 5개 + 영어 문장·해석 (window.CNN5_SPEAK[날짜])
 manifest.webmanifest  홈 화면 앱 설정 (이름 데일리 모닝 CNN · standalone · 테마 #CC0000)
 icon-180.png · icon-192.png · icon-512.png   앱 아이콘 (CNN 톤 빨강 #CC0000 + 흰색 CNN 레터링)
@@ -66,7 +67,8 @@ build/            콘텐츠 소스와 생성 스크립트 (저장소에는 올�
   transcript.py   〃 2026-12-07 대본·청크·한국어 직독직해 원본
   transcript_1204.py  2026-12-04 대본·청크·한국어 직독직해 원본
   transcript_1208.py  2026-12-08 대본·청크·한국어 직독직해 원본
-  words_a_l.py, words_m_z.py, words_1204.py, words_1208.py   단어 사전(품사·뜻·문맥)
+  transcript_1209.py  2026-12-09 대본·청크·한국어 직독직해 원본
+  words_a_l.py, words_m_z.py, words_1204.py, words_1208.py, words_1209.py   단어 사전(품사·뜻·문맥)
   align.py, align_ep.py   ASR 단어열 정렬 → aligned*.json (align_ep은 모듈·파일 인자)
   make_data.py, make_data2.py, make_data3.py   data.js 생성 (사전 누락 검사 포함 · EPISODES 배열)
   asr_small.json, asr_1204.json   ASR 단어 타임스탬프
@@ -120,7 +122,7 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
 ## 기능
 
 - **에피소드 아카이브 (날짜 탐색)**: 마스트헤드 날짜 양옆의 `◀` `▶` 세모 버튼으로 지난/다음 날짜 에피소드로 넘어갑니다.
-  현재 **2편**(2026-12-07 최신 · 2026-12-04 직전)이 들어 있어 첫 화면은 `◀`만 켜지고, 직전 에피소드에서는 `▶`만 켜집니다.
+  현재 **4편**(2026-12-09 최신 · 12-08 · 12-07 · 12-04)이 들어 있어 첫 화면은 `◀`만 켜지고, 가장 오래된 회차에서는 `▶`만 켜집니다.
   날짜·부제·토픽·음원(`src`)이 한 번에 바뀌고 `2 / 2` 위치가 표시됩니다. `data.js`의 `window.EPISODES` 배열(최신순)에 객체를 더하면 그대로 늘어납니다. 지난 날짜의 `들은 토픽`은 따로 기록됩니다.
 - **홈 화면 앱(PWA)**: `manifest.webmanifest`(이름/짧은 이름 **데일리 모닝 CNN**, `standalone`, `start_url: ./`, 테마 `#CC0000`, 배경 `#faf7f2`)와
   `apple-mobile-web-app-*` 메타·`apple-touch-icon`·PNG 아이콘(180/192/512)으로 홈 화면에 추가해 앱처럼 열립니다. 아이콘은 CNN 톤의 빨강(#CC0000) 바탕에 흰 CNN 레터링입니다.
@@ -146,10 +148,10 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
 - **청크 1:1 색 연동**: 영어 청크 막대(▍)와 한국어 청크가 같은 팔레트(8색)를 쓰고, 어느 쪽을 눌러도
   양쪽이 동시에 켜집니다. 한국어 청크에는 옅은 색 밑줄이 늘 깔려 있어 짝이 바로 보입니다.
   재생이 문장을 지나가거나 멈추면 그 문장의 자동 하이라이트는 꺼지고, 일시정지 상태에서 직접 탭한 청크만 남습니다.
-- **모든 단어 탭 → 뜻풀이 시트**: 두 에피소드의 고유 단어 **914개**(12-07: 573 · 12-04에서 341개 추가) 전부에 품사·한국어 뜻·문맥 설명. 예문은 그 단어가 나온 문장.
+- **모든 단어 탭 → 뜻풀이 시트**: 네 에피소드의 고유 단어 **1,463개**(12-09에서 256개 추가) 전부에 품사·한국어 뜻·문맥 설명. 예문은 그 단어가 나온 문장.
   사전에 없는 표기가 0건임을 빌드 검사와 테스트로 확인합니다(`window.__dictMiss` 비어 있음).
 - **내 단어장(localStorage)**: 카드 맨 윗줄이 **단어 + 발음기호(IPA)**, 오른쪽에 **`▶ 발음`**(기기 TTS, en-US)이 있습니다. 품사 배지(`n.`/`v.` …)는 한글 뜻 앞으로 옮겼습니다.
-  발음기호는 `ipa.js` 표(앱 사전 단어 1,153개, open-dict-data/ipa-dict)에서 네트워크 없이 바로 붙습니다. 표에 없는 고유명사·숫자만 dictionaryapi.dev 에 한 번 물어보고, 그것도 없으면 그 칸만 생략합니다.
+  발음기호는 `ipa.js` 표(앱 사전 단어 1,400개, open-dict-data/ipa-dict)에서 네트워크 없이 바로 붙습니다. 표에 없는 고유명사·숫자만 dictionaryapi.dev 에 한 번 물어보고, 그것도 없으면 그 칸만 생략합니다.
   `공부 중`/`외움` 필터와 개수, `외웠어요 ✓`/`다시 공부`, 삭제, `뜻 가리기` 플래시카드 토글(카드를 누르면 열림), 예문 포함.
   단어를 담을 때 그 에피소드의 음원(`audio`)과 문장 구간(`t0`,`t1`)을 함께 저장하므로, 다른 날짜를 보다가도
   `▶ 문장 듣기`를 누르면 그 단어가 나온 원 방송 구간이 재생됩니다(다른 음원이면 `<audio>`의 `src`를 바꿔 재생).
@@ -184,7 +186,7 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
 - **진입 0초**: 이전 재생 위치(`cnn5.things.pos.v2.*`=250)를 남겨 두고 새로 열어도 슬라이더 0:00. 광고 감지가 끝난 뒤에도 0초 유지(감지가 멈춘 슬라이더를 옮기지 않음).
 - **토픽 진입 위치**: 03 → 236.17초(그 토픽 첫 문장의 실제 음원 시각), 04 → 336.52초(중간 광고 뒤). 슬라이더 ▶ 로 03.01 이 236.17에서 시작(1.6초 뒤 237.68). iOS Safari 시크 흉내(`CNN_IOS=1`)에서도 동일.
 - **광고 시점 저장**: 두 번째 진입에 `AD.status='cache'`, 지문 감지 없음(`AD.detail==null`), 프리롤 30.24·중간 33.68 즉시 적용. 길이를 999로 바꿔 둔 저장값은 쓰지 않고 다시 잼. `↻` → 재감지 + 같은 본문 위치 유지 + 안내 토스트.
-- **말해 보기**: 세 편 모두 5문항, 문항마다 영어 문장 3개 + 해석, `주제·단어 복사` 버튼 없음.
+- **말해 보기**: 네 편 모두 5문항, 문항마다 영어 문장 3개 + 해석, `주제·단어 복사` 버튼 없음.
 - 콘솔 오류 0(없는 단어 조회의 404 제외), 가로 넘침 0 (390×844 · 1280×800). 테스트: `t_new_features.py`, `t_firstclick.py`(기본 · `CNN_IOS=1` 모두 ALL PASS).
 
 ### 광고가 하루 안에 바뀌는가 (2026-12-09 실측)
@@ -193,12 +195,22 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
 한 번 받은 값을 하루 종일 믿으면 30초까지 어긋나므로, 저장값은 **지금 받은 파일과 같을 때만**(바이트 수·길이 비교) 쓰고 바뀌면 다시 잽니다.
 같은 클라이언트가 연달아 받은 파일은 바이트까지 같았습니다(0–900KB 구간 sha256 동일, 전체 파일 sha256 동일).
 
+## 검증 결과 — 2026-12-09 회차 추가 (커밋 `9b7385d`, 로컬·라이브 · 2026-12-10)
+
+- **본문 정렬**: 4회차 234문장(52·58·67·57) 전수 — 문장 겹침 0건, 1초 이상 어긋남 0건, 중간 광고 구간을 걸치는 문장 0건. 앞머리 여유 0.28~0.30초. 12-09는 `asr_1209`(4분 창·10초 겹침)와 `asr_1209_b`(3분20초 창·8초 겹침) 두 벌로 대조했고, override 2건으로 교정했습니다 — 02.07 `CNN's Isobel Yeung`(정렬이 `talked`에서 시작해 앞 두 단어가 잘리던 것 → 134.62초), 05.02 끝 `people`(→ 348.99초).
+- **12-09 광고 구조**: 프리롤 0.8초 · 중간 광고 61.3초(03 섹션 뒤) · 지문 2개(본문 0초·04 섹션 첫 문장). 기준 음원 466.9초.
+- **기기별 광고 감지(로컬·라이브 동일)**: 12-09 pre 0.8·mid 61.33, 12-08 0.2·61.64, 12-07 1.36·62.13, 12-04 0.92·62.59 — 모두 `status='detected'`·`midKnown=true`, 지문 상관 0.81~0.99.
+- **위치 검증**: 앱이 쓰지 않는 섹션 02·05 지문으로 실제 음원을 다시 재 보니 `realTime()` 예상과 **0.00~0.03초** 차이 — 4회차 × 2지문 = 8개 전부 통과.
+- **동작**: 12-09 00.01 `▶ 듣기` 1.17초(목표 1.00 · 재생 경과분), 04.01 292.45초(목표 292.30), 시작·중간 광고 자동 스킵, 단어장 `▶ 문장 듣기`, 말해보기 5문항, 숙어 15개, 사전 미해결 0건(`window.__dictMiss` 비어 있음), 콘솔 에러 0, 가로 넘침 0.
+- 화자 표기: `DAVID` / `MATT EGAN`(CNN 비즈니스팀) / `ISOBEL YEUNG`(CNN) / `NIKA`(가명 이주민). 육성 3문장(02.08~02.10)은 `clip=true`로 주황 배지.
+- 스크린샷: `live1210-mobile-home.png`, `live1210-mobile-sec01.png`, `live1210-mobile-sec04.png`, `live1210-03-vocab.png`, `live1210-04-speak.png`.
+
 ## 검증 결과 (Playwright, 최종 실행 ALL PASS)
 
 390×844 모바일 · 1280×800 데스크톱 · 390×844 미니앱 판 · Google 시트 동기화(가짜 응답):
 
 - `NEWS IN FIVE, LEARNED IN ENGLISH` 줄이 DOM·화면 어디에도 없음
-- 날짜 양옆 `◀` `▶` 버튼: 390/1280 모두 날짜와 겹침·넘침 없이 같은 줄에 놓이고, 첫 화면(2026-12-07)은 `◀` 활성·`▶` 비활성
+- 날짜 양옆 `◀` `▶` 버튼: 390/1280 모두 날짜와 겹침·넘침 없이 같은 줄에 놓이고, 첫 화면(당시 2편 구성의 2026-12-07)은 `◀` 활성·`▶` 비활성
 - `◀` 클릭 → 날짜·부제·토픽·음원(`WMHY6003992776.mp3`)이 즉시 바뀌고 `▶` 활성·`◀` 비활성, `2 / 2` 표시
 - 2026-12-04 음원: readyState 4, duration 469.7s, 문장 `▶ 듣기`가 그 문장 시작(341.26s)으로 seek해 재생
 - 직전 에피소드에서 담은 단어가 `ep=2026-12-04`·그 에피소드 음원·`t0/t1`을 저장 → 12-07로 돌아와 단어장에서 `▶ 문장 듣기`를 누르면 `src`가 12-04 음원으로 바뀌어 그 구간(349.52s~)을 재생
