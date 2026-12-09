@@ -14,7 +14,7 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 | 프로그램 | CNN 5 Things (CNN Podcasts) | 〃 | 〃 |
 | 에피소드 | **AOC Sets Her Sights on the Senate** | **Musk’s Mega-Merger Talks Fall Through** | **The US Lost 6,000 Jobs in November. What Happened?** |
 | 발행 | 2026-12-08 (화) 16:44 UTC | 2026-12-07 (월) 22:24 UTC | 2026-12-04 (금) 17:07 UTC |
-| 길이 | 8분 45초 (524.9s, 브라우저 수신본) | 9분 49초 (589.3s, ffprobe) | 7분 49초 (469.6s, ffprobe) |
+| 길이 | 8분 38초 (518.1s, 브라우저 수신본) | 9분 50초 (590.1s) | 7분 48초 (468.2s) |
 | 진행 | David Rind (게스트: David Goldman / 인터뷰 녹음: Ocasio-Cortez, Zelensky) | Afoma DK (게스트: John Fritze, David Goldman / 인터뷰 녹음: Chris McCatton 외) | David Rind (게스트: Rana Foroohar, Claire Sebastian / 인터뷰 녹음: Trump) |
 | 구성 | 6섹션·58문장·159청크 | 6섹션·67문장·203청크 | 6섹션·57문장·141청크 |
 | 오디오 | `…traffic.megaphone.fm/WMHY5536284173.mp3` | `…traffic.megaphone.fm/WMHY4615456001.mp3` | `…traffic.megaphone.fm/WMHY6003992776.mp3` |
@@ -25,14 +25,22 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 오디오 URL은 리다이렉트되지만 **`Accept-Ranges: bytes` + `Access-Control-Allow-Origin: *`** 로 응답해
 `<audio>` 로드·`duration`·구간 `seek` 가 모두 브라우저에서 그대로 동작합니다(프록시 불필요).
 
+**광고 구성은 몇 시간 단위로 바뀝니다.** 같은 URL이라도 프리롤·중간·엔딩 광고가 달라져 전체 길이와 본문 위치가 이동합니다
+(2026-12-09 실측: 12-08이 브라우저 `<audio>` 수신본 518.1초 vs curl 수신본 524.9초, 12-04는 프리롤 광고가 바뀌어 본문이 3.0초 밀림).
+그래서 `data.js`의 시각은 **정렬 기준 음원** 기준이고, 앱이 실행 중에 각 섹션 첫 문장의 소리 지문(`align.anchors`)을 실제 받은 음원에서 찾아
+오프셋을 적용합니다(`index.html`의 `runAlign`/`applyOffsets`). 약 3MB를 한 번 받아 `localStorage`에 결과를 남기므로
+같은 변형(같은 duration)에서는 다시 계산하지 않습니다. 지문을 못 찾으면(네트워크·디코드 실패) 저장된 시각을 그대로 씁니다.
+
 ### 대본과 타임스탬프를 만든 방법
 
 1. 공개된 에피소드 대본(팟캐스트 트랜스크립트 아카이브)으로 **문장 내용**을 잡았습니다.
 2. 실제 MP3를 받아 **faster-whisper(small.en)로 단어 단위 타임스탬프**를 뽑고, 작성한 문장을
    ASR 단어열에 정렬(difflib)해 **문장별 start/end 초**를 계산했습니다.
-3. 청크(의미 덩어리)별 시각은 문장 구간 안에서 글자 길이 비례로 배분합니다(±0.3초 수준).
-4. 광고는 대본에서 제외했습니다. 실제 오디오에는 프리롤, 중간 광고, 엔딩 광고가 들어 있어 앱이 이를 표시하고 건너뛸 수 있게 했습니다.
-5. **광고는 받는 클라이언트마다 다르게 삽입됩니다.** 같은 URL이라도 `curl` 기본 UA로 받으면 광고가 붙은 파일(예: 12-08은 10,908,735바이트 · 프리롤 31.5초), 브라우저 UA로 받으면 광고가 다른/없는 파일(10,566,011바이트 · 프리롤 없음)이 옵니다. 그래서 타임스탬프는 **브라우저가 실제로 받는 파일**을 브라우저 UA로 내려받아 만들고, 라이브 검증에서 `<audio>`가 받은 바이트 수·`duration`·SHA-256이 그 파일과 같은지 확인합니다.
+3. **문장 시작은 발화 시작 0.30초 앞**으로 잡습니다(직전 문장 꼬리와는 최대 0.15초만 겹침, 어떤 경우에도 발화보다 늦게 열지 않음 → 최소 0.15초 여유).
+   VAD를 켠 whisper는 첫 단어를 100~250ms 늦게 잡는 일이 있어 그대로 쓰면 `▶ 듣기`에서 첫 음절이 잘립니다. 이 규칙은 `build/align_ep3.py` 안에 있습니다.
+4. 청크(의미 덩어리)별 시각은 문장 구간 안에서 글자 길이 비례로 배분합니다(±0.3초 수준).
+5. 광고는 대본에서 제외했습니다. 실제 오디오에는 프리롤, 중간 광고, 엔딩 광고가 들어 있어 앱이 이를 표시하고 건너뛸 수 있게 했습니다.
+6. **광고는 받는 클라이언트마다 다르게 삽입됩니다.** 같은 URL이라도 `curl` 기본 UA로 받으면 광고가 붙은 파일(예: 12-08은 10,908,735바이트 · 프리롤 31.5초), 브라우저 UA로 받으면 광고가 다른/없는 파일(10,566,011바이트 · 프리롤 없음)이 옵니다. 그래서 타임스탬프는 **브라우저가 실제로 받는 파일**을 브라우저 UA로 내려받아 만들고, 라이브 검증에서 `<audio>`가 받은 바이트 수·`duration`·SHA-256이 그 파일과 같은지 확인합니다.
 
 전체 대본은 에피소드마다 **6개 섹션**(오프닝 00 + 뉴스 01–05)입니다.
 - 2026-12-08: 58문장 — 오카시오-코르테스의 상원 출마 선언, 마이크로소프트의 AI 금지 경고(데이비드 골드먼), 트럼프의 셧다운 위협에 대한 젤렌스키의 답, 벨기에 하렌 교도소 탈옥, 마라이어 캐리의 슈퍼볼 애국가.
@@ -58,6 +66,13 @@ build/            콘텐츠 소스와 생성 스크립트 (저장소에는 올�
   asr_ep1204.py   whisper(단어 단위) ASR 실행 스크립트
   sync_miniapp.py data.js·index.html → 미니앱 판(외부 링크·Google 시트 블록 제거, 오디오 episode.mp3)
 test_mobile.py    Playwright 390×844 검증 (날짜 화살표·에피소드 전환·단어장 오디오 포함)
+test_local.py     다섯 가지 개선 로컬 검증 (말하기 섹션·뜻 수정·스와이프 닫기·바 간격·자동 정렬)
+test_align.py     음원 자동 정렬 검증 (미사용 섹션 지문과 적용 오프셋 대조)
+shots_live.py     라이브/로컬 스크린샷과 `▶ 듣기` seek 확인 (390×844 · 1280×800)
+build/align_ep3.py   문장 정렬 (광고 끼임·뭉개진 인터뷰 대응 + 앞머리 여유 0.3초)
+build/make_data4.py  data.js 생성 (현재 정렬 · 광고 구간 자동 계산 · align 지문 포함)
+build/make_anchors.py  섹션 시작 소리 지문 생성 (실행 중 자동 재정렬용)
+build/score_starts.py  정렬 결과를 ASR 단어 시각과 대조해 오차 보고
 test_desktop.py   Playwright 1280×800 검증
 test_sheets.py    Playwright Google 시트 동기화 검증 (가짜 GIS·Drive·Sheets 응답 · drive.file 단독 스코프 확인)
 live_check2.py    2편 날짜 탐색·교차 에피소드 단어장 재생 검증 (라이브 URL 인자)
@@ -102,7 +117,14 @@ index.html  data.js  sheets-sync.js  manifest.webmanifest  icon-180.png  icon-19
 - **미니 플레이어(하단 고정)**: 재생/일시정지, −5초/+5초, 배속 0.8x·1.0x·1.2x, 진행바(클릭 seek), 현재/전체 시간.
   첫 재생 시 프리롤 광고(0:32)는 자동으로 건너뜁니다. 마지막 위치는 기기에 저장돼 이어 듣습니다.
 - **문장별 `▶ 듣기`**: 해당 문장 시작 지점으로 이동해 재생하고 문장 끝에서 자동 정지.
+  문장 시작은 **발화 시작 0.30초 앞**(최소 0.15초 여유)이라 첫 음절이 잘리지 않습니다.
   재생 중인 문장은 종이색 음영과 붉은 번호로 표시되고, 청크가 시간에 따라 차례로 켜집니다.
+- **말하기 연습(Nuance Labs)**: 오늘의 에피소드에서 가장 내용이 많은 토픽 4개를 골라(그 토픽에서만 자주 쓰인 단어 TF-IDF 순) 핵심 단어·뜻 4개씩 보여 주고,
+  `Nuance Labs에서 말하기 연습 →`(https://app.nuancelabs.ai/) 버튼과 `주제·단어 복사` 버튼을 둘다. 다 들었는지에 따라 안내 문구가 바뀝니다.
+- **문맥 뜻 수정**: 단어 시트의 `뜻 고치기`, 단어장 카드의 `뜻 고치기`로 그 문장에서 쓰인 뜻을 직접 고쳐 저장합니다(`localStorage` + Google 시트 `mean` 열까지 동기화).
+- **단어 시트 스와이프 닫기**: 시트를 아래로 끌어(70px 이상) 닫습니다. 닫기 버튼·바깥 탭, 손잡이 마우스 드래그도 그대로 동작합니다.
+- **하단 바 간격 0**: 재생 바와 탭 바를 `.docks` 한 덩어리로 묶어 화면 아래에 딱 붙입니다(중간에 뜨는 틈 없음).
+- **음원 자동 재정렬**: 광고 구성이 바뀌어도 섹션 첫 문장의 소리 지문으로 실제 음원 위치를 찾아 구간을 보정합니다(위 ⬛ 참고).
 - **청크 1:1 색 연동**: 영어 청크 막대(▍)와 한국어 청크가 같은 팔레트(8색)를 쓰고, 어느 쪽을 눌러도
   양쪽이 동시에 켜집니다. 한국어 청크에는 옅은 색 밑줄이 늘 깔려 있어 짝이 바로 보입니다.
   재생이 문장을 지나가거나 멈추면 그 문장의 자동 하이라이트는 꺼지고, 일시정지 상태에서 직접 탭한 청크만 남습니다.
@@ -117,6 +139,8 @@ index.html  data.js  sheets-sync.js  manifest.webmanifest  icon-180.png  icon-19
   단어 추가·`외웠어요/다시 공부`·삭제 때 잠시 뒤 자동으로 병합·저장되고, 다른 기기에서 로그인하면 시트의 단어를 받아
   이 기기 단어장과 합칩니다(같은 단어는 `updatedAt`이 새 쪽, 지운 단어는 `_deleted` 탭의 표시로 되살아나지 않음).
   표 열: `word·display·pos·mean·note·ex·audio·t0·t1·added·status·updatedAt`. 수동 `지금 동기화`·`시트 열기`·`연결 해제` 제공.
+  한 번 연결하면 그 사실(`sheetId`·마지막 저장)을 `localStorage`에 남기고, 새로고침·1시간 토큰 만료 뒤에는 GS `prompt:''`로 창 없이 토큰을 다시 받아 잇습니다.
+  API가 401을 돌려주면 토큰을 버리고 조용히 새로 받아 같은 요청을 한 번 더 보냅니다. 그마저 막힐 때만 `Google 다시 연결` 버튼이 나옵니다.
 - **광고 안내**: 04번 토픽 상단에 그 에피소드의 중간 광고 구간과 `광고 건너뛰기 →` 버튼 (12-07: 5:06–5:39, 12-04: 3:12–3:47).
 
 ## 검증 결과 (Playwright, 최종 실행 ALL PASS)
@@ -151,9 +175,11 @@ index.html  data.js  sheets-sync.js  manifest.webmanifest  icon-180.png  icon-19
 - **Google 시트 동기화**: Client ID는 다국어 놀이터와 같은 것을 쓰고(`cc1825.github.io` 승인됨), 권한은 `drive.file` 하나만 요청합니다(앱이 직접 만든 스프레드시트는 `drive.file`만으로 Sheets API 읽기/쓰기가 됩니다 — 추가 인증 요구를 피하려고 `spreadsheets` 스코프를 뺐습니다).
   실제 로그인은 승인된 출처에서만 되므로 로컬 `127.0.0.1` 테스트에서는 가짜 GIS·API 응답으로 흐름만 검증했습니다.
   OAuth 동의 화면이 '테스트' 상태면 등록한 테스트 사용자만 로그인됩니다.
-- **에피소드 추가하기**: 새 날짜 대본을 `build/transcript_<날짜>.py`로 쓰고(청크 영·한 1:1), MP3를 받아
+- **에피소드 추가하기**: 새 날짜 대본을 `build/transcript_<날짜>.py`로 쓰고(청크 영·한 1:1), MP3를 브라우저 UA로 받아(`build/fetch_ep.py`)
   `python3 build/asr_ep1204.py <mp3> build/asr_<날짜>.json`로 단어 타임스탬프를 뽑은 뒤
-  `python3 build/align_ep.py transcript_<날짜> build/asr_<날짜>.json build/aligned_<날짜>.json <본문 시작초> <본문 끝초>`로 정렬합니다.
-  새 단어는 `build/words_1204.py` 같은 모듈에 (품사, 뜻, 문맥)으로 채우고 `build/make_data2.py`의 `EPISODES` 맨 앞에 객체를 넣어
-  `python3 build/make_data2.py`로 `data.js`를 다시 만든 뒤 `python3 build/sync_miniapp.py`로 미니앱 판도 갱신합니다.
-- 콘텐츠를 고칠 때: `build/transcript.py` 수정 → `python3 build/align.py && python3 build/make_data.py`.
+  `python3 build/align_ep3.py transcript_<날짜> build/asr_<날짜>.json build/aligned_<날짜>.json`로 정렬합니다(앞머리 0.3초 여유가 여기서 붙습니다).
+  새 단어는 `build/words_1204.py` 같은 모듈에 (품사, 뜻, 문맥)으로 채우고 `build/make_data4.py`에 에피소드를 넣어
+  `python3 build/make_data4.py <audio_map.json>`로 `data.js`를 다시 만들고, `python3 build/make_anchors.py ../data.js <audio_map.json> anchors.json`로
+  소리 지문을 넣은 뒤 `make_data4.py`를 한 번 더 돌립니다(`python3 build/sync_miniapp.py`로 미니앱 판도 갱신).
+  정렬 결과는 `python3 build/score_starts.py ../data.js <asr...>`로 ASR 단어 시각과 대조해 확인합니다(기대값: 모든 문장 +0.15~+0.30초).
+- 콘텐츠를 고칠 때: `build/transcript.py` 수정 → `python3 build/align_ep3.py ... && python3 build/make_data4.py ...`.

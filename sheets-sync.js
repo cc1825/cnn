@@ -17,7 +17,9 @@
  *
  * 규칙
  *  · 이 기기(localStorage)가 원본이고 시트는 동기화 사본이다. 시트가 사라져도 단어는 남는다.
- *  · 토큰은 메모리에만 둔다 (localStorage 저장 안 함).
+ *  · 토큰은 메모리에만 둔다 (localStorage 저장 안 함). 연결했다는 표시(sheetId·마지막 저장)만
+ *    localStorage 에 남기고, 새로고침·1시간 만료 뒤에는 GIS prompt:'' 로 창 없이 다시 받는다.
+ *    그마저 막히면(Google 로그아웃 등) 'Google 다시 연결' 버튼으로만 이어진다.
  *  · Client ID 는 다국어 놀이터(drive-sync.js)와 같은 것을 쓴다 (cc1825.github.io 승인됨).
  */
 (function (root) {
@@ -41,8 +43,10 @@
 
   var state = {
     phase: 'idle',          // idle | connecting | syncing | synced | error
+    connected: false,       // 이 기기에서 한 번 연결했다 (localStorage 에 남는다)
     token: '',
     tokenUntil: 0,
+    silentTried: false,
     client: null,
     gis: null,
     pending: null,
@@ -106,12 +110,13 @@
   function stateData() {
     var saved = readJSON(LS_STATE, {}) || {};
     return {
+      connected: Boolean(saved.connected),
       sheetId: String(saved.sheetId || ''),
       lastSyncAt: Number(saved.lastSyncAt) || 0
     };
   }
   function persistState() {
-    writeJSON(LS_STATE, { sheetId: state.sheetId, lastSyncAt: state.lastSyncAt });
+    writeJSON(LS_STATE, { connected: state.connected ? 1 : 0, sheetId: state.sheetId, lastSyncAt: state.lastSyncAt });
   }
 
   /* --------------------------------------------------------- 표 행 ↔ 단어 */
@@ -313,17 +318,25 @@
     });
   }
 
-  function getToken() {
+  /**
+   * 토큰 얻기.
+   *  · 기본: 로그인 창(GIS)을 연다
+   *  · { silent: true }: prompt:'' 로 창 없이 재발급을 시도한다 (이미 동의한 적이 있고
+   *    브라우저에 Google 세션이 남아 있을 때 성공). 새로고침·1시간 만료 뒤 이 경로로 이어진다.
+   */
+  function getToken(opts) {
+    opts = opts || {};
+    var silent = Boolean(opts.silent);
     if (isSignedIn()) return Promise.resolve(state.token);
     return ensureClient().then(function (client) {
       return new Promise(function (resolve, reject) {
         var timer = root.setTimeout(function () {
           if (!state.pending) return;
           state.pending = null;
-          reject({ code: 'timeout' });
-        }, 120000);
+          reject({ code: silent ? 'silent' : 'timeout' });
+        }, silent ? 9000 : 120000);
         state.pending = { resolve: resolve, reject: reject, timer: timer };
-        try { client.requestAccessToken(); }
+        try { client.requestAccessToken(silent ? { prompt: '' } : undefined); }
         catch (e) {
           state.pending = null;
           root.clearTimeout(timer);
@@ -333,15 +346,32 @@
     });
   }
 
+  /** 만료된 토큰을 창 없이 새로 받아 본다. 실패하면 연결 표시만 남기고 조용히 넘어간다. */
+  function refreshSilently() {
+    clearToken();
+    return getToken({ silent: true }).then(function (token) {
+      return token;
+    }, function (err) {
+      throw { code: 'auth', silent: true, detail: (err && err.code) || 'silent' };
+    });
+  }
+
   /* --------------------------------------------------------- 구글 API */
-  function api(url, opts) {
+  function api(url, opts, retried) {
     opts = opts || {};
     var headers = {};
     Object.keys(opts.headers || {}).forEach(function (k) { headers[k] = opts.headers[k]; });
     if (state.token) headers.Authorization = 'Bearer ' + state.token;
     return root.fetch(url, { method: opts.method || 'GET', headers: headers, body: opts.body })
       .then(function (res) {
-        if (res.status === 401) { clearToken(); throw { code: 'auth', status: 401 }; }
+        if (res.status === 401) {
+          clearToken();
+          /* 한 시간이 지나 토큰이 만료된 경우 — 창 없이 새 토큰을 받아 같은 요청을 한 번 더 보낸다 */
+          if (!retried) {
+            return refreshSilently().then(function () { return api(url, opts, true); });
+          }
+          throw { code: 'auth', status: 401 };
+        }
         if (!res.ok) {
           return res.text().then(function (body) {
             throw { code: 'http', status: res.status, detail: String(body || '').slice(0, 300) };
@@ -492,7 +522,13 @@
 
   function syncNow(opts) {
     opts = opts || {};
-    if (!isSignedIn()) return login();
+    if (!isSignedIn()) {
+      if (state.connected && !opts.interactive) {
+        return refreshSilently().then(function () { return syncNow(opts); })
+          .catch(function () { return false; });
+      }
+      return login();
+    }
     if (state.busy) return Promise.resolve(false);
     state.busy = true;
     setPhase('syncing');
@@ -502,6 +538,7 @@
         applyLocal(merged.entries, merged.dead);
         return writeAll(sheetId, merged.entries, merged.dead).then(function () {
           state.lastSyncAt = Date.now();
+          state.connected = true;
           persistState();
           state.busy = false;
           setPhase('synced', opts.quiet ? '' : '');
@@ -518,6 +555,8 @@
   function login() {
     setPhase('connecting');
     return getToken().then(function () {
+      state.connected = true;
+      persistState();
       return syncNow();
     }).then(function (done) {
       if (done) setPhase('synced', '');
@@ -528,9 +567,23 @@
     });
   }
 
+  /** 새로고침 뒤: 이 기기에서 연결한 적이 있으면 창 없이 토큰을 다시 받아 조용히 맞춘다 */
+  function resume() {
+    if (!state.connected || isSignedIn()) return Promise.resolve(false);
+    return refreshSilently().then(function () {
+      return syncNow({ quiet: true });
+    }).catch(function () {
+      state.phase = 'idle';
+      state.note = '';
+      render();
+      return false;
+    });
+  }
+
   function logout() {
     var token = state.token;
     clearToken();
+    state.connected = false;
     state.sheetId = '';
     state.sheetReady = false;
     state.busy = false;
@@ -590,12 +643,13 @@
     if (state.phase === 'syncing') return '동기화 중…';
     if (state.phase === 'error') return '오류';
     if (isSignedIn()) return (state.lastSyncAt ? '저장됨 ' + clockText(state.lastSyncAt) : '연결됨');
+    if (state.connected) return '연결됨';
     return '연결 전';
   }
   function badgeClass() {
     if (state.phase === 'error') return 'err';
     if (state.phase === 'connecting' || state.phase === 'syncing') return 'busy';
-    if (isSignedIn()) return 'ok';
+    if (isSignedIn() || state.connected) return 'ok';
     return '';
   }
   function message() {
@@ -606,6 +660,9 @@
     if (!isSignedIn() && state.note) return state.note;
     if (isSignedIn()) {
       return '담은 단어 ' + localEntries().length + '개를 내 드라이브의 「' + SHEET_NAME + '」 시트와 함께 두고 있어요. 바뀌면 잠시 뒤 자동으로 저장해요.';
+    }
+    if (state.connected) {
+      return '이 기기는 Google 시트에 연결되어 있어요. 새로고침하면 조용히 다시 이어 붙고, Google 로그인이 풀렸을 때만 다시 눌러 주세요.';
     }
     if (state.lastSyncAt) {
       return '마지막 저장 ' + clockText(state.lastSyncAt) + ' · 다시 연결하면 이어서 저장해요.';
@@ -624,17 +681,18 @@
     var loginBtn = $('#gLogin');
     if (loginBtn) {
       loginBtn.hidden = isSignedIn();
+      loginBtn.textContent = state.connected ? 'Google 다시 연결' : 'Google 시트 연결';
       loginBtn.disabled = state.busy || state.phase === 'connecting' || state.phase === 'syncing';
     }
     var syncBtn = $('#gSync');
     if (syncBtn) { syncBtn.hidden = !isSignedIn(); syncBtn.disabled = state.busy; }
     var open = $('#gOpen');
     if (open) {
-      open.hidden = !(isSignedIn() && state.sheetId);
+      open.hidden = !(state.sheetId && (isSignedIn() || state.connected));
       if (state.sheetId) open.href = SHEET_URL + encodeURIComponent(state.sheetId) + '/edit';
     }
     var out = $('#gLogout');
-    if (out) out.hidden = !isSignedIn();
+    if (out) out.hidden = !(isSignedIn() || state.connected);
   }
 
   function bind() {
@@ -660,11 +718,20 @@
     if (!root.document || !$('#gCard')) return;
     state.inited = true;
     var saved = stateData();
+    state.connected = saved.connected;
     state.sheetId = saved.sheetId;
     state.lastSyncAt = saved.lastSyncAt;
-    if (state.lastSyncAt) setPhase('idle', '');
     bind();
     render();
+    if (state.connected) {
+      /* 새로고침·다른 탭에서 돌아왔을 때: 창 없이 이어 붙어 본다 */
+      root.setTimeout(function () { resume(); }, 900);
+      if (root.document) {
+        root.document.addEventListener('visibilitychange', function () {
+          if (!root.document.hidden && state.connected && !isSignedIn()) resume();
+        });
+      }
+    }
   }
 
   /* ---------------------------------------------------------------- 공개 */
@@ -678,10 +745,13 @@
     noteUpdated: noteUpdated,
     noteDeleted: noteDeleted,
     signedIn: isSignedIn,
+    connected: function () { return Boolean(state.connected); },
+    resume: resume,
     status: function () {
       return {
         phase: state.phase,
         signedIn: isSignedIn(),
+        connected: Boolean(state.connected),
         sheetId: state.sheetId,
         lastSyncAt: state.lastSyncAt,
         lastError: state.lastError,
