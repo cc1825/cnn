@@ -3,6 +3,53 @@
    앱은 window.CNN5_SPEAK[에피소드 날짜] 를 읽는다. 새 에피소드에 이 항목이 없으면 '말해 보기' 자리는 숨겨진다.
    data.js 는 build/make_data6.py 가 다시 만들므로 이 파일은 따로 둔다(빌드에 덮이지 않는다). */
 window.CNN5_SPEAK = {
+  "2026-12-09": [
+    {
+      q: "트럼프 대통령의 보좌관이 연준 이사들에게 직접 금리 인하를 요구하는 이메일을 보냈습니다. 중앙은행은 백악관의 압력에서 얼마나 독립적이어야 할까요?",
+      qEn: "An aide to President Trump emailed Fed governors directly to demand rate cuts. How independent should a central bank be from the White House?",
+      lines: [
+        { en: "A central bank that takes orders from the president is just another political office.", ko: "대통령의 지시를 받는 중앙은행은 그냥 또 하나의 정치 기구일 뿐입니다." },
+        { en: "The emails may backfire if officials feel they have to prove their independence.", ko: "당국자들이 독립성을 증명해야 한다고 느낀다면 그 이메일은 역효과를 낼 수 있습니다." },
+        { en: "In the end, markets care less about the pressure than about who gives in to it.", ko: "결국 시장이 신경 쓰는 것은 압력 자체보다 누가 거기 굴복하느냐입니다." }
+      ]
+    },
+    {
+      q: "미국은 난민을 출신국이 아닌 제3국으로 보내고 있습니다. 연고도 없는 나라로 보내는 이 방식, 어디까지 허용되어야 할까요?",
+      qEn: "The U.S. is sending migrants to third countries they have no ties to. Where should the line be drawn?",
+      lines: [
+        { en: "Sending someone to a country they have never heard of is not a policy, it is a disappearance.", ko: "한 번도 들어본 적 없는 나라로 사람을 보내는 것은 정책이 아니라 사라지게 하는 일입니다." },
+        { en: "A court order that cannot protect you from a plane is not much of a protection.", ko: "비행기에서 당신을 지켜주지 못하는 법원 명령은 보호라고 하기 어렵습니다." },
+        { en: "The law should be tested in court, and the answer has to be clear enough to follow.", ko: "법은 법정에서 검증되어야 하고, 답은 따를 수 있을 만큼 분명해야 합니다." }
+      ]
+    },
+    {
+      q: "독감도 코로나도 아닌 ‘미스터리 바이러스’가 돕니다. 원인을 모르는 병이 돌 때 우리는 어떻게 대처해야 할까요?",
+      qEn: "A mystery virus that is neither flu nor Covid is going around. How should we respond when we do not know the cause?",
+      lines: [
+        { en: "Most of the mystery is in the tests, not in the virus.", ko: "미스터리의 대부분은 바이러스가 아니라 검사법 쪽에 있습니다." },
+        { en: "Rest, fluids and staying up to date on vaccines still work while we wait for answers.", ko: "답을 기다리는 동안에도 휴식과 수분, 최신 예방접종은 여전히 유효합니다." },
+        { en: "The boring advice is usually right, even when the headlines are not.", ko: "재미없는 조언이 대개 맞습니다. 헤드라인이 아니더라도요." }
+      ]
+    },
+    {
+      q: "이스라엘에서 네타냐후 총리의 경쟁자가 연정을 구성해 총리 자리를 겨냥하고 있습니다. 민주주의가 흔들릴 때 가장 중요한 것은 무엇일까요?",
+      qEn: "In Israel, Netanyahu’s rival is moving closer to unseating him. When a democracy is strained, what matters most?",
+      lines: [
+        { en: "When people feel the rules are being bent for one man, they take to the streets.", ko: "규칙이 한 사람을 위해 휘어지고 있다고 느낄 때 사람들은 거리로 나갑니다." },
+        { en: "Repealing part of a judicial overhaul is a signal, not a solution.", ko: "사법 개혁 일부를 폐지하는 것은 신호일 뿐 해결은 아닙니다." },
+        { en: "A confidence vote tests the coalition, but the real test is what happens after it.", ko: "신임투표는 연정을 시험하지만, 진짜 시험은 그 뒤에 벌어지는 일입니다." }
+      ]
+    },
+    {
+      q: "후티의 공격으로 리야드의 99층 왕국타워가 피해를 입었습니다. 호텔과 쇼핑몰이 들어선 마천루를 표적으로 삼는 것은 어떤 의미일까요?",
+      qEn: "A Houthi attack damaged Riyadh’s 99-story Kingdom Tower. What does it mean to target a skyscraper full of hotels and shops?",
+      lines: [
+        { en: "A tower with a hotel and a mosque in it is not a military target, whatever the message is.", ko: "호텔과 모스크가 들어선 타워는 어떤 메시지를 담든 군사 목표가 아닙니다." },
+        { en: "Cheap drones have made very expensive defenses look fragile.", ko: "값싼 드론이 아주 비싼 방어 체계를 무력하게 보이게 만들었습니다." },
+        { en: "When a ragtag insurgency can hit a landmark, the conflict has changed for everyone.", ko: "오합지졸 반군이 랜드마크를 맞힐 수 있다면, 그 분쟁은 모두에게 달라진 것입니다." }
+      ]
+    }
+  ],
   "2026-12-08": [
     {
       q: "30대 중반의 정치인이 상원 진출을 선언했습니다. 정치에서 ‘경험’과 ‘세대 교체’ 중 무엇이 더 중요할까요?",
