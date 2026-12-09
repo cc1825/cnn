@@ -467,6 +467,14 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   var WORDS = {};
   EPLIST.forEach(function(e){ if (e.words) for (var k in e.words) if (!(k in WORDS)) WORDS[k] = e.words[k]; });
 
+  /* 화자 이름의 한국어 표기 — 화자 배지의 툴팁과 '인터뷰 녹음' 표기에 쓴다 */
+  var SPK_KO = {
+    'DAVID': '데이비드', 'AFOMA': '아포마', 'DAVID GOLDMAN': '데이비드 골드만',
+    'CLAIRE SEBASTIAN': '클레어 세바스찬', 'RANA FOROOHAR': '라나 포루하', 'JOHN FRITZE': '존 프리체',
+    'OCASIO-CORTEZ': '오카시오-코르테스', 'ZELENSKY': '젤렌스키', 'TRUMP': '트럼프',
+    'CHRIS MCCATTON': '크리스 매캐턴', 'REPORTER': '기자'
+  };
+
   /* 사용자가 직접 고친 문맥 뜻 — 기본 사전보다 우선하고, 단어장·시트의 mean 으로도 간다 */
   var MEANS = {};
   try { MEANS = JSON.parse(localStorage.getItem('cnn5.things.mean.v1') || '{}') || {}; } catch(e){ MEANS = {}; }
@@ -879,14 +887,14 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
       '<h2>' + s.title + '<small>' + s.koTitle + '</small></h2>' +
       '<p class="deck">' + s.deck + '</p>' +
       '<p class="byline">' + s.anchors.join(' · ') + ' — ' + mmss(realTime(D, s.start)) + '–' + mmss(realTime(D, s.end)) + '</p>' +
-      '<div class="hint"><b>▶ 듣기</b>를 누르면 CNN 앵커의 실제 목소리가 그 문장부터 재생됩니다.<span class="x">청크 막대(▍)를 누르면 영어와 한국어가 같은 색으로 켜지고, 단어를 탭하면 뜻이 열립니다.</span></div>';
+      '<div class="hint"><b>▶ 듣기</b>를 누르면 CNN 앵커의 실제 목소리가 그 문장부터 재생됩니다.<span class="x">청크 막대(▍)를 누르면 영어와 한국어가 같은 색으로 켜지고, 단어를 탭하면 뜻이 열립니다.' + (s.sents.some(function(x){ return x.clip; }) ? ' 주황색 화자 배지는 앵커가 아니라 그 사람의 실제 육성입니다.' : '') + '</span></div>';
 
     s.sents.forEach(function(st){
       var el = document.createElement('article');
       el.className = 'sent'; el.dataset.i = st.i;
       var head = document.createElement('div'); head.className = 'senthead';
       head.innerHTML = '<span class="sno"><em>' + s.no + '.' + String(st.i).padStart(2,'0') + '</em> · ' + mmss(realTime(D, st.start)) +
-        '<span class="spk' + (st.spk === 'SOUNDBITE' ? ' sb' : '') + '">' + (st.spk === 'SOUNDBITE' ? '인터뷰 녹음' : st.spk) + '</span></span>';
+        '<span class="spk' + (st.clip ? ' sb' : '') + '"' + (st.clip || SPK_KO[st.spk] ? ' title="' + (SPK_KO[st.spk] || st.spk) + (st.clip ? ' · 인터뷰 녹음' : '') + '"' : '') + '>' + st.spk + '</span></span>';
       var lb = document.createElement('button');
       lb.type = 'button'; lb.className = 'listen'; lb.textContent = '▶ 듣기';
       lb.addEventListener('click', function(){
