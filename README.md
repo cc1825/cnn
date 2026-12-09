@@ -36,7 +36,7 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 1. 공개된 에피소드 대본(팟캐스트 트랜스크립트 아카이브)으로 **문장 내용**을 잡았습니다.
 2. 실제 MP3를 받아 **faster-whisper(small.en)로 단어 단위 타임스탬프**를 뽑고, 작성한 문장을
    ASR 단어열에 정렬(difflib)해 **문장별 start/end 초**를 계산했습니다.
-3. **문장 시작은 발화 시작 0.30초 앞**으로 잡습니다(직전 문장 꼬리와는 최대 0.15초만 겹침, 어떤 경우에도 발화보다 늦게 열지 않음 → 최소 0.15초 여유).
+3. **문장 시작은 발화 시작 0.30초 앞**으로 잡습니다(직전 문장과 겹치지 않게, 붙어 있는 문장은 직전 문장의 끝을 살짝 당겨 자리를 만듭니다 — 플레이어가 `end+0.3`초에서 멈추므로 직전 문장 꼬리는 그대로 들립니다). 세 편 모두 0.28~0.30초 여유임을 `score_starts.py`로 확인했습니다.
    VAD를 켠 whisper는 첫 단어를 100~250ms 늦게 잡는 일이 있어 그대로 쓰면 `▶ 듣기`에서 첫 음절이 잘립니다. 이 규칙은 `build/align_ep3.py` 안에 있습니다.
 4. 청크(의미 덩어리)별 시각은 문장 구간 안에서 글자 길이 비례로 배분합니다(±0.3초 수준).
 5. 광고는 대본에서 제외했습니다. 실제 오디오에는 프리롤, 중간 광고, 엔딩 광고가 들어 있어 앱이 이를 표시하고 건너뛸 수 있게 했습니다.
@@ -117,7 +117,7 @@ index.html  data.js  sheets-sync.js  manifest.webmanifest  icon-180.png  icon-19
 - **미니 플레이어(하단 고정)**: 재생/일시정지, −5초/+5초, 배속 0.8x·1.0x·1.2x, 진행바(클릭 seek), 현재/전체 시간.
   첫 재생 시 프리롤 광고(0:32)는 자동으로 건너뜁니다. 마지막 위치는 기기에 저장돼 이어 듣습니다.
 - **문장별 `▶ 듣기`**: 해당 문장 시작 지점으로 이동해 재생하고 문장 끝에서 자동 정지.
-  문장 시작은 **발화 시작 0.30초 앞**(최소 0.15초 여유)이라 첫 음절이 잘리지 않습니다.
+  문장 시작은 **발화 시작 0.30초 앞**(실측 0.28~0.30초)이라 첫 음절이 잘리지 않습니다.
   재생 중인 문장은 종이색 음영과 붉은 번호로 표시되고, 청크가 시간에 따라 차례로 켜집니다.
 - **말하기 연습(Nuance Labs)**: 오늘의 에피소드에서 가장 내용이 많은 토픽 4개를 골라(그 토픽에서만 자주 쓰인 단어 TF-IDF 순) 핵심 단어·뜻 4개씩 보여 주고,
   `Nuance Labs에서 말하기 연습 →`(https://app.nuancelabs.ai/) 버튼과 `주제·단어 복사` 버튼을 둘다. 다 들었는지에 따라 안내 문구가 바뀝니다.
@@ -181,5 +181,5 @@ index.html  data.js  sheets-sync.js  manifest.webmanifest  icon-180.png  icon-19
   새 단어는 `build/words_1204.py` 같은 모듈에 (품사, 뜻, 문맥)으로 채우고 `build/make_data4.py`에 에피소드를 넣어
   `python3 build/make_data4.py <audio_map.json>`로 `data.js`를 다시 만들고, `python3 build/make_anchors.py ../data.js <audio_map.json> anchors.json`로
   소리 지문을 넣은 뒤 `make_data4.py`를 한 번 더 돌립니다(`python3 build/sync_miniapp.py`로 미니앱 판도 갱신).
-  정렬 결과는 `python3 build/score_starts.py ../data.js <asr...>`로 ASR 단어 시각과 대조해 확인합니다(기대값: 모든 문장 +0.15~+0.30초).
+  정렬 결과는 `python3 build/score_starts.py ../data.js <asr...>`로 ASR 단어 시각과 대조해 확인합니다(기대값: 모든 문장 +0.28~+0.30초).
 - 콘텐츠를 고칠 때: `build/transcript.py` 수정 → `python3 build/align_ep3.py ... && python3 build/make_data4.py ...`.
