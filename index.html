@@ -130,6 +130,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bar:active{transform:scaleY(1.3)}
 .w{border-radius:3px;padding:1px 0;margin:0 -1px;transition:background .12s;cursor:pointer}
 .w:active{background:var(--accentSoft);color:var(--accent)}
+.w.idmw{background:linear-gradient(180deg,transparent 62%,var(--accentSoft) 62%);font-weight:600;white-space:nowrap}
+.w.idmw:after{content:'∗';font-size:.62em;vertical-align:super;color:var(--accent);margin-left:1px}
 .ko{margin-top:10px;font-size:12.8px;line-height:2;color:var(--ink3)}
 .kch{padding:1px 2px;margin-right:.28em;border-radius:2px;cursor:pointer;border-bottom:2px solid var(--t);transition:background-color .15s,color .15s}
 .kch.on{background-color:var(--t);color:var(--ink);border-bottom:2px solid var(--c)}
@@ -290,13 +292,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .spkNote{flex:1 1 auto;text-align:right;font-size:10px;color:var(--ink3);align-self:center}
 
 /* ---------- word meaning edit ---------- */
-.sedit{display:block;margin-top:8px;font-family:var(--cond);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--accentSoft);padding-bottom:1px}
-.sedit[hidden]{display:none}
-.smeEdit{margin-top:9px}
-.smeEdit input,.vedit{width:100%;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--rule2);border-radius:3px;padding:8px 10px;line-height:1.4}
-.smeEdit input:focus,.vedit:focus{outline:2px solid var(--accentSoft);border-color:var(--accent)}
-.smeBtns{display:flex;gap:7px;margin-top:8px}
-.smeBtns .btn{flex:1;text-align:center;padding:7px 9px 6px}
+.vedit{width:100%;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--rule2);border-radius:3px;padding:7px 9px;line-height:1.4;margin-top:4px}
+.vedit:focus{outline:2px solid var(--accentSoft);border-color:var(--accent)}
 .vcard .vedit{margin-top:4px;font-size:13.5px}
 .vtips{margin:7px 0 0;font-size:10.5px;color:var(--ink3)}
 
@@ -449,11 +446,6 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   <div class="grip"></div>
   <div class="srow"><span class="sw" id="sw">word</span><span class="pos" id="spos">n.</span></div>
   <div class="smean" id="smean">뜻</div>
-  <div class="smeEdit" id="smeEdit" hidden>
-    <input id="smeanInput" type="text" placeholder="이 문장에서 쓰인 뜻으로 고쳐 쓰세요" autocomplete="off" enterkeyhint="done">
-    <div class="smeBtns"><button class="btn solid" id="smeanSave" type="button">저장</button><button class="btn" id="smeanCancel" type="button">취소</button></div>
-  </div>
-  <button class="sedit" id="sedit" type="button">뜻 고치기</button>
   <div class="snote" id="snote"></div>
   <div class="sctx" id="sctx"></div>
   <button class="addbtn" id="addbtn">단어장에 담기</button>
@@ -798,24 +790,52 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   }
 
   /* ---------------- detail ---------------- */
+  /* 숙어로 쓰인 구간은 단어로 쪼개지 않고 한 덩어리로 만든다 — 탭하면 숙어 뜻만 뜬다 */
   function splitWords(text, sentence){
     var frag = document.createDocumentFragment();
-    var parts = text.split(/(\s+)/);
-    parts.forEach(function(p){
-      if (!p) return;
-      if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
-      var pre = p.match(/^[^A-Za-z0-9$]+/) || [''];
-      var post = p.match(/[^A-Za-z0-9%]+$/) || [''];
-      pre = pre[0]; post = post[0];
-      var core = p.slice(pre.length, p.length - post.length);
-      if (!core) { frag.appendChild(document.createTextNode(p)); return; }
-      if (pre) frag.appendChild(document.createTextNode(pre));
+    var low = text.toLowerCase();
+    var spans = [];
+    if (sentence && D.idioms){
+      D.idioms.forEach(function(idm){
+        var at = low.indexOf(idm.p.toLowerCase());
+        if (at >= 0) spans.push({ at: at, to: at + idm.p.length, idm: idm });
+      });
+    }
+    spans.sort(function(a, b){ return a.at - b.at; });
+
+    function plainWords(str){
+      str.split(/(\s+)/).forEach(function(p){
+        if (!p) return;
+        if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+        var pre = p.match(/^[^A-Za-z0-9$]+/) || [''];
+        var post = p.match(/[^A-Za-z0-9%]+$/) || [''];
+        pre = pre[0]; post = post[0];
+        var core = p.slice(pre.length, p.length - post.length);
+        if (!core) { frag.appendChild(document.createTextNode(p)); return; }
+        if (pre) frag.appendChild(document.createTextNode(pre));
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'w'; b.textContent = core;
+        b.dataset.w = core; b.dataset.ex = sentence;
+        frag.appendChild(b);
+        if (post) frag.appendChild(document.createTextNode(post));
+      });
+    }
+
+    var pos = 0;
+    spans.forEach(function(sp){
+      if (sp.at < pos) return;
+      plainWords(text.slice(pos, sp.at));
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'w'; b.textContent = core;
-      b.dataset.w = core; b.dataset.ex = sentence;
+      b.type = 'button';
+      b.className = 'w idmw';
+      b.textContent = text.slice(sp.at, sp.to);
+      b.dataset.w = sp.idm.d;
+      b.dataset.ex = sentence;
+      b.dataset.idm = sp.idm.d + '|' + sp.idm.m;
       frag.appendChild(b);
-      if (post) frag.appendChild(document.createTextNode(post));
+      pos = sp.to;
     });
+    if (pos < text.length) plainWords(text.slice(pos));
     return frag;
   }
 
@@ -954,74 +974,72 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   }
 
   /* ---------------- word sheet ---------------- */
-  var sheet = $('#sheet'), scrim = $('#scrim'), curWord = null;
-  function openSheet(raw, ex){
-    var r = wordInfo(raw);
-    curWord = r.key;
-    $('#sw').textContent = raw;
+  var sheet = $('#sheet'), scrim = $('#scrim'), curWord = null, curIdiom = null;
+  function idiomKey(idm){ return String(idm.d || idm.p || '').toLowerCase(); }
+  function openSheet(raw, ex, idiom){
+    var r = idiom
+      ? { key: null, info: { pos: '숙어', mean: idiom.m, note: '구동사·관용표현 — 덩어리째 익혀 두면 말할 때 바로 나옵니다' } }
+      : wordInfo(raw);
+    curWord = r.key; curIdiom = idiom || null;
+    $('#sw').textContent = idiom ? idiom.d : raw;
     $('#spos').textContent = r.info.pos;
-    $('#smean').textContent = r.info.mean;
-    $('#smean').hidden = false;
-    $('#smeEdit').hidden = true;
-    $('#sedit').hidden = !r.key;
-    $('#smeanInput').value = r.info.mean || '';
+    var ctxMean = null;
+    if (!idiom && r.key){
+      if (Object.prototype.hasOwnProperty.call(MEANS, r.key)) ctxMean = MEANS[r.key];
+      else if (D.ctx && D.ctx[r.key]) ctxMean = D.ctx[r.key];
+    }
+    $('#smean').textContent = ctxMean || r.info.mean;
     $('#snote').textContent = r.info.note || '';
     $('#sctx').textContent = ex ? '“' + ex + '”' : '';
-    var saved = r.key && vocab.some(function(v){ return v.w === r.key && v.ep === D.date; });
+    var saved = idiom
+      ? vocab.some(function(v){ return v.w === idiomKey(idiom) && v.ep === D.date; })
+      : (r.key && vocab.some(function(v){ return v.w === r.key && v.ep === D.date; }));
     var btn = $('#addbtn');
-    btn.textContent = saved ? '단어장에 담겨 있음 ✓' : '단어장에 담기';
+    btn.textContent = saved ? '단어장에 담겨 있음 ✓' : (idiom ? '이 숙어 담기' : '단어장에 담기');
     btn.classList.toggle('saved', !!saved);
     sheet.classList.add('on'); scrim.classList.add('on');
   }
-  function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); closeMeanEdit(); }
-  function closeMeanEdit(){
-    $('#smeEdit').hidden = true;
-    $('#smean').hidden = false;
-    $('#sedit').hidden = !curWord;
-  }
-  $('#sedit').addEventListener('click', function(){
-    if (!curWord) return;
-    $('#smeanInput').value = (WORDS[curWord] && WORDS[curWord].mean) || '';
-    $('#smean').hidden = true;
-    $('#sedit').hidden = true;
-    $('#smeEdit').hidden = false;
-    try { $('#smeanInput').focus(); $('#smeanInput').select(); } catch(e){}
-  });
-  $('#smeanCancel').addEventListener('click', closeMeanEdit);
-  $('#smeanSave').addEventListener('click', function(){
-    var val = $('#smeanInput').value.trim();
-    if (!curWord || !val) return closeMeanEdit();
-    setMean(curWord, val);
-    $('#smean').textContent = val;
-    closeMeanEdit();
-    renderVocab(); renderSpeak();
-    toast('이 문장의 뜻으로 저장했습니다');
-  });
-  $('#smeanInput').addEventListener('keydown', function(e){
-    if (e.key === 'Enter'){ e.preventDefault(); $('#smeanSave').click(); }
-    else if (e.key === 'Escape'){ closeMeanEdit(); }
-  });
+  function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); }
   scrim.addEventListener('click', closeSheet);
   $('#addbtn').addEventListener('click', function(){
-    var w = curWord; if (!w) return;
-    var ex = $('#sctx').textContent.replace(/^“|”$/g,'');
-    if (vocab.some(function(v){ return v.w === w && v.ep === D.date; })){ closeSheet(); return; }
-    var r = WORDS[w] || { pos:'—', mean:'', note:'' };
+    var ex = $('#sctx').textContent.replace(/^“|”$/g, '');
     var hit = findSentByText(ex, D);
-    var entry = {
-      w: w, display: $('#sw').textContent, pos: r.pos, mean: r.mean, note: r.note, ex: ex,
-      ep: D.date, audio: D.audio,
-      t0: hit ? hit.start : null, t1: hit ? hit.end : null,
-      added: today, st: 'study', updatedAt: new Date().toISOString()
-    };
+    var entry;
+    if (curIdiom){
+      var key = idiomKey(curIdiom);
+      if (vocab.some(function(v){ return v.w === key && v.ep === D.date; })){ closeSheet(); return; }
+      entry = {
+        w: key, display: curIdiom.d, pos: '숙어', mean: curIdiom.m, note: '구동사·관용표현', ex: ex,
+        ep: D.date, audio: D.audio,
+        t0: hit ? hit.start : null, t1: hit ? hit.end : null,
+        added: today, st: 'study', updatedAt: new Date().toISOString()
+      };
+    } else {
+      var w = curWord; if (!w) return;
+      if (vocab.some(function(v){ return v.w === w && v.ep === D.date; })){ closeSheet(); return; }
+      var r = WORDS[w] || { pos: '—', mean: '', note: '' };
+      entry = {
+        w: w, display: $('#sw').textContent, pos: r.pos, mean: $('#smean').textContent, note: r.note, ex: ex,
+        ep: D.date, audio: D.audio,
+        t0: hit ? hit.start : null, t1: hit ? hit.end : null,
+        added: today, st: 'study', updatedAt: new Date().toISOString()
+      };
+    }
     vocab.unshift(entry);
     save(); renderStatus(); renderVocab();
     if (window.CNN5Sheets && window.CNN5Sheets.noteAdded) window.CNN5Sheets.noteAdded(entry);
-    toast('단어장에 담았습니다'); closeSheet();
+    toast(curIdiom ? '숙어를 단어장에 담았습니다' : '단어장에 담았습니다');
+    closeSheet();
   });
   document.addEventListener('click', function(e){
     var w = e.target.closest && e.target.closest('.w');
-    if (w) { openSheet(w.dataset.w, w.dataset.ex); }
+    if (!w) return;
+    var idiom = null;
+    if (w.dataset.idm){
+      var bits = w.dataset.idm.split('|');
+      idiom = { d: bits[0], m: bits[1], p: w.textContent };
+    }
+    openSheet(w.dataset.w, w.dataset.ex, idiom);
   });
 
   /* ---------------- sheet: 아래로 스와이프해 닫기 ---------------- */
