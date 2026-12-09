@@ -1574,10 +1574,16 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     var e = loadedEp();
     if (!e || au.paused) return;
     var a = adState(e), t = au.currentTime;
-    if (a.pre > 0.5 && t < a.pre - 0.6){ seekTo(a.pre + 0.05); return; }
+    if (a.pre > 0.5 && t < a.pre - 0.6){
+      if (stopAt != null && a.pre + 0.05 > stopAt) stopAt = null;
+      seekTo(a.pre + 0.05); return;
+    }
     if (a.mid > 0.5 && a.midKnown){
       var ms = a.pre + e.midAt, me = ms + a.mid;
-      if (t >= ms - 0.05 && t < me - 0.25) seekTo(me + 0.02);
+      if (t >= ms - 0.05 && t < me - 0.25){
+        if (stopAt != null && me + 0.02 > stopAt) stopAt = null;   /* 문장 자동 정지 지점을 지나친다 */
+        seekTo(me + 0.02);
+      }
     }
   }
   function seekTo(t){
