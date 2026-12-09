@@ -646,7 +646,9 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     ptime.textContent = mmss(c) + ' / ' + mmss(d);
   }
   function loadedEp(){ return au.dataset.ep ? epByDate(au.dataset.ep) : null; }
+  var seekNote = '';        /* 광고 위치를 재는 동안 재생 바에 띄우는 안내 */
   function updatePlayerTitle(){
+    if (seekNote){ ptitle.textContent = seekNote; return; }
     var e = loadedEp(); if (!e) return;
     ptitle.innerHTML = '<b>CNN 5 Things</b> · ' + fmtDate(e.date);
   }
@@ -654,7 +656,9 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   /* point the single <audio> at an episode's source; reuse it when already loaded */
   function loadAudio(ep, resume, cb){
     stopAt = null;
-    var same = (au.dataset.ep === ep.date) && (au.getAttribute('src') === ep.audio) && au.readyState >= 1;
+    /* 메타데이터가 아직 없어도 같은 음원이면 다시 load() 하지 않는다 — 재로딩이 재생 위치를 흔든다.
+       아직 준비되지 않은 상태의 시크는 playFrom 이 metadata 를 기다렸다가 잡는다. */
+    var same = (au.dataset.ep === ep.date) && (au.getAttribute('src') === ep.audio) && !!ep.audio && !au.error;
     au.dataset.ep = ep.date;
     au.dataset.dur = String(ep.duration || '');
     au.dataset.alt = ep.audioAlt || '';
@@ -662,40 +666,173 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     var apply = function(){
       if (au.dataset.ep !== ep.date) return;
       if (resume){
-        var p = parseFloat(localStorage.getItem(POS + ep.date) || '0');
-        if (p > 1 && p < dur() - 5){ try { au.currentTime = p; } catch(e){} }
+        var p = resumePos(ep);
+        if (p > 1){ try { au.currentTime = p; } catch(e){} }
       }
       paint(); updatePlayerTitle();
       if (cb) cb();
     };
     if (same){ apply(); return; }
-    var h = function(){ au.removeEventListener('loadedmetadata', h); apply(); };
+    var h = function(){
+      au.removeEventListener('loadedmetadata', h);
+      au.removeEventListener('canplay', h);
+      apply();
+    };
     au.addEventListener('loadedmetadata', h);
+    au.addEventListener('canplay', h);
+  }
+  /* 이어 듣기 위치 — 저장값이 이번 음원 길이 안에 있을 때만 쓴다 */
+  function resumePos(ep){
+    var p = parseFloat(localStorage.getItem(POS + ep.date) || '0');
+    return (p > 1 && (!dur() || p < dur() - 5)) ? p : 0;
   }
 
+  /* ---------------- 재생 위치 잡기 (iOS Safari 시크) ----------------
+     iOS Safari(WebKit)는 currentTime 을 넣은 시크가 끝나기 전에 play() 를 부르면 그 시크를 버리고
+     직전에 멈춰 있던 위치(또는 0초)부터 재생을 시작한다. 그래서 재생 중이면 먼저 pause() 하고,
+     목표 시각을 넣은 뒤 실제로 그 시각에 안착한 것을 확인하고 나서 play() 한다.
+     재생이 시작된 뒤에도 목표에서 크게 벗어나 있으면 그 시각으로 다시 앉힌다. */
+  var seekGen = 0;       /* 사용자가 마지막으로 의도한 재생 위치의 세대 */
+  var seekWant = null;   /* { t, gen, until, startedAt, fixed } */
+  function seekSettling(){ return !!(seekWant && Date.now() < seekWant.until); }
+  function dropSeekWant(){ seekGen++; seekWant = null; }
+  function noteSeek(t, gen){
+    return { t: t, gen: gen, until: Date.now() + 2500, startedAt: 0, fixed: 0 };
+  }
+  /* metadata(최소한 재생 가능 상태)를 기다린다 */
+  function whenReady(cb, ms){
+    if (au.readyState >= 1) return cb();
+    var done = false;
+    var h = function(){
+      if (done) return; done = true;
+      au.removeEventListener('loadedmetadata', h);
+      au.removeEventListener('canplay', h);
+      cb();
+    };
+    au.addEventListener('loadedmetadata', h);
+    au.addEventListener('canplay', h);
+    setTimeout(h, ms || 5000);
+  }
+  function setSeekNote(txt){ seekNote = txt || ''; updatePlayerTitle(); }
+
+  /* 목표 시각에 앉힌 뒤 재생. stop = 이 시각에서 멈춘다(문장 듣기) */
+  function playFrom(target, stop){
+    target = Math.max(0, target);
+    stopAt = stop;
+    var gen = ++seekGen;
+    var started = false, tries = 0;
+    seekWant = noteSeek(target, gen);
+    try { au.muted = false; } catch(e){}
+    function start(){
+      if (started || gen !== seekGen) return;
+      started = true;
+      seekWant = noteSeek(target, gen);
+      if (seekNote) setSeekNote('');
+      var p;
+      try { p = au.play(); } catch(e){}
+      if (p && p.catch) p.catch(function(){});
+      paint();
+      watchStart(target, gen);
+    }
+    function trySeek(){
+      if (started || gen !== seekGen) return;
+      var done = false, deadline = Date.now() + 1500;
+      var onSeeked = function(){
+        if (done) return;
+        done = true;
+        au.removeEventListener('seeked', onSeeked);
+        if (started || gen !== seekGen) return;
+        /* 엉뚱한 곳에 안착했으면 한 번 더 */
+        if (Math.abs((au.currentTime || 0) - target) > 0.8){ return retry(); }
+        start();
+      };
+      function retry(){
+        if (started || gen !== seekGen) return;
+        if (au.readyState >= 1 && tries < 3){ tries += 1; return trySeek(); }
+        start();        /* 시크를 확인하지 못해도 재생은 시작하고, watchStart 가 목표로 되돌린다 */
+      }
+      au.addEventListener('seeked', onSeeked);
+      try { au.currentTime = target; } catch(e){}
+      (function poll(){
+        if (done || started || gen !== seekGen) return;
+        if (Date.now() > deadline){
+          done = true;
+          au.removeEventListener('seeked', onSeeked);
+          /* seeked 가 오지 않아도 currentTime 이 목표에 있으면 그대로 출발한다 */
+          if (Math.abs((au.currentTime || 0) - target) <= 0.6) return start();
+          return retry();
+        }
+        setTimeout(poll, 40);
+      })();
+    }
+    function begin(){
+      if (gen !== seekGen) return;
+      /* 재생 중이던 소리가 시크 전에 새어 나오지 않도록 먼저 멈춘다 */
+      if (!au.paused){ try { au.pause(); } catch(e){} }
+      trySeek();
+    }
+    if (au.readyState >= 1) begin(); else whenReady(begin);
+  }
+  /* 재생이 시작된 뒤 2.5초 동안 목표 시각에서 크게 벗어나 있으면 다시 그 시각으로 앉힌다 */
+  function watchStart(target, gen){
+    var g = seekWant; if (!g || g.gen !== gen) return;
+    g.startedAt = Date.now();
+    var align = function(){
+      if (!seekWant || seekWant.gen !== gen || gen !== seekGen) return;
+      if (au.paused) return;
+      var el = (Date.now() - g.startedAt) / 1000;
+      var want = target + el * (au.playbackRate || 1);
+      if (Math.abs((au.currentTime || 0) - want) > 1.6 && g.fixed < 3){
+        g.fixed += 1;
+        try { au.currentTime = want; } catch(e){}
+      }
+    };
+    var iv = setInterval(function(){
+      if (!seekWant || seekWant.gen !== gen || gen !== seekGen || (Date.now() - g.startedAt) > 2500){ clearInterval(iv); return; }
+      align();
+    }, 120);
+    /* 데이터가 늦게 와서 시크가 뒤늦게 가능해진 경우 한 번 더 */
+    var once = function(){ au.removeEventListener('canplay', once); setTimeout(align, 60); };
+    au.addEventListener('canplay', once);
+    setTimeout(function(){ au.removeEventListener('canplay', once); }, 9000);
+  }
+
+  var playTok = 0;
   function playRange(start, end, ep){
     ep = ep || D;
+    var my = ++playTok;
     clearAutoHighlights();
     var go = function(){
+      if (my !== playTok) return;          /* 그 사이 다른 문장을 눌렀으면 이 요청은 버린다 */
       loadAudio(ep, false, function(){
-        var e2 = (ep === D) ? D : ep;
-        var s0 = realTime(e2, start);
-        stopAt = realTime(e2, end);
-        try { au.currentTime = Math.max(0, s0 - 0.02); } catch(e){}
-        var p = au.play(); if (p && p.catch) p.catch(function(){});
-        paint();
+        if (my !== playTok) return;
+        playFrom(realTime(ep, start), realTime(ep, end));
       });
     };
     /* 이 기기의 광고 길이를 모르면 잠깐 기다렸다가 그 시각으로 이동한다.
        프리롤만 찾아 둔 상태에서 중간 광고 뒤(start >= midAt)로 이동할 때도 반드시 중간 광고를 감지한다 —
-       예전에는 src !== 'base' 라는 이유로 여기서 감지를 건너뛰어 중간 광고 뒤 시점이 기준값만큼 어긋났다. */
+       예전에는 src !== 'base' 라는 이유로 여기서 감지를 건너뛰어 중간 광고 뒤 시점이 기준값만큼 어긋났다.
+       기다리는 동안에는 기준값으로 먼저 재생하지 않는다 — 그 값은 중간 광고 길이를 모를 때의 추정이고,
+       추정으로 먼저 틀린 시점을 들려주면 두 번째 클릭에서야 제 시점이 나온다. */
     var st0 = adState(ep), needMid = start >= ep.midAt;
-    if ((st0.src === 'base' && !adsTrusted(ep)) || (needMid && !st0.midKnown)) whenAds(ep, needMid).then(go, go); else go();
+    var needDetect = (st0.src === 'base' && !adsTrusted(ep)) || (needMid && !st0.midKnown);
+    if (!needDetect){ go(); return; }
+    setSeekNote('위치 확인 중…');
+    whenAds(ep, needMid).then(function(){
+      if (my !== playTok) return;
+      if (needMid && !adState(ep).midKnown){
+        toast('이 기기 음원의 광고 길이를 확인하지 못했어요 — 시점이 조금 어긋날 수 있어요');
+      }
+      go();
+    });
   }
 
   au.addEventListener('timeupdate', function(){
     paint();
-    if (stopAt != null && au.currentTime >= stopAt - 0.02){ stopAt = null; au.pause(); }
+    /* 사용자가 고른 시각으로 앉는 중(엉뚱한 위치에서 잠깐 재생되는 구간)에는 문장 끝 정지를 보류한다.
+       목표 근처에 있으면 그대로 정지한다 */
+    if (stopAt != null && au.currentTime >= stopAt - 0.02
+        && !(seekSettling() && Math.abs(au.currentTime - seekWant.t) > 1.5)){ stopAt = null; au.pause(); }
     if (loadedEp() === D) tickChunks(bodyTime(D, au.currentTime));
     skipAds();
     if (loadedEp() === D && !AD.busy && adState(D).src !== 'base' && !adState(D).midKnown
@@ -725,15 +862,16 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     if (!au.paused){ au.pause(); return; }
     var play = function(){
       loadAudio(D, true, function(){
+        var t = resumePos(D);
         /* 프리롤 길이를 아직 모르면 기준값으로 잘라내지 않는다(회차에 따라 프리롤이 0초일 수 있다) */
-        if (adsTrusted(D) && (!au.currentTime || au.currentTime < adState(D).pre - 1)) au.currentTime = adState(D).pre + 0.05;
-        var p = au.play(); if (p && p.catch) p.catch(function(){});
+        if (adsTrusted(D) && t < adState(D).pre - 1) t = adState(D).pre + 0.05;
+        playFrom(t, null);
       });
     };
-    if (adState(D).src === 'base' && !adsTrusted(D)) whenAds(D, false).then(play, play); else play();
+    if (adState(D).src === 'base' && !adsTrusted(D)){ setSeekNote('위치 확인 중…'); whenAds(D, false).then(play, play); } else play();
   });
-  $('#back5').addEventListener('click', function(){ stopAt = null; au.currentTime = Math.max(0, au.currentTime - 5); });
-  $('#fwd5').addEventListener('click', function(){ stopAt = null; au.currentTime = Math.min(dur()-0.2, au.currentTime + 5); });
+  $('#back5').addEventListener('click', function(){ stopAt = null; dropSeekWant(); au.currentTime = Math.max(0, au.currentTime - 5); });
+  $('#fwd5').addEventListener('click', function(){ stopAt = null; dropSeekWant(); au.currentTime = Math.min(dur()-0.2, au.currentTime + 5); });
   $('#spd').addEventListener('click', function(){
     spdIdx = (spdIdx + 1) % SPEEDS.length;
     au.playbackRate = SPEEDS[spdIdx];
@@ -741,7 +879,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   });
   track.addEventListener('click', function(e){
     var r = track.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
-    stopAt = null;
+    stopAt = null; dropSeekWant();
     au.currentTime = Math.max(0, Math.min(dur()-0.2, x * dur()));
     paint();
   });
@@ -1202,22 +1340,19 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
       card.querySelector('[data-act="listen"]').addEventListener('click', function(){
         var ep = epForVocab(v);
         /* 저장된 t0/t1 은 옛 음원 기준일 수 있다 — 지금 데이터의 그 문장 시각(본문 기준)을 찾고,
-           이 기기가 받은 음원의 프리롤·중간 광고 길이를 반영해 그 위치로 이동한다 */
+           이 기기가 받은 음원의 프리롤·중간 광고 길이를 반영해 그 위치로 이동한다(광고 감지·이동은 playRange 담당) */
         var hit = findSentByText(v.ex, ep);
-        var bt = hit ? hit.start : ((typeof v.t0 === 'number') ? v.t0 : null);
-        whenAds(ep, bt != null && bt >= ep.midAt).then(function(){
-          var t0 = hit ? hit.start : ((typeof v.t0 === 'number') ? v.t0 : null);
-          var t1 = hit ? hit.end : ((typeof v.t1 === 'number') ? v.t1 : null);
-          if (t0 == null || t1 == null){ toast('이 문장의 오디오 구간을 찾을 수 없습니다'); return; }
-          /* 저장해 둔 시각이 옛 음원 기준이면 지금 값으로 고쳐 두고 시트에도 반영한다 */
-          if (hit && (Math.abs((v.t0 == null ? -99 : v.t0) - t0) > 0.3 || Math.abs((v.t1 == null ? -99 : v.t1) - t1) > 0.3)){
-            v.t0 = t0; v.t1 = t1; v.updatedAt = new Date().toISOString();
-            save();
-            if (window.CNN5Sheets && window.CNN5Sheets.noteUpdated) window.CNN5Sheets.noteUpdated(v);
-          }
-          playRange(t0, t1, ep);
-          if (ep !== D) toast(fmtDate(ep.date) + ' 에피소드 음원');
-        });
+        var t0 = hit ? hit.start : ((typeof v.t0 === 'number') ? v.t0 : null);
+        var t1 = hit ? hit.end : ((typeof v.t1 === 'number') ? v.t1 : null);
+        if (t0 == null || t1 == null){ toast('이 문장의 오디오 구간을 찾을 수 없습니다'); return; }
+        /* 저장해 둔 시각이 옛 음원 기준이면 지금 값으로 고쳐 두고 시트에도 반영한다 */
+        if (hit && (Math.abs((v.t0 == null ? -99 : v.t0) - t0) > 0.3 || Math.abs((v.t1 == null ? -99 : v.t1) - t1) > 0.3)){
+          v.t0 = t0; v.t1 = t1; v.updatedAt = new Date().toISOString();
+          save();
+          if (window.CNN5Sheets && window.CNN5Sheets.noteUpdated) window.CNN5Sheets.noteUpdated(v);
+        }
+        playRange(t0, t1, ep);
+        if (ep !== D) toast(fmtDate(ep.date) + ' 에피소드 음원');
       });
       card.querySelector('[data-act="edit"]').addEventListener('click', function(){
         var meanEl = card.querySelector('.vmean');
@@ -1608,8 +1743,9 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     adCachePut(ep, dur, { pre: a.pre, mid: a.midKnown ? a.mid : null, dur: round2(dur) });
     AD.status = src;
     if (ep !== D) return;
-    /* 감지 전에 이미 재생을 시작해 프리롤 안에 있으면 실제 프리롤 끝으로 옮긴다 */
-    if (Math.abs(oldPre - a.pre) > 0.2 && au.currentTime < a.pre - 0.6 && isFinite(au.duration)){
+    /* 감지 전에 이미 재생을 시작해 프리롤 안에 있으면 실제 프리롤 끝으로 옮긴다.
+       사용자가 방금 고른 시각으로 앉는 중이면 건드리지 않는다. */
+    if (Math.abs(oldPre - a.pre) > 0.2 && !seekSettling() && au.currentTime < a.pre - 0.6 && isFinite(au.duration)){
       try { au.currentTime = a.pre + 0.05; } catch(e){}
     }
     rerenderTimes();
@@ -1697,14 +1833,16 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
       var done = false, fin = function(){ if (!done){ done = true; res(); } };
       var p = ensureAds(ep, wantMid);
       p.then(fin, fin);
-      /* 중간 광고를 기다리는 경우는 조각을 더 받아야 해서 조금 더 준다 */
-      setTimeout(fin, wantMid ? 4500 : 2500);
+      /* 중간 광고를 기다리는 경우는 조각을 여러 번 받아 디코드해야 해서 넉넉히 준다.
+         여기서 일찍 포기하면 추정값으로 엉뚱한 시점이 먼저 나므로, 감지가 끝날 때까지 기다린다. */
+      setTimeout(fin, wantMid ? 12000 : 8000);
     });
   }
 
   function skipAds(){
     var e = loadedEp();
     if (!e || au.paused) return;
+    if (seekSettling()) return;      /* 사용자가 고른 시각으로 앉는 중 — 광고 건너뛰기가 그 시각을 덮지 않는다 */
     var a = adState(e), t = au.currentTime;
     if (a.pre > 0.5 && adsTrusted(e) && t < a.pre - 0.6){
       if (stopAt != null && a.pre + 0.05 > stopAt) stopAt = null;
