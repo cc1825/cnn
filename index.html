@@ -737,14 +737,14 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
 
   /* ---------------- views ---------------- */
   var view = 'home', cur = 0;
-  function show(v){
+  function show(v, keepScroll){
     view = v;
     $('#home').hidden = v !== 'home';
     $('#detail').hidden = v !== 'detail';
     $('#vocab').hidden = v !== 'vocab';
     $('#tabHome').classList.toggle('on', v !== 'vocab');
     $('#tabVocab').classList.toggle('on', v === 'vocab');
-    window.scrollTo(0, 0);
+    if (!keepScroll) window.scrollTo(0, 0);
   }
 
   /* ---------------- episode chrome ---------------- */
@@ -867,7 +867,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     return frag;
   }
 
-  function openSection(idx){
+  function openSection(idx, keepScroll){
     cur = idx; var s = D.sections[idx];
     seenOf(D)[s.no] = true; saveSeen(); renderStatus();
     var posTxt = s.no === '00' ? 'OPEN' : s.no + ' / ' + String(D.sections.length - 1).padStart(2, '0');
@@ -941,7 +941,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     a.appendChild(nav);
 
     if (playingEl){ playingEl.classList.remove('playing'); playingEl = null; }
-    show('detail');
+    show('detail', keepScroll);
   }
 
   var playingEl = null;
@@ -979,11 +979,33 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     }
     return null;
   }
+  /* 연속 재생이 다음 토픽 구간으로 들어오면 그 토픽 상세 화면으로 따라간다.
+     지금 보고 있는 토픽을 듣고 있을 때만 따라가므로, 재생 중에 다른 토픽을 펼쳐 두면 화면을 가로채지 않는다. */
+  function followSection(sec, t){
+    var idx = D.sections.indexOf(sec);
+    if (idx < 0) return;
+    openSection(idx, true);      /* 읽음 표시·본문 다시 그리기 (먼저 스크롤을 건드리지 않는다) */
+    tickChunks(t);               /* 새 화면에 재생 중인 문장·청크를 곧바로 켠다 */
+    /* 새 토픽은 제목부터 보여 주고, 재생 중인 문장이 그 아래 화면에 없으면 그 문장으로 내린다 */
+    try { window.scrollTo(0, 0); } catch(e){}
+    var el = document.querySelector('.sent.playing');
+    if (!el) return;
+    var bar = document.querySelector('.topbar');
+    var off = (bar ? bar.getBoundingClientRect().height : 40) + 10;
+    var r = el.getBoundingClientRect();
+    if (r.top >= off - 2 && r.bottom <= window.innerHeight - 8) return;
+    try { window.scrollTo(0, Math.max(0, r.top + (window.pageYOffset || 0) - off)); } catch(e){}
+  }
   function tickChunks(t){
     if (view !== 'detail') return;
     var s = sectionAt(t);
     if (!s){ clearAutoHighlights(); return; }
-    if (!curSec || curSec.no !== s.no){ curSec = s; }
+    if (!curSec || curSec.no !== s.no){
+      var prev = curSec, follow = false;
+      if (prev && !au.paused && stopAt == null && D.sections[cur] === prev) follow = true;
+      curSec = s;
+      if (follow){ followSection(s, t); return; }
+    }
     var playing = !au.paused;
     s.sents.forEach(function(st){
       var el = document.querySelector('.sent[data-i="' + st.i + '"]');
