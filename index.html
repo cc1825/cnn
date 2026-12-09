@@ -532,19 +532,30 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   /* ---------------- episodes ---------------- */
   function epByDate(d){ for (var i=0;i<EPLIST.length;i++) if (EPLIST[i].date === d) return EPLIST[i]; return null; }
   function epByAudio(a){ for (var i=0;i<EPLIST.length;i++) if (a && EPLIST[i].audio === a) return EPLIST[i]; return null; }
+  function normSent(t){
+    return String(t || '').toLowerCase().replace(/[“”"]/g, '"').replace(/[‘’]/g, "'")
+      .replace(/\s+/g, ' ').trim();
+  }
+  /* 저장된 단어의 예문으로 지금 에피소드의 그 문장을 찾는다 — 저장된 t0/t1 보다 이 값이 우선 */
   function findSentByText(ex, ep){
     if (!ex) return null;
+    var target = normSent(ex);
+    if (!target) return null;
     var eps = ep ? [ep] : EPLIST;
+    var partial = null, head = target.slice(0, 40);
     for (var i=0;i<eps.length;i++){
       var secs = eps[i].sections || [];
       for (var j=0;j<secs.length;j++){
         var sents = secs[j].sents || [];
         for (var k=0;k<sents.length;k++){
-          if (sents[k].en === ex) return { ep: eps[i], start: sents[k].start, end: sents[k].end, sent: sents[k] };
+          var t = normSent(sents[k].en);
+          if (t === target) return { ep: eps[i], start: sents[k].start, end: sents[k].end, sent: sents[k] };
+          if (!partial && head.length >= 20 && t.indexOf(head) === 0)
+            partial = { ep: eps[i], start: sents[k].start, end: sents[k].end, sent: sents[k] };
         }
       }
     }
-    return null;
+    return partial;
   }
   function epForVocab(v){
     if (v.ep){ var e = epByDate(v.ep); if (e) return e; }
@@ -670,7 +681,11 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     if (stopAt != null && au.currentTime >= stopAt - 0.02){ stopAt = null; au.pause(); }
     if (loadedEp() === D) tickChunks(au.currentTime);
   });
-  au.addEventListener('loadedmetadata', function(){ paint(); updatePlayerTitle(); if (loadedEp() === D) runAlign(D); });
+  au.addEventListener('loadedmetadata', function(){
+    paint(); updatePlayerTitle();
+    var e = loadedEp();
+    if (e) runAlign(e);            /* 지금 울리는 음원 기준으로 문장 시각을 맞춘다 */
+  });
   au.addEventListener('play', function(){ setPlayIcon(true); });
   au.addEventListener('pause', function(){
     setPlayIcon(false);
@@ -1130,17 +1145,22 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
       });
       card.querySelector('[data-act="listen"]').addEventListener('click', function(){
         var ep = epForVocab(v);
-        /* 문장을 다시 찾아 지금 음원 기준 시각으로 — 광고 구성이 바뀌어도 맞는 곳에서 시작한다 */
-        var hit = findSentByText(v.ex, ep);
-        var t0 = hit ? hit.start : ((typeof v.t0 === 'number') ? v.t0 : null);
-        var t1 = hit ? hit.end : ((typeof v.t1 === 'number') ? v.t1 : null);
-        if (t0 == null || t1 == null){
-          t0 = (typeof v.t0 === 'number') ? v.t0 : null;
-          t1 = (typeof v.t1 === 'number') ? v.t1 : null;
-        }
-        if (t0 == null || t1 == null){ toast('이 문장의 오디오 구간을 찾을 수 없습니다'); return; }
-        playRange(t0, t1, ep);
-        if (ep !== D) toast(fmtDate(ep.date) + ' 에피소드 음원');
+        /* 저장된 t0/t1 은 옛 음원 기준일 수 있다 — 지금 데이터의 그 문장 시각을 먼저 찾고,
+           그 에피소드 음원을 실제로 받은 뒤(광고 구성 보정까지) 그 위치로 이동한다 */
+        ensureAligned(ep).then(function(){
+          var hit = findSentByText(v.ex, ep);
+          var t0 = hit ? hit.start : ((typeof v.t0 === 'number') ? v.t0 : null);
+          var t1 = hit ? hit.end : ((typeof v.t1 === 'number') ? v.t1 : null);
+          if (t0 == null || t1 == null){ toast('이 문장의 오디오 구간을 찾을 수 없습니다'); return; }
+          /* 저장해 둔 시각이 옛 음원 기준이면 지금 값으로 고쳐 두고 시트에도 반영한다 */
+          if (hit && (Math.abs((v.t0 == null ? -99 : v.t0) - t0) > 0.3 || Math.abs((v.t1 == null ? -99 : v.t1) - t1) > 0.3)){
+            v.t0 = t0; v.t1 = t1; v.updatedAt = new Date().toISOString();
+            save();
+            if (window.CNN5Sheets && window.CNN5Sheets.noteUpdated) window.CNN5Sheets.noteUpdated(v);
+          }
+          playRange(t0, t1, ep);
+          if (ep !== D) toast(fmtDate(ep.date) + ' 에피소드 음원');
+        });
       });
       card.querySelector('[data-act="edit"]').addEventListener('click', function(){
         var meanEl = card.querySelector('.vmean');
@@ -1392,6 +1412,19 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
         var s0 = (o.from - id3) / bps / hop;
         return { section: sectionIndex, ref: a.t, corr: round2(res.c), found: round2((s0 + res.i) * hop), off: round2((s0 + res.i) * hop - a.t) };
       });
+  }
+
+  /** 그 에피소드의 시각이 지금 음원에 맞춰져 있는지 확인하고, 아니면 맞춘다 */
+  function ensureAligned(ep){
+    if (!ep || !ep.align) return Promise.resolve(false);
+    if (ep.__shifted) return Promise.resolve(true);
+    var dur = (au.dataset.ep === ep.date && isFinite(au.duration) && au.duration > 0) ? au.duration : 0;
+    var cached = alignStore()[alignKey(ep)];
+    if (cached && cached.offs && dur && Math.abs((Number(cached.dur) || 0) - dur) < 0.8){
+      applyOffsets(ep, cached.offs, dur);
+      return Promise.resolve(true);
+    }
+    return runAlign(ep).then(function(ok){ return !!ok; });
   }
 
   function runAlign(ep){
