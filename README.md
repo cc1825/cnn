@@ -25,11 +25,14 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 오디오 URL은 리다이렉트되지만 **`Accept-Ranges: bytes` + `Access-Control-Allow-Origin: *`** 로 응답해
 `<audio>` 로드·`duration`·구간 `seek` 가 모두 브라우저에서 그대로 동작합니다(프록시 불필요).
 
-**광고 구성은 몇 시간 단위로 바뀝니다.** 같은 URL이라도 프리롤·중간·엔딩 광고가 달라져 전체 길이와 본문 위치가 이동합니다
-(2026-12-09 실측: 12-08이 브라우저 `<audio>` 수신본 518.1초 vs curl 수신본 524.9초, 12-04는 프리롤 광고가 바뀌어 본문이 3.0초 밀림).
-그래서 `data.js`의 시각은 **정렬 기준 음원** 기준이고, 앱이 실행 중에 각 섹션 첫 문장의 소리 지문(`align.anchors`)을 실제 받은 음원에서 찾아
-오프셋을 적용합니다(`index.html`의 `runAlign`/`applyOffsets`). 약 3MB를 한 번 받아 `localStorage`에 결과를 남기므로
-같은 변형(같은 duration)에서는 다시 계산하지 않습니다. 지문을 못 찾으면(네트워크·디코드 실패) 저장된 시각을 그대로 씁니다.
+**광고 구성은 기기마다, 몇 시간 단위로 바뀝니다.** 같은 URL이라도 프리롤·중간·엔딩 광고가 달라져 전체 길이와 본문 위치가 이동합니다
+(2026-12-09 실측: 12-08은 프리롤 30.3초·중간 33.6초, 12-07은 프리롤 1.4초·중간 62.1초, 12-04는 프리롤 0.9초·중간 62.6초 — 회차마다·기기마다 다르다).
+그래서 **`data.js`의 문장 시각은 광고를 뺀 본문 기준**입니다(`preBase`·`midBase`·`midAt`·`midAfterSec` 로 기준 음원의 광고 구조를 함께 적어 둡니다).
+앱은 실행 중에 실제 받은 음원에서 **본문 첫 문장과 중간 광고 뒤 첫 문장의 소리 지문**(`align.anchors`, 4초 RMS)을 찾아
+`pre`(프리롤 길이)·`mid`(중간 광고 길이)를 구하고, 그 차이만큼 문장 시각을 옮깁니다(`index.html`의 `ensureAds`/`realTime`/`bodyTime`).
+지문은 `x-megaphone-payload-2` 헤더 대신 씁니다 — CORS `Access-Control-Expose-Headers` 가 없어 브라우저 JS 가 그 헤더를 읽을 수 없습니다(2026-12-09 확인).
+프리롤은 약 0.7MB, 중간 광고는 필요할 때 한 번 더 받아 `localStorage` 에 변형(duration)별로 남기므로 같은 변형에서는 다시 계산하지 않습니다.
+지문을 못 찾으면(네트워크·디코드 실패) `preBase`/`midBase` 기준으로 재생합니다.
 
 ### 대본과 타임스탬프를 만든 방법
 
@@ -39,8 +42,8 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 3. **문장 시작은 발화 시작 0.30초 앞**으로 잡습니다(직전 문장과 겹치지 않게, 붙어 있는 문장은 직전 문장의 끝을 살짝 당겨 자리를 만듭니다 — 플레이어가 `end+0.3`초에서 멈추므로 직전 문장 꼬리는 그대로 들립니다). 세 편 모두 0.28~0.30초 여유임을 `score_starts.py`로 확인했습니다.
    VAD를 켠 whisper는 첫 단어를 100~250ms 늦게 잡는 일이 있어 그대로 쓰면 `▶ 듣기`에서 첫 음절이 잘립니다. 이 규칙은 `build/align_ep3.py` 안에 있습니다.
 4. 청크(의미 덩어리)별 시각은 문장 구간 안에서 글자 길이 비례로 배분합니다(±0.3초 수준).
-5. 광고는 대본에서 제외했습니다. 실제 오디오에는 프리롤, 중간 광고, 엔딩 광고가 들어 있어 앱이 이를 표시하고 건너뛸 수 있게 했습니다.
-6. **광고는 받는 클라이언트마다 다르게 삽입됩니다.** 같은 URL이라도 `curl` 기본 UA로 받으면 광고가 붙은 파일(예: 12-08은 10,908,735바이트 · 프리롤 31.5초), 브라우저 UA로 받으면 광고가 다른/없는 파일(10,566,011바이트 · 프리롤 없음)이 옵니다. 그래서 타임스탬프는 **브라우저가 실제로 받는 파일**을 브라우저 UA로 내려받아 만들고, 라이브 검증에서 `<audio>`가 받은 바이트 수·`duration`·SHA-256이 그 파일과 같은지 확인합니다.
+5. 광고는 대본에서 제외하고, 기준 음원의 광고 경계를 `preBase`·`midBase`·`midAt`·`midAfterSec` 로만 남겼습니다. 앱이 기기별 실제 광고 길이를 찾아 자동으로 건너뜁니다.
+6. **광고는 받는 클라이언트마다 다르게 삽입됩니다.** 그래서 타임스탬프는 기준 음원(브라우저 UA로 받은 파일)에서 만들고, 앱이 실행 중에 그 기기가 받은 음원에서 지문을 찾아 보정합니다. 기준 음원과 다른 변형이 와도 본문 위치는 지문으로 정확히 잡힙니다(2026-12-09 실측: 세 회차 모두 0.05초 이내).
 
 전체 대본은 에피소드마다 **6개 섹션**(오프닝 00 + 뉴스 01–05)입니다.
 - 2026-12-08: 58문장 — 오카시오-코르테스의 상원 출마 선언, 마이크로소프트의 AI 금지 경고(데이비드 골드먼), 트럼프의 셧다운 위협에 대한 젤렌스키의 답, 벨기에 하렌 교도소 탈옥, 마라이어 캐리의 슈퍼볼 애국가.
@@ -70,8 +73,10 @@ test_local.py     다섯 가지 개선 로컬 검증 (말하기 섹션·뜻 수�
 test_align.py     음원 자동 정렬 검증 (미사용 섹션 지문과 적용 오프셋 대조)
 shots_live.py     라이브/로컬 스크린샷과 `▶ 듣기` seek 확인 (390×844 · 1280×800)
 build/align_ep3.py   문장 정렬 (광고 끼임·뭉개진 인터뷰 대응 + 앞머리 여유 0.3초)
-build/make_data4.py  data.js 생성 (현재 정렬 · 광고 구간 자동 계산 · align 지문 포함)
-build/make_anchors.py  섹션 시작 소리 지문 생성 (실행 중 자동 재정렬용)
+build/make_data6.py  data.js 생성 (본문 기준 시각 · preBase/midBase/midAt · 지문 2개)
+build/asr_chunked.py  겹쳐 자른 창으로 단어 타임스탬프를 뽑는다(긴 대화에서 whisper가 10~30초를 통째로 빠뜨리는 것 방지)
+build/verify_starts.py  문장 시작을 ASR 두 벌과 대조 · 겹침 0건 확인
+build/probeAnchor 함수 (index.html)  실제 받은 음원에서 임의 지문 위치를 재는 진단용
 build/make_idioms.py   숙어·구동사·관용표현 목록 생성 (에피소드당 10~15개, 문장 안 존재 검사)
 build/score_starts.py  정렬 결과를 ASR 단어 시각과 대조해 오차 보고
 test_desktop.py   Playwright 1280×800 검증
@@ -126,7 +131,7 @@ index.html  data.js  sheets-sync.js  manifest.webmanifest  icon-180.png  icon-19
 - **문맥 뜻 보강**: 기본 사전 뜻이 그 문장과 어긋나는 단어는 에피소드별 `ctx` 뜻으로 보여 줍니다. 그래도 다르면 `내 단어장` 카드에서 뜻을 눌러 고칠 수 있습니다(시트 `mean` 열까지 동기화).
 - **단어 시트 스와이프 닫기**: 시트를 아래로 끌어(70px 이상) 닫습니다. 닫기 버튼·바깥 탭, 손잡이 마우스 드래그도 그대로 동작합니다.
 - **하단 바 간격 0**: 재생 바와 탭 바를 `.docks` 한 덩어리로 묶어 화면 아래에 딱 붙입니다(중간에 뜨는 틈 없음).
-- **음원 자동 재정렬**: 광고 구성이 바뀌어도 섹션 첫 문장의 소리 지문으로 실제 음원 위치를 찾아 구간을 보정합니다(위 ⬛ 참고).
+- **광고 자동 스킵 + 기기별 시점 보정**: 실제 받은 음원에서 프리롤·중간 광고 길이를 지문으로 찾아, 시작 광고는 재생하자마자 건너뛰고 중간 광고는 재생 중에 자동으로 넘깁니다. 문장 시각·단어장 `▶ 문장 듣기`도 그 기기의 광고 길이를 더해 정확한 발음 지점에서 시작합니다(위 ⬛ 참고).
 - **청크 1:1 색 연동**: 영어 청크 막대(▍)와 한국어 청크가 같은 팔레트(8색)를 쓰고, 어느 쪽을 눌러도
   양쪽이 동시에 켜집니다. 한국어 청크에는 옅은 색 밑줄이 늘 깔려 있어 짝이 바로 보입니다.
   재생이 문장을 지나가거나 멈추면 그 문장의 자동 하이라이트는 꺼지고, 일시정지 상태에서 직접 탭한 청크만 남습니다.
@@ -143,7 +148,7 @@ index.html  data.js  sheets-sync.js  manifest.webmanifest  icon-180.png  icon-19
   표 열: `word·display·pos·mean·note·ex·audio·t0·t1·added·status·updatedAt`. 수동 `지금 동기화`·`시트 열기`·`연결 해제` 제공.
   한 번 연결하면 그 사실(`sheetId`·마지막 저장)을 `localStorage`에 남기고, 새로고침·1시간 토큰 만료 뒤에는 GS `prompt:''`로 창 없이 토큰을 다시 받아 잇습니다.
   API가 401을 돌려주면 토큰을 버리고 조용히 새로 받아 같은 요청을 한 번 더 보냅니다. 그마저 막힐 때만 `Google 다시 연결` 버튼이 나옵니다.
-- **광고 안내**: 04번 토픽 상단에 그 에피소드의 중간 광고 구간과 `광고 건너뛰기 →` 버튼 (12-07: 5:06–5:39, 12-04: 3:12–3:47).
+- **광고 안내**: 중간 광고 뒤 첫 토픽(04) 상단에 그 기기 음원의 중간 광고 구간과 `광고 건너뛰기 →` 버튼을 보여 줍니다(길이는 기기마다 달라 실행 중에 채워집니다).
 
 ## 검증 결과 (Playwright, 최종 실행 ALL PASS)
 
@@ -180,8 +185,8 @@ index.html  data.js  sheets-sync.js  manifest.webmanifest  icon-180.png  icon-19
 - **에피소드 추가하기**: 새 날짜 대본을 `build/transcript_<날짜>.py`로 쓰고(청크 영·한 1:1), MP3를 브라우저 UA로 받아(`build/fetch_ep.py`)
   `python3 build/asr_ep1204.py <mp3> build/asr_<날짜>.json`로 단어 타임스탬프를 뽑은 뒤
   `python3 build/align_ep3.py transcript_<날짜> build/asr_<날짜>.json build/aligned_<날짜>.json`로 정렬합니다(앞머리 0.3초 여유가 여기서 붙습니다).
-  새 단어는 `build/words_1204.py` 같은 모듈에 (품사, 뜻, 문맥)으로 채우고 `build/make_data4.py`에 에피소드를 넣어
-  `python3 build/make_data4.py <audio_map.json>`로 `data.js`를 다시 만들고, `python3 build/make_anchors.py ../data.js <audio_map.json> anchors.json`로
-  소리 지문을 넣은 뒤 `make_data4.py`를 한 번 더 돌립니다(`python3 build/sync_miniapp.py`로 미니앱 판도 갱신).
+  새 단어는 `build/words_1204.py` 같은 모듈에 (품사, 뜻, 문맥)으로 채우고 `build/make_data6.py`에 에피소드를 넣어
+  `python3 build/make_data6.py <audio_map.json>`로 `data.js`를 다시 만듭니다(본문 기준 시각 + 프리롤/중간 광고 구조 + 지문 2개까지 한 번에).
   정렬 결과는 `python3 build/score_starts.py ../data.js <asr...>`로 ASR 단어 시각과 대조해 확인합니다(기대값: 모든 문장 +0.28~+0.30초).
-- 콘텐츠를 고칠 때: `build/transcript.py` 수정 → `python3 build/align_ep3.py ... && python3 build/make_data4.py ...`.
+- 콘텐츠를 고칠 때: `build/transcript.py` 수정 → `python3 build/align_ep3.py ... && python3 build/make_data6.py ...`
+- 정렬 확인: `python3 build/verify_starts.py build/aligned_<날짜>_final.json build/asr_<날짜>.json build/asr_<날짜>_64.json` (겹침 0, 1초 이상 어긋남 0).
