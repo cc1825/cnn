@@ -712,10 +712,14 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
 
   pp.addEventListener('click', function(){
     if (!au.paused){ au.pause(); return; }
-    loadAudio(D, true, function(){
-      if (!au.currentTime || au.currentTime < adState(D).pre - 1) au.currentTime = adState(D).pre + 0.05;
-      var p = au.play(); if (p && p.catch) p.catch(function(){});
-    });
+    var play = function(){
+      loadAudio(D, true, function(){
+        /* 프리롤 길이를 아직 모르면 기준값으로 잘라내지 않는다(회차에 따라 프리롤이 0초일 수 있다) */
+        if (adsTrusted(D) && (!au.currentTime || au.currentTime < adState(D).pre - 1)) au.currentTime = adState(D).pre + 0.05;
+        var p = au.play(); if (p && p.catch) p.catch(function(){});
+      });
+    };
+    if (adState(D).src === 'base' && !adsTrusted(D)) whenAds(D, false).then(play, play); else play();
   });
   $('#back5').addEventListener('click', function(){ stopAt = null; au.currentTime = Math.max(0, au.currentTime - 5); });
   $('#fwd5').addEventListener('click', function(){ stopAt = null; au.currentTime = Math.min(dur()-0.2, au.currentTime + 5); });
@@ -1331,6 +1335,13 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     var s = round2(a.pre + ep.midAt);
     return { start: s, end: round2(s + a.mid), label: '중간 광고' };
   }
+  /* 지금 알고 있는 pre/mid 를 믿어도 되는가 — 감지 결과·캐시가 있거나, 실제 음원 길이가 기준과 같으면 같은 변형이다 */
+  function adsTrusted(ep){
+    var a = adState(ep);
+    if (a.src !== 'base') return true;
+    var d = curDur(ep);
+    return d > 0 && Math.abs(d - ep.duration) < 0.6;
+  }
   function curDur(ep){
     var d = (au.dataset.ep === ep.date && isFinite(au.duration) && au.duration > 0) ? au.duration : ep.duration;
     return round2(d || 0);
@@ -1574,7 +1585,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     var e = loadedEp();
     if (!e || au.paused) return;
     var a = adState(e), t = au.currentTime;
-    if (a.pre > 0.5 && t < a.pre - 0.6){
+    if (a.pre > 0.5 && adsTrusted(e) && t < a.pre - 0.6){
       if (stopAt != null && a.pre + 0.05 > stopAt) stopAt = null;
       seekTo(a.pre + 0.05); return;
     }
