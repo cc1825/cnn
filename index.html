@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="데일리 모닝 CNN">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f3ea">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141311">
 <meta name="description" content="CNN 5 Things 실제 방송으로 배우는 영어 — 문장별 구간 재생, 청크별 영·한 색 연동, 모든 단어 뜻풀이와 내 단어장.">
 <meta property="og:title" content="데일리 모닝 CNN — 오늘의 다섯 가지">
 <meta property="og:description" content="실제 CNN 팟캐스트 오디오와 전체 대본으로 배우는 영어 학습 앱">
@@ -18,6 +19,13 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 음원(메가폰)은 리디렉션을 거쳐 내려온다 — 첫 홉과 마지막 CDN 을 미리 열어 둔다 -->
+<link rel="preconnect" href="https://www.podtrac.com">
+<link rel="preconnect" href="https://traffic.megaphone.fm">
+<link rel="preconnect" href="https://dcs-cached.megaphone.fm">
+<link rel="preconnect" href="https://dcs-cached.megaphone.fm" crossorigin>
+<link rel="dns-prefetch" href="https://pdst.fm">
+<link rel="dns-prefetch" href="https://swap.fm">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hahmlet:wght@300..800&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
@@ -31,7 +39,12 @@ html{-webkit-text-size-adjust:100%}
   --read:'Hahmlet','Pretendard',Georgia,serif;
   --sans:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,'Segoe UI',sans-serif;
   --cond:'Barlow Condensed','Pretendard',-apple-system,sans-serif;
-  --play:calc(70px + env(safe-area-inset-top));
+  --play:calc(70px + var(--sat));
+  /* 아이폰 홈 화면 앱: 상태 바와 시스템 유리(블러) 띠가 덮는 높이.
+     이 띠 아래로 내용을 내려야 제목·버튼이 흐려지거나 가려지지 않는다. */
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+  --topguard:calc(var(--sat) + 26px);
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -44,14 +57,14 @@ html,body{margin:0;padding:0}
 body{
   background:var(--paper); color:var(--ink); font-family:var(--sans);
   font-size:15px; line-height:1.6; letter-spacing:-.003em;
-  padding-bottom:calc(126px + env(safe-area-inset-bottom));
+  padding-bottom:calc(126px + var(--sab));
   word-break:keep-all; overflow-wrap:break-word; transition:background .2s;
 }
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
 
 /* ---------- masthead ---------- */
-.mast{padding:22px 0 0;text-align:center}
+.mast{padding:calc(var(--topguard) + 6px) 0 0;text-align:center}
 .mast .eyebrow{font-family:var(--cond);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .mast h1{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;margin:11px 0 0;letter-spacing:-.02em}
 .mast .dateline{display:flex;align-items:center;justify-content:center;gap:11px;margin:13px 0 0}
@@ -99,7 +112,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .src{margin:10px 0 4px;text-align:center;font-size:10px;line-height:1.7;color:var(--ink3);font-family:var(--cond);letter-spacing:.04em}
 
 /* ---------- detail ---------- */
-.topbar{position:sticky;top:0;z-index:20;background:var(--paper)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);padding-top:calc(var(--sat) + 18px)}
 .topbar .in{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--rule);max-width:750px;margin:0 auto}
 .topbar button{font-family:var(--cond);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
 .topbar .pos{font-family:var(--cond);font-size:11px;letter-spacing:.16em;color:var(--ink3)}
@@ -164,13 +177,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .adrow .t b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:0;color:var(--ink2);text-transform:none;font-weight:500}
 .adrow button{font-family:var(--cond);font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 10px 3px;white-space:nowrap}
 
-.artnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;padding:16px 0 calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+.artnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;padding:16px 0 calc(22px + var(--sab));border-top:1px solid var(--rule)}
 .artnav button{font-family:var(--cond);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding:6px 0;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .artnav button:last-child{text-align:right}
 .artnav .sp{flex:1}
 
 /* ---------- vocab ---------- */
-.vhead{padding:22px 0 0}
+.vhead{padding:calc(var(--topguard) + 6px) 0 0}
 .vhead .eyebrow{font-family:var(--cond);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
 .vhead h2{font-family:var(--serif);font-weight:700;font-size:31px;line-height:1.05;margin:8px 0 0;letter-spacing:-.015em}
 .vhead .sub{margin:8px 0 0;font-size:11.5px;color:var(--ink3)}
@@ -227,7 +240,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* gsheet:end */
 
 /* ---------- player ---------- */
-.player{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:32;background:var(--paper2);border-top:1px solid var(--rule2)}
+.player{position:fixed;left:0;right:0;bottom:calc(58px + var(--sab));z-index:32;background:var(--paper2);border-top:1px solid var(--rule2)}
 .player .in{max-width:720px;margin:0 auto;padding:8px 16px 9px;display:grid;grid-template-columns:38px 1fr auto;gap:11px;align-items:center}
 .pp{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper2);display:flex;align-items:center;justify-content:center;flex:none}
 .pp .ic{width:0;height:0;border-left:10px solid currentColor;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent;margin-left:2px}
@@ -247,7 +260,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pctrl .sync{min-width:26px;text-align:center;padding:3px 4px 2px;color:var(--ink3)}
 
 /* ---------- tabbar ---------- */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:33;background:var(--paper2);border-top:1px solid var(--rule2);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:33;background:var(--paper2);border-top:1px solid var(--rule2);padding-bottom:var(--sab)}
 .tabbar .in{max-width:720px;margin:0 auto;display:flex}
 .tabbar button{flex:1;padding:9px 4px 8px;text-align:center;position:relative}
 .tabbar .n{display:block;font-family:var(--cond);font-size:8.5px;letter-spacing:.2em;color:var(--ink3)}
@@ -260,7 +273,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ---------- sheet ---------- */
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(12,10,6,.45);opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:720px;margin:0 auto;background:var(--paper2);border-top:1px solid var(--rule2);border-radius:16px 16px 0 0;box-shadow:var(--shadow);padding:8px 18px calc(16px + env(safe-area-inset-bottom));transform:translateY(112%);transition:transform .26s cubic-bezier(.22,.8,.24,1);max-height:80vh;overflow:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:720px;margin:0 auto;background:var(--paper2);border-top:1px solid var(--rule2);border-radius:16px 16px 0 0;box-shadow:var(--shadow);padding:8px 18px calc(16px + var(--sab));transform:translateY(112%);transition:transform .26s cubic-bezier(.22,.8,.24,1);max-height:80vh;overflow:auto}
 .sheet.on{transform:translateY(0)}
 .grip{width:34px;height:3px;border-radius:2px;background:var(--rule2);margin:3px auto 12px}
 .srow{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
@@ -271,7 +284,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .addbtn{display:block;width:100%;margin-top:14px;padding:12px 0 11px;text-align:center;background:var(--ink);color:var(--paper2);border-radius:3px;font-family:var(--cond);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .addbtn.saved{background:transparent;color:var(--ink3);border:1px solid var(--rule2)}
 .addbtn:active{opacity:.7}
-.toast{position:fixed;left:50%;transform:translate(-50%,14px);bottom:calc(146px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:var(--paper2);font-size:12px;padding:8px 15px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;white-space:nowrap}
+.toast{position:fixed;left:50%;transform:translate(-50%,14px);bottom:calc(146px + var(--sab));z-index:60;background:var(--ink);color:var(--paper2);font-size:12px;padding:8px 15px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- speaking ---------- */
@@ -301,11 +314,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .vtips{margin:7px 0 0;font-size:10.5px;color:var(--ink3)}
 
 /* ---------- bottom docks (player + tab bar, no gap) ---------- */
-.docks{position:fixed;left:0;right:0;bottom:0;z-index:33;background:var(--paper2);padding-bottom:env(safe-area-inset-bottom)}
+.docks{position:fixed;left:0;right:0;bottom:0;z-index:33;background:var(--paper2);padding-bottom:var(--sab)}
 .player{position:static;z-index:auto;bottom:auto}
 .tabbar{position:static;z-index:auto;bottom:auto;padding-bottom:0}
-body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom))}
-.toast{bottom:calc(var(--dockh,112px) + 16px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
+.toast{bottom:calc(var(--dockh,112px) + 16px + var(--sab))}
+/* 상태 바 아래 띠를 종이색으로 덮는다 — 스크롤한 내용이 시스템 블러 띠에서 뭉개지지 않는다 */
+.topcover{position:fixed;left:0;right:0;top:0;height:var(--topguard);background:var(--paper);z-index:19;pointer-events:none}
 .sheet .grip{touch-action:none;cursor:grab;position:relative}
 .sheet .grip:after{content:'';position:absolute;left:50%;top:-8px;width:88px;height:26px;transform:translateX(-50%)}
 .sheet.drag{transition:none}
@@ -313,7 +328,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
 /* ---------- wide ---------- */
 @media (min-width:720px){
   .wrap,.tabbar .in,.player .in{max-width:820px;padding-left:30px;padding-right:30px}
-  .mast{padding-top:34px}
+  .mast{padding-top:calc(var(--topguard) + 8px)}
   .mast h1{font-size:52px}
   .card{grid-template-columns:42px 1fr;gap:14px;padding:21px 0 20px}
   .card .hl{font-size:25px}
@@ -333,6 +348,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
 </style>
 </head>
 <body>
+<div class="topcover" aria-hidden="true"></div>
 
 <div class="wrap">
   <!-- ================= HOME ================= -->
@@ -540,6 +556,17 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     sec = Math.max(0, Math.round(sec||0));
     var m = Math.floor(sec/60), s = sec%60;
     return m + '분' + (s ? ' ' + s + '초' : '');
+  }
+  /* 오늘에서 며칠 전 회차인지 — 일주일(7일) 안쪽만 적고, 그보다 오래된 회차는 빈 문자열 */
+  function relDay(iso){
+    var a = String(iso || '').split('-');
+    if (a.length !== 3) return '';
+    var b = today.split('-');
+    var t = Date.UTC(+a[0], +a[1] - 1, +a[2]);
+    var n0 = Date.UTC(+b[0], +b[1] - 1, +b[2]);
+    var n = Math.round((n0 - t) / 86400000);
+    if (!isFinite(n) || n < 0 || n > 7) return '';
+    return n === 0 ? '오늘' : (n === 1 ? '어제' : n + '일 전');
   }
 
   /* ---------------- episodes ---------------- */
@@ -985,7 +1012,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   au.addEventListener('loadedmetadata', function(){
     paint(); updatePlayerTitle();
     var e = loadedEp();
-    if (e){ clenProbe(e); ensureAds(e, false); }    /* 이 기기가 받은 음원의 프리롤 길이를 지문으로 찾는다 */
+    if (e) ensureAds(e, false);    /* 이 기기가 받은 음원의 프리롤 길이를 지문으로 찾는다 */
   });
   au.addEventListener('play', function(){ setPlayIcon(true); });
   au.addEventListener('pause', function(){
@@ -1051,7 +1078,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   function applyEpisodeChrome(){
     $('#epKicker').textContent = D.show + ' · Ep. ' + fmtDate(D.date);
     $('#epDate').textContent = D.dateKo;
-    $('#epMeta').textContent = '· ' + lenText(loadedEp() === D && dur() ? dur() : D.duration) + (EPLIST.length > 1 ? ' · ' + (curEp+1) + ' / ' + EPLIST.length : '');
+    $('#epMeta').textContent = '· ' + lenText(loadedEp() === D && dur() ? dur() : D.duration) + (relDay(D.date) ? ' · ' + relDay(D.date) : '');
     $('#epSub').textContent = D.episodeKo || '';
     $('#srcLine').textContent = '원본: ' + D.show + ' 「' + D.episode + '」 (' + D.dateKo + ') · 광고 구간은 빼고 뉴스 대본만 실었습니다';
     document.title = '데일리 모닝 CNN — ' + fmtDate(D.date) + ' · 오늘의 다섯 가지';
@@ -1237,8 +1264,12 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
       sk.addEventListener('click', function(){ playRange(s.start, s.end + 0.3, D); });
       row.appendChild(sk);
       a.insertBefore(row, a.children[5] || null);
-      /* 길이를 아직 모른 채 열었다면 여기서 한 번 더 찾아본다(감지 실패·시차 회차 대비) */
-      if (!midKnown && !AD.busy) ensureAds(D, true);
+      /* 길이를 아직 모른 채 열었다면 여기서 한 번 더 찾아본다(감지 실패·시차 회차 대비).
+         지금 그리는 중에 부르면 다시 그리기가 겹치므로 다음 틱으로 미룬다. */
+      if (!midKnown && !AD.busy){
+        var epOpen = D;
+        setTimeout(function(){ if (!adState(epOpen).midKnown) ensureAds(epOpen, true); }, 0);
+      }
     }
 
     var nav = document.createElement('div'); nav.className = 'artnav';
@@ -1656,6 +1687,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
      구해 그 차이만큼 시각을 옮긴다. 광고는 재생 중에 자동으로 건너뛴다. */
   function round2(v){ return Math.round(v * 100) / 100; }
   var AD = { busy: false, status: 'idle', detail: null, promise: null };
+  var rerendering = false;      /* 다시 그리기 재진입 방지 */
   var ADSTORE = 'cnn5.ads.v4';
 
   function adState(ep){
@@ -1674,16 +1706,23 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     var s = round2(a.pre + ep.midAt);
     return { start: s, end: round2(s + a.mid), label: '중간 광고' };
   }
-  /* 지금 알고 있는 pre/mid 를 믿어도 되는가 — 감지 결과·캐시가 있거나, 실제 음원 길이가 기준과 같으면 같은 변형이다 */
-  function adsTrusted(ep){
-    var a = adState(ep);
-    if (a.src !== 'base') return true;
-    var d = curDur(ep);
-    return d > 0 && Math.abs(d - ep.duration) < 0.6;
-  }
+  /* 지금 알고 있는 pre/mid 를 믿어도 되는가 — 감지 결과·캐시가 있거나, 실제 음원 길이를 알고 그 길이가 기준과 같으면 같은 변형이다 */
   function curDur(ep){
     var d = (au.dataset.ep === ep.date && isFinite(au.duration) && au.duration > 0) ? au.duration : ep.duration;
     return round2(d || 0);
+  }
+  /* 실제로 받은 음원의 길이를 알고, 그게 기준 음원과 같다 → 광고 구성도 기준 그대로다.
+     길이를 아직 모를 때(metadata 전)는 '같다'고 말할 수 없다 — 추정으로 판단하지 않는다. */
+  function baseMatches(ep){
+    if (au.error) return true;                     /* 음원을 받을 수 없는 상태 — 잴 것도 없다 */
+    if (au.dataset.ep !== ep.date) return false;
+    var d = au.duration;
+    return isFinite(d) && d > 0 && Math.abs(d - ep.duration) < 0.6;
+  }
+  function adsTrusted(ep){
+    var a = adState(ep);
+    if (a.src !== 'base') return true;
+    return baseMatches(ep);
   }
 
   function adCache(){ try { return JSON.parse(localStorage.getItem(ADSTORE) || '{}') || {}; } catch(e){ return {}; } }
@@ -1699,6 +1738,15 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     var keys = Object.keys(m);
     while (keys.length > 12){ delete m[keys.shift()]; }
     try { localStorage.setItem(ADSTORE, JSON.stringify(m)); } catch(e){}
+    /* 파일 바이트 수는 다음에 '같은 파일인지' 확인하는 열쇠다 — 재생을 막지 않게 뒤에서 채운다 */
+    if (!ep.__clen && !ep.__clenDoing && window.fetch){
+      ep.__clenDoing = true;
+      clenProbe(ep).then(function(n){
+        ep.__clenDoing = false;
+        var r = adRec(ep);
+        if (r && n && !r.clen){ r.clen = n; adRecPut(ep, r); }
+      }, function(){ ep.__clenDoing = false; });
+    }
   }
   function adRecDrop(ep){ var m = adCache(); delete m[ep.date]; try { localStorage.setItem(ADSTORE, JSON.stringify(m)); } catch(e){} }
 
@@ -1818,11 +1866,12 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   /* Range 로 잘라 온 조각은 프레임 중간에서 시작할 수 있다. iOS Safari(WebKit)는 그런 버퍼를
      decodeAudioData 가 EncodingError 로 거절하므로, 첫 유효 프레임 경계까지 앞을 버리고
      마지막 온전한 프레임까지만 남긴다. */
-  function mp3Align(bytes){
+  function mp3Align(bytes, from){
     var n = bytes.length, i, p, end, steps, cand = 0, best = -1, bestEnd = 0;
+    var s = Math.max(0, from || 0);
     /* 여러 후보 중 '가장 길게 이어지는 프레임 사슬'을 고른다 — 음원 데이터 안의 우연한 0xFF 는
        몇 프레임 만에 끊기므로 진짜 프레임 격자가 이긴다 */
-    for (i = 0; i < Math.min(n, 8192) && cand < 24; i++){
+    for (i = s; i < Math.min(n, s + 8192) && cand < 24; i++){
       if (bytes[i] !== 0xFF) continue;
       p = mp3FrameLen(bytes, i); if (!p) continue;
       if (!mp3FrameLen(bytes, i + p)) continue;
@@ -1876,21 +1925,95 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     });
   }
 
-  function findPre(ep, info, dur){
+  /* 이 회차 음원 앞부분을 초 단위로 확보한다.
+     예전에는 헤더(bps)를 읽으려고 0~300KB를 받고, 프리롤 지문을 찾으려고 다시 0초부터 44초(≈860KB)를
+     받아 같은 바이트를 두 번 내려받았다. 이제 회차마다 앞부분을 이어 붙이는 버퍼 하나만 두고
+     모자란 만큼만 Range 로 더 받는다 — 모바일 회선에서 1초 넘게 걸리던 중복 다운로드가 없어진다.
+     첫 요청은 ID3v2 태그(커버 아트 포함, 보통 70KB 안팎)와 첫 프레임을 함께 덮는 크기로 받는다. */
+  var PREFIX_HEAD = 98304;
+  /* ID3v2 태그 길이 — 커버 아트가 들어 있으면 첫 프레임이 수십~수백 KB 뒤에 있다 */
+  function id3Need(b){
+    if (!(b.length > 12 && b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33)) return 0;
+    var n = 10 + ((b[6] << 21) | (b[7] << 14) | (b[8] << 7) | b[9]);
+    return (n > b.length && n < (3 << 20)) ? n + 8192 : 0;
+  }
+  function epPrefix(ep, toSec){
+    var st = ep.__pre || (ep.__pre = { buf: null, info: null, whole: false, q: Promise.resolve() });
+    function append(r){
+      var add = new Uint8Array(r.buf);
+      if (!r.part){ st.buf = add; st.whole = true; return; }
+      var off = st.buf ? st.buf.length : 0;
+      if (!off){ st.buf = add; return; }
+      var all = new Uint8Array(off + add.length);
+      all.set(st.buf); all.set(add, off);
+      st.buf = all;
+    }
+    function more(end){
+      if (st.whole || (st.buf && st.buf.length >= end)) return Promise.resolve(st);
+      var from = st.buf ? st.buf.length : 0;
+      return fetchRange(ep.audio, from, end).then(function(r){ append(r); return st; });
+    }
+    function info(){
+      if (st.info) return Promise.resolve(st.info);
+      return more(PREFIX_HEAD).then(function(){
+        var i = mp3Info(st.buf);
+        if (i){
+          st.info = i;
+          AD.detail = AD.detail || {}; AD.detail.bps = i.bps; AD.detail.id3 = i.id3;
+          return i;
+        }
+        if (st.whole || st.buf.length > (1 << 20)) throw new Error('no mp3 header');
+        /* 큰 ID3 태그 뒤로 첫 프레임까지 이어 받아 다시 찾는다 */
+        return more(id3Need(st.buf) || (st.buf.length + 131072)).then(info);
+      });
+    }
+    function work(){
+      return info().then(function(i){
+        var end = i.id3 + Math.ceil(Math.max(0, toSec) * i.bps) + (i.frame || 0);
+        return more(end);
+      });
+    }
+    /* 같은 회차에 두 요청이 겹치면 받는 구간이 엇갈린다 — 회차별로 한 줄로 세워 앞 요청이 끝난 뒤에 이어 받는다 */
+    var p = st.q.then(function(){ return work(); });
+    st.q = p.then(function(){}, function(){});
+    return p;
+  }
+
+  /* start 에서 limit 이하에서 끝나는 마지막 온전한 프레임 끝 — 디코드는 이 바이트까지만 넘긴다 */
+  function frameTrim(bytes, start, limit){
+    var p = start, end = start;
+    while (p < limit - 4){
+      var l = mp3FrameLen(bytes, p);
+      if (!l || p + l > limit) break;
+      p += l; end = p;
+    }
+    return end;
+  }
+
+  function findPre(ep, dur){
     var hop = ep.align.hop || 0.04;
     var ref = zref(ep.align.anchors[0].env), tBody = ep.align.anchors[0].t;
     var win = 44, tries = 0;
     function go(){
       var to = Math.min(dur, win);
-      return fetchSecs(ep, info, 0, to).then(function(o){
-        var r = findEnv(envOf(o.buf, hop), ref);
-        if (r.c >= 0.55 || to >= dur - 2 || tries >= 2) return { c: r.c, t: r.i >= 0 ? o.at + r.i * hop : null };
-        tries += 1; win += 30;
-        return go();
+      return epPrefix(ep, to).then(function(st){
+        var info = st.info, al = mp3Align(st.buf, info.id3 - 2);
+        if (!al) throw new Error('mp3 sync not found');
+        var lim = Math.min(al.end, info.id3 + Math.ceil((to + 0.5) * info.bps));
+        var end = frameTrim(st.buf, al.start, lim);
+        if (end - al.start < 1000) throw new Error('mp3 sync too short');
+        var cut = st.buf.slice(al.start, end);
+        return decodeBuf(cut.buffer).then(function(ab){
+          var at = Math.max(0, (al.start - info.id3) / info.bps);
+          var r = findEnv(envOf(ab, hop), ref);
+          if (r.c >= 0.55 || to >= dur - 2 || tries >= 2) return { c: r.c, t: r.i >= 0 ? round2(at + r.i * hop) : null };
+          tries += 1; win += 30;
+          return go();
+        });
       });
     }
     return go().then(function(r){
-      AD.detail = { preC: round2(r.c), win: win };
+      AD.detail = AD.detail || {}; AD.detail.preC = round2(r.c); AD.detail.win = win;
       if (r.t == null || r.c < 0.5) return null;
       var pre = round2(r.t - tBody);
       return (pre > -1 && pre < 180) ? pre : null;
@@ -1922,6 +2045,10 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
 
   function applyAds(ep, pre, mid, dur, src){
     var a = adState(ep), oldPre = a.pre;
+    /* 이미 같은 값이 걸려 있으면 아무것도 하지 않는다 — 다시 그리기가 열린 토픽을 다시 그리며
+       같은 자리로 돌아와 무한 재귀(스택 넘침)가 되던 길을 막는다. */
+    if (a.src === src && Math.abs(a.pre - pre) < 0.01 && Math.abs(a.dur - dur) < 0.01
+        && (mid == null || Math.abs(a.mid - mid) < 0.01)) return;
     var prev = adRec(ep);
     a.pre = round2(pre);
     if (mid != null) a.mid = round2(mid);
@@ -1948,13 +2075,17 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   }
 
   function rerenderTimes(){
-    if (view === 'detail'){
-      var y = window.scrollY;
-      openSection(cur, true);
-      try { window.scrollTo(0, y); } catch(e){}
-    } else {
-      renderHome();
-    }
+    if (rerendering) return;              /* 다시 그리기 중에 또 그리기를 부르면 한 번만 처리 */
+    rerendering = true;
+    try {
+      if (view === 'detail'){
+        var y = window.scrollY;
+        openSection(cur, true);
+        try { window.scrollTo(0, y); } catch(e){}
+      } else {
+        renderHome();
+      }
+    } finally { rerendering = false; }
   }
 
   /* 프리롤만 알고 있을 때 중간 광고를 뒤에서 이어서 감지한다(토픽 04를 누르기 전에 준비) */
@@ -1969,22 +2100,37 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   function ensureAds(ep, wantMid){
     if (!ep || !ep.align || !ep.align.anchors || ep.align.anchors.length < 2) return Promise.resolve(false);
     if (!window.fetch || !window.Promise) return Promise.resolve(false);
+    /* 이 회차 음원의 실제 길이를 아직 모르면 재지 않는다 — 기준값으로 재면 '다른 파일'을 같은 파일로 착각한다 */
+    if (au.dataset.ep === ep.date && !au.error && !(au.readyState >= 1)){
+      return new Promise(function(res){
+        var done = false;
+        var go = function(){
+          if (done) return; done = true;
+          au.removeEventListener('loadedmetadata', go);
+          res(ensureAds(ep, wantMid));
+        };
+        au.addEventListener('loadedmetadata', go);
+        setTimeout(function(){ if (!done){ done = true; res(false); } }, 6000);
+      });
+    }
     var dur = curDur(ep);
     if (!dur) return Promise.resolve(false);
     var st = adState(ep);
+    /* 이 기기가 받은 음원 길이가 기준 음원과 같으면 광고 구성도 기준 그대로다 — 지문을 재지 않는다. */
+    if (st.src === 'base' && adsTrusted(ep)){
+      if (ep.midBase > 0.5) st.midKnown = true;
+      st.dur = round2(dur);
+      AD.status = 'base';
+      return Promise.resolve(true);
+    }
     if (st.src !== 'base' && Math.abs(st.dur - dur) < 0.6 && (!wantMid || st.midKnown)){
       if (!wantMid && !st.midKnown) queueMid(ep);   /* 프리롤만 아는 상태 — 중간 광고를 뒤에서 잇는다 */
       return Promise.resolve(true);
     }
-    var c = null;
     var rec = adRec(ep);
     if (adRecMatches(ep, rec, dur)){
-      /* 같은 파일이다 — 재지 않고 저장값으로 바로 재생한다 */
+      /* 같은 파일이다 — 재지 않고 저장값으로 바로 재생한다 (adRecPut 이 바이트 수를 뒤에서 채운다) */
       applyAds(ep, rec.pre, (rec.midKnown && rec.mid != null) ? rec.mid : null, dur, 'cache');
-      clenProbe(ep).then(function(n){
-        var r = adRec(ep);
-        if (r && n && !r.clen){ r.clen = n; adRecPut(ep, r); }
-      });
       if (!wantMid || adState(ep).midKnown) return Promise.resolve(true);
     }
     if (AD.busy){
@@ -1997,20 +2143,16 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     /* 이미 이 음원 길이의 프리롤을 알고 있으면 그것을 쓰고 중간 광고만 찾는다 */
     var havePre = (st.src !== 'base' && Math.abs(st.dur - dur) < 0.6 && st.pre != null);
     AD.busy = true; AD.status = 'running';
-    AD.promise = fetchRange(ep.audio, 0, 300000)
-      .then(function(r){
-        var info = mp3Info(new Uint8Array(r.buf));
-        if (!info) throw new Error('no mp3 header');
-        AD.detail = { bps: info.bps, id3: info.id3 };
-        return (havePre ? Promise.resolve(st.pre) : findPre(ep, info, dur)).then(function(pre){
-          if (pre == null) throw new Error('preroll not found');
-          applyAds(ep, pre, null, dur, 'detected');
-          if (!wantMid){ queueMid(ep); return true; }
-          return findMid(ep, info, pre, dur).then(function(mid){
+    AD.promise = (havePre ? epPrefix(ep, 0.5).then(function(){ return st.pre; }) : findPre(ep, dur))
+      .then(function(pre){
+        if (pre == null) throw new Error('preroll not found');
+        applyAds(ep, pre, null, dur, 'detected');
+        if (!wantMid){ queueMid(ep); return true; }
+        return epPrefix(ep, 0.5).then(function(p){ return findMid(ep, p.info, pre, dur); })
+          .then(function(mid){
             applyAds(ep, pre, mid, dur, 'detected');
             return true;
           });
-        });
       })
       .catch(function(e){ AD.status = 'failed'; AD.detail = AD.detail || {}; AD.detail.err = String((e && e.message) || e); return false; })
       .then(function(ok){ AD.busy = false; AD.promise = null; return ok; });
@@ -2102,7 +2244,11 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
   applyEpisodeChrome();
   renderHome(); renderVocab();
   loadAudio(D, false, function(){ idleShow({ abs: 0 }); });
-  setTimeout(function(){ ensureAds(D, false); }, 900);
+  /* 음원 앞 64KB(MP3 헤더·첫 프레임)는 메타데이터를 기다리지 않고 바로 받아 둔다 —
+     재생을 누를 때 광고 위치를 재느라 기다리지 않게, 감지를 미리 시작한다. */
+  if (window.fetch && D.align && D.align.anchors && D.align.anchors.length > 1) epPrefix(D, 0).catch(function(){});
+  /* 실제 음원 길이(metadata)가 오는 대로 광고 위치를 잰다 — 길이를 모르면 기준 음원과 같은 파일인지 알 수 없다 */
+  whenReady(function(){ if (au.dataset.ep === D.date) ensureAds(D, false); }, 8000);
   window.__app = {
     get D(){ return D; },
     EPISODES: EPLIST,
@@ -2115,6 +2261,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + env(safe-area-inset-bottom)
     resyncAds: resyncAds, idleWant: function(){ return idleWant; }, clenProbe: clenProbe,
     ipa: function(word, cb){ return ipaFor(word, cb); }, speakWord: speakWord,
     probeAnchor: probeAnchor,
+    relDay: relDay,
     setMean: function(k, v){ return setMean(k, v); }, means: function(){ return MEANS; }
   };
 })();
