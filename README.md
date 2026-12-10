@@ -9,7 +9,7 @@ CNN 팟캐스트 **5 Things**의 실제 에피소드 오디오와 전체 대본�
 
 ## 에피소드 (실제 소스)
 
-`data.js`의 `window.EPISODES`에 **최신순 4편**이 들어 있습니다.
+`data.js`의 `window.EPISODES`에 **최신순 6편**이 들어 있습니다 — 2026-12-09은 하루 세 편(12:17·16:45·22:04 UTC)이 모두 실려 있습니다.
 
 | 항목 | 2026-12-09 (최신) | 2026-12-08 | 2026-12-07 | 2026-12-04 |
 |---|---|---|---|---|
@@ -271,3 +271,14 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
   정렬 결과는 `python3 build/score_starts.py ../data.js <asr...>`로 ASR 단어 시각과 대조해 확인합니다(기대값: 모든 문장 +0.28~+0.30초).
 - 콘텐츠를 고칠 때: `build/transcript.py` 수정 → `python3 build/align_ep3.py ... && python3 build/make_data6.py ...`
 - 정렬 확인: `python3 build/verify_starts.py build/aligned_<날짜>_final.json build/asr_<날짜>.json build/asr_<날짜>_64.json` (겹침 0, 1초 이상 어긋남 0).
+
+## 2026-12-10 변경 — 상단 덮개 띠 제거 · 3편 체제 · `최신`/`N일 전`
+
+- **`.topcover` 삭제**: 상태 바 아래를 종이색 띠로 덮던 fixed 덮개를 CSS·DOM에서 없앴습니다. `.mast`·`.vhead`·`.topbar`는 `padding-top: calc(env(safe-area-inset-top) + 14px)`로 시작하고 스크롤하면 내용과 함께 위로 올라갑니다.
+  아이폰 홈 화면 앱에서는 `env(safe-area-inset-top)`가 **0으로 오는 경우**가 있어(2026-12-10 실측, 제호가 상태 바 밑 30px에 있었음) `@media (display-mode:standalone)`에서 `max(calc(sat + 14px), 84px)`로 최소 여백을 보장합니다 — env() 값이 0→59px로 늦게 잡혀도 제호·날짜가 움직이지 않습니다.
+- **스크롤 앵커 드리프트**: 화면을 오가다 제호가 위로 밀리던 현상을 막으려고 `html{overflow-anchor:none}`, `history.scrollRestoration='manual'`, 화면 전환 때 `scrollTo(0,0)`을 즉시 + rAF 두 번 실행, 뒤로가기·탭 전환은 렌더 후 스크롤 순서로 바꿨습니다.
+- **메타 줄**: 최신 편은 `최신`, 그 전은 `1일 전`~`7일 전`(7일 초과는 표기 없음).
+- **하단 플레이어**: `−5`/`+5` → **`<<5`/`>>5`**.
+- **하루 여러 편(3편 체제)**: 편마다 `id`(`2026-12-09-1/2/3`)와 `ed`를 두고, 재생 위치·들은 토픽·광고 캐시·말해보기를 **날짜가 아니라 `id`로** 저장합니다(옛 데이터는 날짜 키로 폴백·이전). `speak.js`도 `window.CNN5_SPEAK[id]`를 먼저 보고 없으면 날짜 키를 봅니다. 단어장 항목에는 `epid`를 함께 남겨 같은 날짜 3편에서 담은 단어를 구분합니다.
+- **새 회차 2편**(2026-12-09): `Microsoft Calls for New Limits on Dangerous AI Capabilities`(12:17 UTC, Kate Bolduan, 50문장·39구·13숙어, 프리롤 3.9초·중간 59.6초)와 `Fed's 2027 Forecast Rattles Wall Street`(22:04 UTC, Afoma DK, 35문장·43구·13숙어, 프리롤 26.9초·중간 61.3초). 두 편 모두 말해보기 5문항, 사전 미해결 0건.
+- 검증(로컬 390×844): 6편 × 6토픽, `최신`·`1일 전`·`2일 전`·`3일 전`·`6일 전` 표기, 세 편 음원 서로 다름, 말해보기 5문항, 사전 미해결 0, 구 시트(표기·IPA·품사), 지문 대조 위치 오차 0.02초 이내(상관 0.57~1.00), 콘솔 에러 0. `_work1210/t_new_episodes.py`·`t_ui_1210.py`.

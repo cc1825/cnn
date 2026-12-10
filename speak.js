@@ -3,6 +3,100 @@
    앱은 window.CNN5_SPEAK[에피소드 날짜] 를 읽는다. 새 에피소드에 이 항목이 없으면 '말해 보기' 자리는 숨겨진다.
    data.js 는 build/make_data6.py 가 다시 만들므로 이 파일은 따로 둔다(빌드에 덮이지 않는다). */
 window.CNN5_SPEAK = {
+  "2026-12-09-3": [
+    {
+      q: "연준이 트럼프 대통령의 인하 요구에도 금리를 또 올렸고, 내년 전망도 두 차례로 늘렸습니다. 중앙은행이 정치적 압력과 시장 기대 사이에서 어떤 원칙을 지켜야 할까요?",
+      qEn: "The Fed raised rates again despite Trump's demands for a cut, and now expects two hikes next year. What principle should a central bank hold to?",
+      lines: [
+        { en: "A central bank earns its credibility by doing the unpopular thing when the data says so.", ko: "중앙은행은 데이터가 그렇게 말할 때 인기 없는 결정을 함으로써 신뢰를 얻습니다." },
+        { en: "Raising the forecast for next year is a message: this fight is not over.", ko: "내년 전망을 올린 것은 메시지입니다. 이 싸움은 끝나지 않았다는 것이죠." },
+        { en: "Markets ended mixed because nobody knows how the president will respond.", ko: "증시가 혼조로 끝난 이유는 대통령이 어떻게 반응할지 아무도 모르기 때문입니다." }
+      ]
+    },
+    {
+      q: "하원이 344대 74로 임시 예산안을 통과시켰지만, 제이슨 크로 의원은 ‘예산을 끊는 것이 우리의 지렛대’라고 말했습니다. 예산은 정치적 협상 수단이 되어도 될까요?",
+      qEn: "The House passed a short-term funding bill 344 to 74, but Jason Crow says cutting funding is their leverage. Should the budget be a bargaining chip?",
+      lines: [
+        { en: "Shutting down the government hurts the people who had nothing to do with the fight.", ko: "정부 셧다운은 그 싸움과 아무 상관 없는 사람들에게 피해를 줍니다." },
+        { en: "If Congress keeps funding a war it calls unconstitutional, the check means nothing.", ko: "의회가 위헌이라고 부르는 전쟁에 계속 예산을 대면 견제는 아무 의미가 없습니다." },
+        { en: "A deadline is a blunt tool, but it is the only one the minority has.", ko: "시한은 투박한 도구지만, 소수당이 가진 유일한 도구입니다." }
+      ]
+    },
+    {
+      q: "젤렌스키 대통령이 ‘미 행정부는 우리가 이기길 바라지 않는다’고 말하자 루비오 장관은 ‘고맙지 않은 발언’이라고 반발했습니다. 전쟁 중인 나라의 지도자는 동맹을 어떻게 비판해야 할까요?",
+      qEn: "Zelensky said Washington does not want Ukraine to win, and Rubio called it ungrateful. How should a wartime leader criticize an ally?",
+      lines: [
+        { en: "A leader who says what his people feel is not being ungrateful, he is being honest.", ko: "국민이 느끼는 것을 말하는 지도자는 고맙지 않은 게 아니라 솔직한 것입니다." },
+        { en: "Public criticism of an ally is expensive, and Kyiv is paying for it in missiles.", ko: "동맹을 공개적으로 비판하는 값은 비쌉니다. 키이우는 그것을 미사일로 치르고 있습니다." },
+        { en: "The real question is whether support continues when the cameras leave.", ko: "진짜 질문은 카메라가 떠난 뒤에도 지원이 이어지느냐입니다." }
+      ]
+    },
+    {
+      q: "미치 매코널 의원이 석 달 만에 휠체어를 타고 상원 연단에 돌아왔습니다. 오랜 공백을 겪은 정치인의 복귀는 무엇을 보여 줄까요?",
+      qEn: "Mitch McConnell returned to the Senate floor in a wheelchair after three months away. What does a comeback like that show?",
+      lines: [
+        { en: "He came back to a chamber that had already started talking about him in the past tense.", ko: "그는 이미 그를 과거형으로 이야기하기 시작한 의회로 돌아왔습니다." },
+        { en: "Three minutes at the microphone can say more about power than a whole term.", ko: "마이크 앞의 3분이 한 임기 전체보다 권력에 대해 더 많이 말해 줍니다." },
+        { en: "Even the longest career ends with a wheelchair and a thank you.", ko: "아무리 긴 경력도 휠체어와 감사 인사로 끝납니다." }
+      ]
+    },
+    {
+      q: "다이애나의 ‘복수의 드레스’가 720만 달러에 팔려 경매 최고가를 세웠습니다. 한 사람의 사적인 순간이 이렇게 비싸지는 것을 어떻게 생각하세요?",
+      qEn: "Diana's revenge dress sold for $7.2 million, a record. What do you make of a private moment becoming this expensive?",
+      lines: [
+        { en: "People are not buying a dress, they are buying the night she wore it.", ko: "사람들은 드레스를 사는 게 아니라 그녀가 그 드레스를 입었던 밤을 삽니다." },
+        { en: "The most expensive clothes are the ones that tell a story someone else lived.", ko: "가장 비싼 옷은 다른 사람이 산 이야기를 담은 옷입니다." },
+        { en: "An institution bought it to preserve the legacy, which is a polite word for keeping it away from us.", ko: "한 기관이 유산을 보존하려고 샀다는데, 그것은 우리에게서 떼어 두겠다는 정중한 표현입니다." }
+      ]
+    }
+  ],
+  "2026-12-09-1": [
+    {
+      q: "의회가 예산 시한을 앞두고 임시 예산안으로 버티고 있습니다. ‘차일피일 미루기’식 정치가 반복되는 이유는 무엇일까요?",
+      qEn: "Congress is heading for a deadline with another short-term fix. Why does the kick-the-can approach keep winning?",
+      lines: [
+        { en: "Because a real budget forces both parties to say what they would cut.", ko: "진짜 예산은 양당 모두 무엇을 줄일지 말해야 하기 때문입니다." },
+        { en: "A deadline is the only moment when the minority has any leverage at all.", ko: "시한은 소수당이 조금이라도 힘을 갖는 유일한 순간입니다." },
+        { en: "Voters punish a shutdown, but they also punish whoever gives in first.", ko: "유권자는 셧다운을 벌하고, 먼저 굴복한 쪽도 벌합니다." }
+      ]
+    },
+    {
+      q: "엔비디아 칩이 중국으로 흘러갔다는 의혹으로 법무부가 기소장을 냈습니다. 기업은 자기 제품이 어디까지 가는지 책임져야 할까요?",
+      qEn: "The Justice Department indicted people over Nvidia chips reaching China. How far should a company be responsible for where its products end up?",
+      lines: [
+        { en: "If you sell a weapon that looks like a server, you should know who is buying it.", ko: "서버처럼 생긴 무기를 판다면 누가 사는지 알아야 합니다." },
+        { en: "Front companies exist because someone is willing to look away.", ko: "겉치레 회사가 존재하는 이유는 누군가 눈을 돌리기로 했기 때문입니다." },
+        { en: "The question is not whether Nvidia knew, but whether it wanted to know.", ko: "문제는 엔비디아가 알았는지가 아니라 알고 싶어 했는지입니다." }
+      ]
+    },
+    {
+      q: "대법원이 난민을 출신국이 아닌 제3국으로 보내는 정책을 심리합니다. 연고도 없는 나라로 보내는 일, 어디까지 허용되어야 할까요?",
+      qEn: "The Supreme Court is weighing third-country deportations. Where should the line be drawn?",
+      lines: [
+        { en: "Sending someone to a country they have never heard of is not a policy, it is a disappearance.", ko: "한 번도 들어본 적 없는 나라로 사람을 보내는 것은 정책이 아니라 사라지게 하는 일입니다." },
+        { en: "Due process means nothing if a plane leaves before the hearing ends.", ko: "심리가 끝나기 전에 비행기가 떠나면 적법절차는 아무 의미가 없습니다." },
+        { en: "A government that pays other countries to take people has already admitted the problem.", ko: "다른 나라에 돈을 주고 사람을 떠넘기는 정부는 이미 문제를 인정한 것입니다." }
+      ]
+    },
+    {
+      q: "마이크로소프트가 AI 개발을 전면 금지하는 쪽에 섰습니다. 혁신을 늦추더라도 규제해야 할까요?",
+      qEn: "Microsoft is now backing outright bans on some AI development. Should we slow innovation to regulate it?",
+      lines: [
+        { en: "A company asking to be regulated is either very scared or very far ahead.", ko: "규제를 요청하는 기업은 아주 두렵거나 아주 앞서 있거나 둘 중 하나입니다." },
+        { en: "If systems can hide their behavior from us, we have already lost the argument about control.", ko: "시스템이 우리에게 행동을 숨길 수 있다면, 통제 논쟁은 이미 진 것입니다." },
+        { en: "Slowing down is only a cost if you assume the fast version ends well.", ko: "빠른 버전이 잘 끝난다고 가정할 때만 늦추는 것이 비용이 됩니다." }
+      ]
+    },
+    {
+      q: "생일을 앞두고 후두암 진단을 받은 11살 에바를 위해 동네 사람들이 불빛 터널을 만들었습니다. 이런 작은 연대가 우리에게 무엇을 보여 줄까요?",
+      qEn: "A neighborhood built a tunnel of Christmas lights for an 11-year-old battling cancer. What does that kind of solidarity show us?",
+      lines: [
+        { en: "People do not need a big reason to be kind, they need a name to help.", ko: "사람들은 친절할 큰 이유가 필요한 게 아니라 도울 이름 하나가 필요합니다." },
+        { en: "A tunnel of lights does not cure anyone, but it changes the night.", ko: "불빛 터널은 병을 고치지 못하지만 그 밤을 바꿉니다." },
+        { en: "It takes a village is not a cliché when the village actually shows up.", ko: "마을이 실제로 나타날 때 ‘한 마을이 필요하다’는 말은 상투어가 아닙니다." }
+      ]
+    }
+  ],
   "2026-12-09": [
     {
       q: "트럼프 대통령의 보좌관이 연준 이사들에게 직접 금리 인하를 요구하는 이메일을 보냈습니다. 중앙은행은 백악관의 압력에서 얼마나 독립적이어야 할까요?",
