@@ -44,7 +44,7 @@ html{-webkit-text-size-adjust:100%}
      이 띠 아래로 내용을 내려야 제목·버튼이 흐려지거나 가려지지 않는다. */
   --sat:env(safe-area-inset-top,0px);
   --sab:env(safe-area-inset-bottom,0px);
-  --topguard:calc(var(--sat) + 26px);
+  --topguard:calc(var(--sat) + 30px);
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -112,7 +112,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .src{margin:10px 0 4px;text-align:center;font-size:10px;line-height:1.7;color:var(--ink3);font-family:var(--cond);letter-spacing:.04em}
 
 /* ---------- detail ---------- */
-.topbar{position:sticky;top:0;z-index:20;background:var(--paper);padding-top:calc(var(--sat) + 18px)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);padding-top:var(--topguard)}
 .topbar .in{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--rule);max-width:750px;margin:0 auto}
 .topbar button{font-family:var(--cond);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
 .topbar .pos{font-family:var(--cond);font-size:11px;letter-spacing:.16em;color:var(--ink3)}
