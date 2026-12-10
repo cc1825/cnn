@@ -84,6 +84,9 @@ build/asr_chunked.py  겹쳐 자른 창으로 단어 타임스탬프를 뽑는�
 build/verify_starts.py  문장 시작을 ASR 두 벌과 대조 · 겹침 0건 확인
 build/probeAnchor 함수 (index.html)  실제 받은 음원에서 임의 지문 위치를 재는 진단용
 build/make_idioms.py   숙어·구동사·관용표현 목록 생성 (에피소드당 10~15개, 문장 안 존재 검사)
+build/make_nouns.py    문맥상 한 덩어리인 복합 명사·고유명사 구 목록 생성 (청크 안 포함·숙어와 겹침 검사, IPA는 단어별 표를 이어 붙임)
+build/nouns.json       위 스크립트의 결과 — 에피소드별 구 42·45·46·29개 (표기·뜻·품사·IPA)
+build/ipa_extra.json   ipa.js 표에 없어 dictionaryapi.dev 에서 받아 둔 단어의 IPA (구 IPA 조합용)
 build/score_starts.py  정렬 결과를 ASR 단어 시각과 대조해 오차 보고
 test_desktop.py   Playwright 1280×800 검증
 test_sheets.py    Playwright Google 시트 동기화 검증 (가짜 GIS·Drive·Sheets 응답 · drive.file 단독 스코프 확인)
@@ -126,7 +129,7 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
   날짜·부제·토픽·음원(`src`)이 한 번에 바뀌고 `2 / 2` 위치가 표시됩니다. `data.js`의 `window.EPISODES` 배열(최신순)에 객체를 더하면 그대로 늘어납니다. 지난 날짜의 `들은 토픽`은 따로 기록됩니다.
 - **홈 화면 앱(PWA)**: `manifest.webmanifest`(이름/짧은 이름 **데일리 모닝 CNN**, `standalone`, `start_url: ./`, 테마 `#CC0000`, 배경 `#faf7f2`)와
   `apple-mobile-web-app-*` 메타·`apple-touch-icon`·PNG 아이콘(180/192/512)으로 홈 화면에 추가해 앱처럼 열립니다. 아이콘은 CNN 톤의 빨강(#CC0000) 바탕에 흰 CNN 레터링입니다.
-- **미니 플레이어(하단 고정)**: 재생/일시정지, −5초/+5초, 배속 0.8x·1.0x·1.2x, 진행바(클릭 seek), 현재/전체 시간, 광고 위치 다시 맞추기(`↻`).
+- **미니 플레이어(하단 고정)**: 재생/일시정지, −5초/+5초, 배속 **1.0x → 0.8x → 0.7x** 세 단계 순환(1.0x가 가장 빠르고 그보다 빠른 배속은 없다), 진행바(클릭 seek), 현재/전체 시간, 광고 위치 다시 맞추기(`↻`).
   에피소드 화면에 들어오면 슬라이더는 **그 음원의 0초**에 놓입니다(직전에 들던 위치로 점프하지 않습니다).
   토픽(01~05)으로 들어가면 슬라이더가 **그 토픽 첫 문장 시작점**으로 옮겨지고, 슬라이더의 ▶ 를 누르면 그 첫 문장부터 재생됩니다.
   첫 재생 시 프리롤 광고는 자동으로 건너뜁니다.
@@ -139,6 +142,8 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
 - **말해 보기(Nuance Labs)**: 편마다 **토론·의견 질문 5개**를 한국어로 먼저 보여 주고, 질문마다 그 주제로 말할 때 바로 쓸 수 있는 **영어 문장 2~3개와 한국어 해석**을 붙입니다(`speak.js`).
   질문 아래 영어 질문 한 줄도 함께 두고, `Nuance Labs에서 말하기 연습 →`(https://app.nuancelabs.ai/) 버튼으로 이어집니다. 다 들었는지에 따라 안내 문구가 바뀝니다.
 - **숙어는 한 덩어리로**: `set off`, `fall through`, `on the run` 처럼 숙어로 쓰인 구간은 단어로 쪼개지 않고 하나의 탭 대상으로 그립니다(옅은 밑줄 + `∗`). 누르면 그 숙어의 뜻만 뜨고 `이 숙어 담기`로 통째로 단어장에 들어갑니다. 에피소드당 10~15개만 골라 화면을 어지럽히지 않습니다(`build/make_idioms.py`).
+- **복합 명사·고유명사 구도 한 덩어리로**: `Federal Reserve`, `interest rates`, `Prime Minister`, `air defense` 처럼 두세 단어가 그 문장에서 한 덩어리로 쓰인 곳은 단어로 쪼개지 않고 하나의 탭 대상으로 그립니다(숙어와 같은 옅은 밑줄, `∗`는 없음). 누르면 **표기 · 발음기호(`/ˈfɛdɝəɫ ɹiˈzɝv/`) · 품사 배지(`고유`/`명`) · 문맥에 맞는 뜻 · 그 문장**이 한 번에 뜨고 `이 구 담기`로 통째로 단어장에 들어갑니다. 단어장 카드에서도 `▶ 발음`과 `▶ 문장 듣기`가 그대로 동작합니다. 네 편(12-09·12-08·12-07·12-04)의 대본 전체에서 실제로 붙어 쓰인 구를 손으로 골라 **42·45·46·29개**(총 162개)를 넣었고,
+  발음기호는 `ipa.js`의 단어별 IPA를 이어 붙여 만들고(구 결합 표시), 표에 없는 단어만 사전 API로 보충합니다(`build/make_nouns.py` → `build/nouns.json`).
 - **문맥 뜻 보강**: 기본 사전 뜻이 그 문장과 어긋나는 단어는 에피소드별 `ctx` 뜻으로 보여 줍니다. 그래도 다르면 `내 단어장` 카드에서 뜻을 눌러 고칠 수 있습니다(시트 `mean` 열까지 동기화).
 - **단어 시트 스와이프 닫기**: 시트를 아래로 끌어(70px 이상) 닫습니다. 닫기 버튼·바깥 탭, 손잡이 마우스 드래그도 그대로 동작합니다.
 - **하단 바 간격 0**: 재생 바와 탭 바를 `.docks` 한 덩어리로 묶어 화면 아래에 딱 붙입니다(중간에 뜨는 틈 없음).
@@ -205,6 +210,15 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
 - 화자 표기: `DAVID` / `MATT EGAN`(CNN 비즈니스팀) / `ISOBEL YEUNG`(CNN) / `NIKA`(가명 이주민). 육성 3문장(02.08~02.10)은 `clip=true`로 주황 배지.
 - 스크린샷: `live1210-mobile-home.png`, `live1210-mobile-sec01.png`, `live1210-mobile-sec04.png`, `live1210-03-vocab.png`, `live1210-04-speak.png`.
 
+## 검증 결과 — 복합 명사·고유명사 구 · 배속 3단계 (로컬·라이브 · 2026-12-10)
+
+- **구 목록**: 네 편 대본 전체(52·58·67·57문장)에서 그 문장에 한 덩어리로 쓰인 2~3단어 복합 명사·고유명사만 골라 **12-09 42개 · 12-08 45개 · 12-07 46개 · 12-04 29개(총 162개)**. `build/make_nouns.py` 가 ⓐ 그 문장에 실제로 있는지 ⓑ **한 청크 안에 들어 있는지**(청크 경계를 걸치면 한 덩어리로 그릴 수 없다) ⓒ 숙어·다른 구와 겹치지 않는지 ⓓ 2~3단어인지 ⓔ 품사가 `명`/`고유`인지 를 전수 검사하고 하나라도 어긋나면 빌드를 멈춥니다(이번에 `traffic stop` 문장 번호·`ethical design`↔`design requirements` 겹침 2건을 이 검사로 잡았습니다).
+- **IPA**: `ipa.js`의 단어별 IPA를 이어 붙여 구 표시(`/ˈfɛdɝəɫ ɹiˈzɝv/`·`/ˈpɹaɪm ˈmɪnəstɝ/`·`/ˈɛɹ dɪˈfɛns/`). 기능어(`of`·`the`·`to`)는 약형(`əv`·`ðə`·`tə`)으로, 표에 없는 단어(`prosecutor`·`valentine`)는 사전 API로 한 번 받아 `build/ipa_extra.json`에 남기고, 숫자·약어(`U.S.`·`777`·`Billboard Hot 100`)는 직접 적었습니다. 162개 전부 슬래시로 감싼 한 덩어리 표기가 나옴을 확인했습니다.
+- **렌더링**: `Federal Reserve`·`interest rates`(12-09 01), `Prime Minister`(12-09 04.02), `air defense`(12-09 05.07) 모두 `.w.trmw` 한 버튼으로 그려지고, 그 문장에서 `Federal` 같은 낱말 버튼이 따로 남지 않습니다(숙어 `.idmw`는 `∗` 그대로, 동작 회귀 없음).
+- **단어 시트**: 표기 + IPA + 품사 배지(`고유`/`명`) + 문맥 뜻 + 그 문장 + `이 구 담기`가 한 번에 뜨고, 담으면 단어장 카드에 품사·IPA·`▶ 발음`·`▶ 문장 듣기`가 함께 저장됩니다. `▶ 문장 듣기`는 본문 314.1초 문장으로 정확히 seek(기기 광고 길이 반영 뒤 316.5초 = 재생 경과분).
+- **배속**: 버튼 순환 실측 `1.0x → 0.8x → 0.7x → 1.0x`, `playbackRate` 최대값 1.0(1.2x·1.25x 없음).
+- **환경**: 390×844 · Chromium 159. 로컬 `tools1210/t_terms_local.py` 25개 검사 ALL PASS, 콘솔 에러 0, 가로 넘침 0. 스크린샷 `tools1210/shots/`(`sheet-federal-reserve.png`·`sheet-prime-minister.png`·`sheet-air-defense.png`·`vocab-terms.png`·`local-01.png`·`local-05.png`).
+
 ## 검증 결과 (Playwright, 최종 실행 ALL PASS)
 
 390×844 모바일 · 1280×800 데스크톱 · 390×844 미니앱 판 · Google 시트 동기화(가짜 응답):
@@ -252,6 +266,7 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
   `python3 build/align_ep3.py transcript_<날짜> build/asr_<날짜>.json build/aligned_<날짜>.json`로 정렬합니다(앞머리 0.3초 여유가 여기서 붙습니다).
   새 단어는 `build/words_1204.py` 같은 모듈에 (품사, 뜻, 문맥)으로 채우고 `build/make_data6.py`에 에피소드를 넣어
   `python3 build/make_data6.py <audio_map.json>`로 `data.js`를 다시 만듭니다(본문 기준 시각 + 프리롤/중간 광고 구조 + 지문 2개까지 한 번에).
+  숙어는 `build/make_idioms.py`의 `IDIOMS`에 10~15개, **복합 명사·고유명사 구**는 `build/make_nouns.py`의 `NOUNS`에 그 편에서 한 덩어리로 쓰인 만큼 넣고 각각 `python3 build/make_idioms.py && python3 build/make_nouns.py`를 돌립니다(`nouns.json`은 `make_data6.py`가 읽어 `data.js`의 `terms`로 넣습니다).
   정렬 결과는 `python3 build/score_starts.py ../data.js <asr...>`로 ASR 단어 시각과 대조해 확인합니다(기대값: 모든 문장 +0.28~+0.30초).
 - 콘텐츠를 고칠 때: `build/transcript.py` 수정 → `python3 build/align_ep3.py ... && python3 build/make_data6.py ...`
 - 정렬 확인: `python3 build/verify_starts.py build/aligned_<날짜>_final.json build/asr_<날짜>.json build/asr_<날짜>_64.json` (겹침 0, 1초 이상 어긋남 0).

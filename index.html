@@ -145,6 +145,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .w:active{background:var(--accentSoft);color:var(--accent)}
 .w.idmw{background:linear-gradient(180deg,transparent 62%,var(--accentSoft) 62%);font-weight:600;white-space:nowrap}
 .w.idmw:after{content:'∗';font-size:.62em;vertical-align:super;color:var(--accent);margin-left:1px}
+/* 복합 명사·고유명사 구(2~3단어가 한 덩어리로 쓰인 곳) — 숙어와 같은 덩어리 표시, 별표는 없다 */
+.w.trmw{background:linear-gradient(180deg,transparent 62%,var(--accentSoft) 62%);font-weight:600;white-space:nowrap}
 .ko{margin-top:10px;font-size:12.8px;line-height:2;color:var(--ink3)}
 .kch{padding:1px 2px;margin-right:.28em;border-radius:2px;cursor:pointer;border-bottom:2px solid var(--t);transition:background-color .15s,color .15s}
 .kch.on{background-color:var(--t);color:var(--ink);border-bottom:2px solid var(--c)}
@@ -278,6 +280,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .grip{width:34px;height:3px;border-radius:2px;background:var(--rule2);margin:3px auto 12px}
 .srow{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
 .sw{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.015em;word-break:break-word}
+.sipa{font-family:var(--cond);font-size:13px;letter-spacing:.02em;color:var(--ink3);white-space:nowrap}
+.sipa:empty{display:none}
 .smean{margin-top:6px;font-size:16px;font-weight:600;line-height:1.45}
 .snote{margin-top:7px;padding-left:10px;border-left:2px solid var(--rule2);font-size:11.5px;line-height:1.65;color:var(--ink3)}
 .sctx{margin-top:9px;font-family:var(--read);font-size:12px;line-height:1.55;color:var(--ink2);font-style:italic}
@@ -462,7 +466,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet">
   <div class="grip"></div>
-  <div class="srow"><span class="sw" id="sw">word</span><span class="pos" id="spos">n.</span></div>
+  <div class="srow"><span class="sw" id="sw">word</span><span class="sipa" id="sipa"></span><span class="pos" id="spos">n.</span></div>
   <div class="smean" id="smean">뜻</div>
   <div class="snote" id="snote"></div>
   <div class="sctx" id="sctx"></div>
@@ -751,7 +755,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
 
   /* ---------------- player ---------------- */
   var stopAt = null;
-  var SPEEDS = [0.8, 1.0, 1.2], spdIdx = 1;
+  /* 재생 속도는 1.0x → 0.8x → 0.7x 세 단계만 — 1.0x가 가장 빠르다(빠른 배속 없음) */
+  var SPEEDS = [1.0, 0.8, 0.7], spdIdx = 0;
   var pp = $('#pp'), track = $('#track'), fill = $('#fill'), knob = $('#knob'), ptime = $('#ptime'), ptitle = $('#ptitle');
 
   function setPlayIcon(on){
@@ -1146,18 +1151,22 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   }
 
   /* ---------------- detail ---------------- */
-  /* 숙어로 쓰인 구간은 단어로 쪼개지 않고 한 덩어리로 만든다 — 탭하면 숙어 뜻만 뜬다 */
+  /* 숙어·복합 명사·고유명사로 쓰인 구간은 단어로 쪼개지 않고 한 덩어리로 만든다 — 탭하면 그 구의 뜻만 뜬다 */
   function splitWords(text, sentence){
     var frag = document.createDocumentFragment();
     var low = text.toLowerCase();
     var spans = [];
-    if (sentence && D.idioms){
-      D.idioms.forEach(function(idm){
-        var at = low.indexOf(idm.p.toLowerCase());
-        if (at >= 0) spans.push({ at: at, to: at + idm.p.length, idm: idm });
+    function collect(list, kind){
+      (list || []).forEach(function(it, i){
+        var p = String(it.p || '').toLowerCase();
+        if (!p) return;
+        var at = low.indexOf(p);
+        if (at >= 0) spans.push({ at: at, to: at + p.length, it: it, kind: kind, idx: i });
       });
     }
-    spans.sort(function(a, b){ return a.at - b.at; });
+    if (sentence){ collect(D.idioms, 'i'); collect(D.terms, 't'); }
+    /* 같은 자리에서 시작하면 긴 구를 먼저 잡는다(짧은 구가 안에 들어 있는 경우) */
+    spans.sort(function(a, b){ return (a.at - b.at) || (b.to - a.to); });
 
     function plainWords(str){
       str.split(/(\s+)/).forEach(function(p){
@@ -1183,11 +1192,11 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       plainWords(text.slice(pos, sp.at));
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'w idmw';
+      b.className = 'w ' + (sp.kind === 'i' ? 'idmw' : 'trmw');
       b.textContent = text.slice(sp.at, sp.to);
-      b.dataset.w = sp.idm.d;
+      b.dataset.w = sp.it.d;
       b.dataset.ex = sentence;
-      b.dataset.idm = sp.idm.d + '|' + sp.idm.m;
+      b.dataset.ph = sp.kind + sp.idx;      /* i3 = idioms[3], t7 = terms[7] */
       frag.appendChild(b);
       pos = sp.to;
     });
@@ -1376,28 +1385,46 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   }
 
   /* ---------------- word sheet ---------------- */
-  var sheet = $('#sheet'), scrim = $('#scrim'), curWord = null, curIdiom = null;
-  function idiomKey(idm){ return String(idm.d || idm.p || '').toLowerCase(); }
-  function openSheet(raw, ex, idiom){
-    var r = idiom
-      ? { key: null, info: { pos: '숙어', mean: idiom.m, note: '구동사·관용표현 — 덩어리째 익혀 두면 말할 때 바로 나옵니다' } }
+  var sheet = $('#sheet'), scrim = $('#scrim'), curWord = null, curPhrase = null;
+  /* dataset.ph: i3 = 이 편의 숙어 3번, t7 = 복합 명사·고유명사 구 7번 */
+  function phraseAt(code){
+    if (!code) return null;
+    var kind = code.charAt(0), i = parseInt(code.slice(1), 10);
+    var list = kind === 'i' ? (D.idioms || []) : (D.terms || []);
+    var it = list[i];
+    if (!it) return null;
+    return { kind: kind, d: it.d, p: it.p, m: it.m, pos: it.pos, ipa: it.ipa, note: it.note };
+  }
+  function phraseKey(it){ return String(it.d || it.p || '').toLowerCase(); }
+  function phraseNote(it){
+    if (it.kind === 'i') return '구동사·관용표현 — 덩어리째 익혀 두면 말할 때 바로 나옵니다';
+    if (it.note) return it.note;
+    return it.pos === '고유'
+      ? '고유명사 — 이름 하나로 굳어진 구입니다(앞뒤 단어를 붙여 익히세요)'
+      : '복합 명사 — 두 단어가 한 덩어리로 굳어진 구입니다(앞뒤 단어를 붙여 익히세요)';
+  }
+  function openSheet(raw, ex, phrase){
+    var r = phrase
+      ? { key: null, info: { pos: phrase.kind === 'i' ? '숙어' : (phrase.pos || '명'), mean: phrase.m, note: phraseNote(phrase) } }
       : wordInfo(raw);
-    curWord = r.key; curIdiom = idiom || null;
-    $('#sw').textContent = idiom ? idiom.d : raw;
+    curWord = r.key; curPhrase = phrase || null;
+    $('#sw').textContent = phrase ? phrase.d : raw;
+    $('#sipa').textContent = (phrase && phrase.ipa) ? phrase.ipa : '';
     $('#spos').textContent = r.info.pos;
     var ctxMean = null;
-    if (!idiom && r.key){
+    if (!phrase && r.key){
       if (Object.prototype.hasOwnProperty.call(MEANS, r.key)) ctxMean = MEANS[r.key];
       else if (D.ctx && D.ctx[r.key]) ctxMean = D.ctx[r.key];
     }
     $('#smean').textContent = ctxMean || r.info.mean;
     $('#snote').textContent = r.info.note || '';
     $('#sctx').textContent = ex ? '“' + ex + '”' : '';
-    var saved = idiom
-      ? vocab.some(function(v){ return v.w === idiomKey(idiom) && v.ep === D.date; })
+    var saved = phrase
+      ? vocab.some(function(v){ return v.w === phraseKey(phrase) && v.ep === D.date; })
       : (r.key && vocab.some(function(v){ return v.w === r.key && v.ep === D.date; }));
     var btn = $('#addbtn');
-    btn.textContent = saved ? '단어장에 담겨 있음 ✓' : (idiom ? '이 숙어 담기' : '단어장에 담기');
+    btn.textContent = saved ? '단어장에 담겨 있음 ✓'
+      : (phrase ? (phrase.kind === 'i' ? '이 숙어 담기' : '이 구 담기') : '단어장에 담기');
     btn.classList.toggle('saved', !!saved);
     sheet.classList.add('on'); scrim.classList.add('on');
   }
@@ -1407,15 +1434,19 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     var ex = $('#sctx').textContent.replace(/^“|”$/g, '');
     var hit = findSentByText(ex, D);
     var entry;
-    if (curIdiom){
-      var key = idiomKey(curIdiom);
+    if (curPhrase){
+      var key = phraseKey(curPhrase);
       if (vocab.some(function(v){ return v.w === key && v.ep === D.date; })){ closeSheet(); return; }
       entry = {
-        w: key, display: curIdiom.d, pos: '숙어', mean: curIdiom.m, note: '구동사·관용표현', ex: ex,
+        w: key, display: curPhrase.d,
+        pos: curPhrase.kind === 'i' ? '숙어' : (curPhrase.pos || '명'),
+        mean: curPhrase.m, note: phraseNote(curPhrase), ex: ex,
         ep: D.date, audio: D.audio,
         t0: hit ? hit.start : null, t1: hit ? hit.end : null,
         added: today, st: 'study', updatedAt: new Date().toISOString()
       };
+      /* 구의 발음기호는 데이터에 미리 만들어진 것(단어별 IPA를 이어 붙인 표시)을 그대로 쓴다 */
+      if (curPhrase.ipa) entry.ipa = curPhrase.ipa;
     } else {
       var w = curWord; if (!w) return;
       if (vocab.some(function(v){ return v.w === w && v.ep === D.date; })){ closeSheet(); return; }
@@ -1429,25 +1460,20 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     }
     vocab.unshift(entry);
     save(); renderStatus(); renderVocab();
-    /* 발음기호는 저장할 때 한 번 받아 둔다 — 받지 못하면 그 칸만 생략된다 */
-    if (!curIdiom) ipaFor(entry.w, function(ipa){
+    /* 발음기호는 저장할 때 한 번 받아 둔다 — 받지 못하면 그 칸만 생략된다(구는 위에서 이미 붙였다) */
+    if (!curPhrase) ipaFor(entry.w, function(ipa){
       if (!ipa) return;
       entry.ipa = ipa; save();
       if (view === 'vocab') renderVocab();
     });
     if (window.CNN5Sheets && window.CNN5Sheets.noteAdded) window.CNN5Sheets.noteAdded(entry);
-    toast(curIdiom ? '숙어를 단어장에 담았습니다' : '단어장에 담았습니다');
+    toast(curPhrase ? (curPhrase.kind === 'i' ? '숙어를 단어장에 담았습니다' : '구를 단어장에 담았습니다') : '단어장에 담았습니다');
     closeSheet();
   });
   document.addEventListener('click', function(e){
     var w = e.target.closest && e.target.closest('.w');
     if (!w) return;
-    var idiom = null;
-    if (w.dataset.idm){
-      var bits = w.dataset.idm.split('|');
-      idiom = { d: bits[0], m: bits[1], p: w.textContent };
-    }
-    openSheet(w.dataset.w, w.dataset.ex, idiom);
+    openSheet(w.dataset.w, w.dataset.ex, phraseAt(w.dataset.ph));
   });
 
   /* ---------------- sheet: 아래로 스와이프해 닫기 ---------------- */
