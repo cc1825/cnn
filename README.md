@@ -141,8 +141,8 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
   재생 중인 문장은 종이색 음영과 붉은 번호로 표시되고, 청크가 시간에 따라 차례로 켜집니다.
 - **말해 보기(Nuance Labs)**: 편마다 **토론·의견 질문 5개**를 한국어로 먼저 보여 주고, 질문마다 그 주제로 말할 때 바로 쓸 수 있는 **영어 문장 2~3개와 한국어 해석**을 붙입니다(`speak.js`).
   질문 아래 영어 질문 한 줄도 함께 두고, `Nuance Labs에서 말하기 연습 →`(https://app.nuancelabs.ai/) 버튼으로 이어집니다. 다 들었는지에 따라 안내 문구가 바뀝니다.
-- **숙어는 한 덩어리로**: `set off`, `fall through`, `on the run` 처럼 숙어로 쓰인 구간은 단어로 쪼개지 않고 하나의 탭 대상으로 그립니다(옅은 밑줄 + `∗`). 누르면 그 숙어의 뜻만 뜨고 `이 숙어 담기`로 통째로 단어장에 들어갑니다. 에피소드당 10~15개만 골라 화면을 어지럽히지 않습니다(`build/make_idioms.py`).
-- **복합 명사·고유명사 구도 한 덩어리로**: `Federal Reserve`, `interest rates`, `Prime Minister`, `air defense` 처럼 두세 단어가 그 문장에서 한 덩어리로 쓰인 곳은 단어로 쪼개지 않고 하나의 탭 대상으로 그립니다(숙어와 같은 옅은 밑줄, `∗`는 없음). 누르면 **표기 · 발음기호(`/ˈfɛdɝəɫ ɹiˈzɝv/`) · 품사 배지(`고유`/`명`) · 문맥에 맞는 뜻 · 그 문장**이 한 번에 뜨고 `이 구 담기`로 통째로 단어장에 들어갑니다. 단어장 카드에서도 `▶ 발음`과 `▶ 문장 듣기`가 그대로 동작합니다. 네 편(12-09·12-08·12-07·12-04)의 대본 전체에서 실제로 붙어 쓰인 구를 손으로 골라 **42·45·46·29개**(총 162개)를 넣었고,
+- **숙어는 핵심 구만 한 덩어리로**: `set off`, `fall through`, `on the run` 처럼 숙어로 쓰인 구간은 단어로 쪼개지 않고 하나의 탭 대상으로 그립니다(옅은 밑줄 + `∗`). 누르면 그 숙어의 뜻만 뜨고 `이 숙어 담기`로 통째로 단어장에 들어갑니다. 밑줄은 **핵심 숙어 구에만** 치고 뒤따르는 목적어·수식어는 낱말로 남깁니다 — `get around export controls` → `get around` 에만 밑줄, `export`·`controls` 는 각각 탭해 뜻을 봅니다. 에피소드당 10~15개만 골라 화면을 어지럽히지 않습니다(`build/make_idioms.py`).
+- **복합 명사·고유명사 구**: `Federal Reserve`, `interest rates`, `Prime Minister`, `air defense` 처럼 두세 단어가 그 문장에서 한 덩어리로 쓰인 곳은 단어로 쪼개지 않고 하나의 탭 대상으로 그립니다본문에서는 **일반 낱말과 똑같이**(밑줄·배경·굵기 없음) 보입니다. 누르면 **표기 · 발음기호(`/ˈfɛdɝəɫ ɹiˈzɝv/`) · 품사 배지(`고유`/`명`) · 문맥에 맞는 뜻 · 그 문장**이 한 번에 뜨고 `이 구 담기`로 통째로 단어장에 들어갑니다. 단어장 카드에서도 `▶ 발음`과 `▶ 문장 듣기`가 그대로 동작합니다. 네 편(12-09·12-08·12-07·12-04)의 대본 전체에서 실제로 붙어 쓰인 구를 손으로 골라 **42·45·46·29개**(총 162개)를 넣었고,
   발음기호는 `ipa.js`의 단어별 IPA를 이어 붙여 만들고(구 결합 표시), 표에 없는 단어만 사전 API로 보충합니다(`build/make_nouns.py` → `build/nouns.json`).
 - **문맥 뜻 보강**: 기본 사전 뜻이 그 문장과 어긋나는 단어는 에피소드별 `ctx` 뜻으로 보여 줍니다. 그래도 다르면 `내 단어장` 카드에서 뜻을 눌러 고칠 수 있습니다(시트 `mean` 열까지 동기화).
 - **단어 시트 스와이프 닫기**: 시트를 아래로 끌어(70px 이상) 닫습니다. 닫기 버튼·바깥 탭, 손잡이 마우스 드래그도 그대로 동작합니다.
@@ -293,3 +293,15 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
 - **이름 정리**: `openSection(idx, keepScroll)` → `openSection(idx, following)`(연속 재생이 따라 들어온 경우).
 - **검증**(라이브 `https://cc1825.github.io/cnn/`, `t_topguard.py`·`t_topguard2.py`·`t_live_smoke.py`): 390×844에서 안전 영역 59px·0px 두 경우 홈·단어장 첫 글자 77px·18px, 상세 뒤로가기 top 82px·23px, 1400px 스크롤해도 상단 바 top 0·버튼 클릭 가능, 광고 감지로 시각이 바뀌어도 스크롤 유지, 탭 전환 스크롤 0, 문장 듣기·청크 하이라이트 정상, 콘솔 에러 0, 가로 넘침 0. 1280×800도 통과.
 - 남은 위험: 아이폰 홈 화면 앱에서 `env(safe-area-inset-top)`가 0으로 오면(예전 84px 우회의 근거) 제호가 상태 바 밑에 붙습니다. 이때는 `.mast`·`.vhead`·`.topbar`의 `18px`·`10px`을 `max(calc(env(safe-area-inset-top) + 18px), 40px)`처럼 최소값으로 한 번만 감싸면 됩니다.
+
+## 2026-12-11 변경 — 보드 피드백 4건 (들음 표시 · 구 밑줄 · 숙어 핵심 구 · 상단 바)
+
+노션 프로젝트 보드에 올라온 네 가지를 고쳤습니다. 위 '숙어는 한 덩어리로'·'복합 명사·고유명사 구도 한 덩어리로' 항목의 표시 방식은 이 변경으로 대체되었습니다.
+
+- **들음 표시는 실제 재생만**: `openSection` 이 토픽을 열 때마다 `seenOf(D)[no]=true` 로 저장하던 줄을 없앴습니다. 이제 `timeupdate` 에서 재생 중인 위치가 그 토픽 구간에 들어올 때만 `markHeard()` 가 표시합니다(고른 시각으로 앉는 중인 구간, 즉 `seekSettling()` 이고 목표에서 1.5초 넘게 벗어난 위치는 제외). 들음 판정은 `heardAt()` 으로 구간 경계를 넓히지 않아(±0.05초), 0.3초 틈에서 앞 토픽이 잡히던 문제도 없앴습니다.
+- **옛 날짜 키 기록**: `seenOf` 의 날짜 키 폴백을 없애고, 앱을 열 때 한 번 `YYYY-MM-DD` 키를 그날 **첫 편**(`YYYY-MM-DD-1`)으로 옮깁니다. 둘째·셋째 편에 기록이 이어 붙지 않습니다.
+- **복합 명사·고유명사 밑줄 제거**: `.w.trmw` 의 배경 그라데이션·굵기·`nowrap` 규칙을 지웠습니다. 본문에서는 일반 낱말과 똑같이 보이고, 그 구를 탭하면 표기·IPA·품사·뜻 카드가 뜨는 동작은 그대로입니다.
+- **숙어는 핵심 구에만**: `build/make_idioms.py` 의 `IDIOMS` 에서 `p` 에 뒤따르던 목적어·수식어를 40곳 정리했습니다(`get around export controls` → `get around`, `turned over to China` → `turned over`, `pay out benefits` → `pay out`, `is being put on by a group` → `is being put on by`, `sparked weeks of speculation` → `sparked` …). `make_idioms.py` 는 이제 `p` 가 **한 청크 안에** 들어 있는지도 검사해, 경계를 걸쳐 조용히 사라지던 구(`a major plank of` → `major plank`)를 잡아냅니다.
+- **상단 바 4px 아래로**: `.topbar` 의 `padding-top` 을 `calc(var(--sat) + 10px)` → `calc(var(--sat) + 14px)`. `sticky top:0` 과 배경은 그대로라 스크롤한 내용이 위로 새지 않습니다(안전 영역 59px에서 `‹ 오늘의 5가지` 줄 73px).
+- **검증**(로컬 390×844 · 1280×800, `tools1211/t_feedback4.py` 24개 · `tools1211/t_real_play.py` 7개 · `tools1211/t_terms_regress.py` 25개 ALL PASS): 화면만 열면 들음 0/6, 실제 재생하면 그 토픽만 ✓, 같은 날짜 다른 편에 새지 않음, 옛 날짜 키 이전, 구 하이라이트 `background-image:none`·`font-weight:500`, `get around` 만 `.idmw` 이고 `export`·`controls` 각각 단어 카드, `.topbar` 14px/73px, 콘솔 에러 0, 가로 넘침 0.
+- 스크린샷: `tools1211/shots/final-mobile-home.png`, `final-mobile-detail-idiom.png`, `final-mobile-detail-scrolled.png`, `final-desktop-detail.png`.

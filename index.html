@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .src{margin:10px 0 4px;text-align:center;font-size:10px;line-height:1.7;color:var(--ink3);font-family:var(--cond);letter-spacing:.04em}
 
 /* ---------- detail ---------- */
-.topbar{position:sticky;top:0;z-index:20;background:var(--paper);padding-top:calc(var(--sat) + 10px)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);padding-top:calc(var(--sat) + 14px)}
 .topbar .in{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--rule);max-width:750px;margin:0 auto}
 .topbar button{font-family:var(--cond);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
 .topbar .pos{font-family:var(--cond);font-size:11px;letter-spacing:.16em;color:var(--ink3)}
@@ -142,8 +142,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .w:active{background:var(--accentSoft);color:var(--accent)}
 .w.idmw{background:linear-gradient(180deg,transparent 62%,var(--accentSoft) 62%);font-weight:600;white-space:nowrap}
 .w.idmw:after{content:'∗';font-size:.62em;vertical-align:super;color:var(--accent);margin-left:1px}
-/* 복합 명사·고유명사 구(2~3단어가 한 덩어리로 쓰인 곳) — 숙어와 같은 덩어리 표시, 별표는 없다 */
-.w.trmw{background:linear-gradient(180deg,transparent 62%,var(--accentSoft) 62%);font-weight:600;white-space:nowrap}
+/* 복합 명사·고유명사 구(2~3단어가 한 덩어리로 쓰인 곳) — 본문에서는 일반 단어와 똑같이 보이고(밑줄·배경 없음),
+   탭하면 그 구의 카드가 뜬다. 별표(∗)는 숙어에만 붙는다. */
 .ko{margin-top:10px;font-size:12.8px;line-height:2;color:var(--ink3)}
 .kch{padding:1px 2px;margin-right:.28em;border-radius:2px;cursor:pointer;border-bottom:2px solid var(--t);transition:background-color .15s,color .15s}
 .kch.on{background-color:var(--t);color:var(--ink);border-bottom:2px solid var(--c)}
@@ -529,23 +529,29 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   function save(){ localStorage.setItem(KEY, JSON.stringify(vocab)); }
   function saveSeen(){ localStorage.setItem(SEEN, JSON.stringify(seenStore)); }
 
-  /* legacy flat seen {"00":true} -> {"2026-12-07":{"00":true}} */
+  /* 옛 저장값 정리 — 편 구분 없이 {"00":true} 로 남은 값은 그때 보던 마지막 편(가장 오래된 회차)의 것으로 보고,
+     날짜 키 하나로 남은 값은 그날 **첫 편**(id `YYYY-MM-DD-1`)의 기록으로 옮긴다. 둘째·셋째 편에 이어 붙이지 않는다. */
   (function(){
+    var changed = false;
     var keys = Object.keys(seenStore);
     if (keys.length && keys.every(function(k){ return /^\d\d$/.test(k); })){
       var m = {}; m[EPLIST[EPLIST.length-1].date] = seenStore;
-      seenStore = m; saveSeen();
+      seenStore = m; changed = true;
     }
+    Object.keys(seenStore).forEach(function(k){
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      var old = seenStore[k];
+      delete seenStore[k]; changed = true;
+      if (!old || typeof old !== 'object') return;
+      var to = epByKey(k + '-1') ? (k + '-1') : (epByKey(k) ? k : null);
+      if (!to) return;                       /* 그 날짜의 편이 없으면 버린다 */
+      if (!seenStore[to] || typeof seenStore[to] !== 'object') seenStore[to] = old;
+    });
+    if (changed) saveSeen();
   })();
   function seenOf(ep){
-    var k = epid(ep);
-    var m = seenStore[k];
-    if (!m || typeof m !== 'object'){
-      /* 옛 저장값은 날짜 하나로만 남아 있었다 — 그 편의 키로 옮겨 이어 쓴다 */
-      var old = seenStore[ep.date];
-      m = (old && typeof old === 'object') ? old : {};
-      seenStore[k] = m;
-    }
+    var k = epid(ep), m = seenStore[k];
+    if (!m || typeof m !== 'object'){ m = {}; seenStore[k] = m; }
     return m;
   }
 
@@ -1077,6 +1083,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     if (stopAt != null && au.currentTime >= stopAt - 0.02
         && !(seekSettling() && Math.abs(au.currentTime - seekWant.t) > 1.5)){ stopAt = null; au.pause(); }
     if (loadedEp() === D) tickChunks(bodyTime(D, au.currentTime));
+    if (loadedEp() === D && !au.paused) markHeard(bodyTime(D, au.currentTime));
     skipAds();
     if (loadedEp() === D && !AD.busy && adState(D).src !== 'base' && !adState(D).midKnown
         && bodyTime(D, au.currentTime) > D.midAt - 45) ensureAds(D, true);
@@ -1274,7 +1281,6 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
 
   function openSection(idx, following){
     cur = idx; var s = D.sections[idx];
-    seenOf(D)[s.no] = true; saveSeen(); renderStatus();
     var a = $('#artWrap');
     $('#artPos').textContent = s.no === '00' ? 'OPEN' : s.no + ' / ' + String(D.sections.length - 1).padStart(2, '0');
     a.innerHTML =
@@ -1373,6 +1379,26 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   }
 
   var playingEl = null;
+  /* 재생 위치가 어느 토픽의 것인지 — 들음 판정은 구간 경계를 넓히지 않는다.
+     (섹션 사이 0.3초 틈에서 앞 토픽이 잡히면, 다음 토픽 첫 문장을 눌렀을 때 앞 토픽이 들음으로 남는다) */
+  function heardAt(t){
+    for (var i=0;i<D.sections.length;i++){
+      var s = D.sections[i];
+      if (t >= s.start - 0.05 && t <= s.end) return s;
+    }
+    return null;
+  }
+  /* 그 토픽이 **실제로 재생될 때만** 들음으로 남긴다 — 화면을 열기만 한 것은 들은 것이 아니다 */
+  function markHeard(t){
+    /* 고른 시각으로 앉는 중(엉뚱한 위치에서 잠깐 흘러나오는 구간)은 들은 것으로 치지 않는다 */
+    if (seekSettling() && Math.abs(au.currentTime - seekWant.t) > 1.5) return;
+    var s = heardAt(t);
+    if (!s) return;
+    var sn = seenOf(D);
+    if (sn[s.no]) return;
+    sn[s.no] = true; saveSeen(); renderStatus();
+    if (view === 'home') renderHome();
+  }
   function markPlaying(no, i){
     if (playingEl) playingEl.classList.remove('playing');
     var el = document.querySelector('.sent[data-i="' + i + '"]');
