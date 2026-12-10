@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;overflow-anchor:none}
+html{-webkit-text-size-adjust:100%}
 :root{
   --paper:#f6f3ea; --paper2:#fffdf8; --ink:#15151a; --ink2:#3b3b45; --ink3:#73737e;
   --rule:#dcd5c6; --rule2:#c7bfab; --accent:#8e2419; --accentSoft:#f1e0da;
@@ -42,16 +42,6 @@ html{-webkit-text-size-adjust:100%;overflow-anchor:none}
   --sat:env(safe-area-inset-top,0px);
   --sab:env(safe-area-inset-bottom,0px);
   --play:calc(70px + var(--sat));
-  /* 첫 화면이 상태 바 아래에서 시작하도록 주는 여백.
-     스크롤하면 이 여백은 내용과 함께 자연스럽게 화면 위로 올라간다(덮개 띠는 두지 않는다). */
-  --topguard:calc(var(--sat) + 14px);
-}
-/* 아이폰 홈 화면 앱(standalone)에서는 화면 맨 위를 상태 바와 시스템 유리 띠가 덮는다.
-   이 환경에서 env(safe-area-inset-top)가 0으로 오는 경우가 있고(2026-12-10 실측),
-   값이 0 → 59px 로 늦게 잡히면 그만큼 내용이 아래로 밀린다. 그래서 상태 바 높이만큼은
-   늘 비워 두고(max 로 고정), env() 값이 나중에 바뀌어도 제호·날짜·뒤로 버튼이 움직이지 않게 한다. */
-@media (display-mode:standalone){
-  :root{ --topguard:max(calc(var(--sat) + 14px), 84px) }
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -71,7 +61,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
 
 /* ---------- masthead ---------- */
-.mast{padding:calc(var(--topguard) + 6px) 0 0;text-align:center}
+.mast{padding:calc(var(--sat) + 18px) 0 0;text-align:center}
 .mast .eyebrow{font-family:var(--cond);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .mast h1{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;margin:11px 0 0;letter-spacing:-.02em}
 .mast .dateline{display:flex;align-items:center;justify-content:center;gap:11px;margin:13px 0 0}
@@ -119,7 +109,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .src{margin:10px 0 4px;text-align:center;font-size:10px;line-height:1.7;color:var(--ink3);font-family:var(--cond);letter-spacing:.04em}
 
 /* ---------- detail ---------- */
-.topbar{position:sticky;top:0;z-index:20;background:var(--paper);padding-top:var(--topguard)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);padding-top:calc(var(--sat) + 10px)}
 .topbar .in{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--rule);max-width:750px;margin:0 auto}
 .topbar button{font-family:var(--cond);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
 .topbar .pos{font-family:var(--cond);font-size:11px;letter-spacing:.16em;color:var(--ink3)}
@@ -192,7 +182,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .artnav .sp{flex:1}
 
 /* ---------- vocab ---------- */
-.vhead{padding:calc(var(--topguard) + 6px) 0 0}
+.vhead{padding:calc(var(--sat) + 18px) 0 0}
 .vhead .eyebrow{font-family:var(--cond);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
 .vhead h2{font-family:var(--serif);font-weight:700;font-size:31px;line-height:1.05;margin:8px 0 0;letter-spacing:-.015em}
 .vhead .sub{margin:8px 0 0;font-size:11.5px;color:var(--ink3)}
@@ -336,7 +326,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
 /* ---------- wide ---------- */
 @media (min-width:720px){
   .wrap,.tabbar .in,.player .in{max-width:820px;padding-left:30px;padding-right:30px}
-  .mast{padding-top:calc(var(--topguard) + 8px)}
+  .mast{padding-top:calc(var(--sat) + 26px)}
   .mast h1{font-size:52px}
   .card{grid-template-columns:42px 1fr;gap:14px;padding:21px 0 20px}
   .card .hl{font-size:25px}
@@ -1133,24 +1123,15 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
 
   /* ---------------- views ---------------- */
   var view = 'home', cur = 0;
-  /* iOS 는 화면을 다시 그리거나 폰트·음원 정보가 늦게 붙을 때 이전 스크롤 위치로 되돌리거나
-     앵커를 스스로 옮긴다(2026-12-10 실측: 처음엔 멀쩡하던 상단이 쓰다 보면 상태 바 밑으로 내려갔다).
-     그래서 (1) 스크롤 앵커링을 끄고(html{overflow-anchor:none}) (2) 화면을 바꿀 때 0으로 두 번 잡는다. */
-  function resetScroll(){
-    try { window.scrollTo(0, 0); } catch(e){}
-    try {
-      requestAnimationFrame(function(){ try { window.scrollTo(0, 0); } catch(e){} });
-    } catch(e){}
-  }
-  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(e){}
-  function show(v, keepScroll){
+  /* 화면을 바꾸면 늘 맨 위에서 시작한다 */
+  function show(v){
     view = v;
     $('#home').hidden = v !== 'home';
     $('#detail').hidden = v !== 'detail';
     $('#vocab').hidden = v !== 'vocab';
     $('#tabHome').classList.toggle('on', v !== 'vocab');
     $('#tabVocab').classList.toggle('on', v === 'vocab');
-    if (!keepScroll) resetScroll();
+    window.scrollTo(0, 0);
   }
 
   /* ---------------- episode chrome ---------------- */
@@ -1210,14 +1191,14 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     var sn = seenOf(D);
     D.sections.forEach(function(s, idx){
       var b = document.createElement('button');
-      b.className = 'card'; b.type = 'button';
+      b.className = 'card'; b.type = 'button'; b.dataset.no = s.no;
       b.innerHTML =
         '<span class="no">' + s.no + '</span>' +
         '<span>' +
           '<span class="kick">' + s.kicker + '</span>' +
           '<span class="hl">' + s.title + '<small>' + s.koTitle + '</small></span>' +
           '<span class="deck">' + s.deck + '</span>' +
-          '<span class="meta"><span>' + mmss(realTime(D, s.start)) + '–' + mmss(realTime(D, s.end)) + '</span><span>·</span><span>' + s.sents.length + '문장</span>' +
+          '<span class="meta"><span class="tm">' + mmss(realTime(D, s.start)) + '–' + mmss(realTime(D, s.end)) + '</span><span>·</span><span>' + s.sents.length + '문장</span>' +
             '<span class="rm' + (sn[s.no] ? ' on' : '') + '" style="margin-left:auto">' + (sn[s.no] ? '✓ 들음' : '▶ 듣기') + '</span></span>' +
         '</span>';
       b.addEventListener('click', function(){ openSection(idx); });
@@ -1280,24 +1261,23 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     return frag;
   }
 
-  function openSection(idx, keepScroll){
+  function openSection(idx, following){
     cur = idx; var s = D.sections[idx];
     seenOf(D)[s.no] = true; saveSeen(); renderStatus();
-    var posTxt = s.no === '00' ? 'OPEN' : s.no + ' / ' + String(D.sections.length - 1).padStart(2, '0');
-    $('#artPos').textContent = posTxt;
-    var a = $('#artWrap'); a.innerHTML = '';
+    var a = $('#artWrap');
+    $('#artPos').textContent = s.no === '00' ? 'OPEN' : s.no + ' / ' + String(D.sections.length - 1).padStart(2, '0');
     a.innerHTML =
       '<div class="kick">' + s.kicker + ' · ' + s.no + '</div>' +
       '<h2>' + s.title + '<small>' + s.koTitle + '</small></h2>' +
       '<p class="deck">' + s.deck + '</p>' +
-      '<p class="byline">' + s.anchors.join(' · ') + ' — ' + mmss(realTime(D, s.start)) + '–' + mmss(realTime(D, s.end)) + '</p>' +
+      '<p class="byline">' + s.anchors.join(' · ') + ' — <span class="tm">' + mmss(realTime(D, s.start)) + '–' + mmss(realTime(D, s.end)) + '</span></p>' +
       '<div class="hint"><b>▶ 듣기</b>를 누르면 CNN 앵커의 실제 목소리가 그 문장부터 재생됩니다.<span class="x">청크 막대(▍)를 누르면 영어와 한국어가 같은 색으로 켜지고, 단어를 탭하면 뜻이 열립니다.' + (s.sents.some(function(x){ return x.clip; }) ? ' 주황색 화자 배지는 앵커가 아니라 그 사람의 실제 육성입니다.' : '') + '</span></div>';
 
     s.sents.forEach(function(st){
       var el = document.createElement('article');
       el.className = 'sent'; el.dataset.i = st.i;
       var head = document.createElement('div'); head.className = 'senthead';
-      head.innerHTML = '<span class="sno"><em>' + s.no + '.' + String(st.i).padStart(2,'0') + '</em> · ' + mmss(realTime(D, st.start)) +
+      head.innerHTML = '<span class="sno"><em>' + s.no + '.' + String(st.i).padStart(2,'0') + '</em> · <span class="tm">' + mmss(realTime(D, st.start)) + '</span>' +
         '<span class="spk' + (st.clip ? ' sb' : '') + '"' + (st.clip || SPK_KO[st.spk] ? ' title="' + (SPK_KO[st.spk] || st.spk) + (st.clip ? ' · 인터뷰 녹음' : '') + '"' : '') + '>' + st.spk + '</span></span>';
       var lb = document.createElement('button');
       lb.type = 'button'; lb.className = 'listen'; lb.textContent = '▶ 듣기';
@@ -1368,8 +1348,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
 
     if (playingEl){ playingEl.classList.remove('playing'); playingEl = null; }
     /* 사용자가 직접 이 토픽으로 들어왔을 때만 재생 바를 그 토픽 첫 문장으로 옮긴다.
-       연속 재생이 따라 들어온 경우(keepScroll)와 지금 그 토픽을 들으며 보고 있는 경우는 건드리지 않는다. */
-    if (!keepScroll){
+       연속 재생이 따라 들어온 경우(following)와 지금 그 토픽을 들으며 보고 있는 경우는 건드리지 않는다. */
+    if (!following){
       var first = (s.sents && s.sents.length) ? s.sents[0].start : s.start;
       var playingBody = (loadedEp() === D && !au.paused) ? bodyTime(D, au.currentTime) : null;
       var already = (playingBody != null) && sectionAt(playingBody) === s;
@@ -1378,7 +1358,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
         else playFromBody(first);
       }
     }
-    show('detail', keepScroll);
+    show('detail');
   }
 
   var playingEl = null;
@@ -1421,17 +1401,16 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   function followSection(sec, t){
     var idx = D.sections.indexOf(sec);
     if (idx < 0) return;
-    openSection(idx, true);      /* 읽음 표시·본문 다시 그리기 (먼저 스크롤을 건드리지 않는다) */
+    openSection(idx, true);      /* 연속 재생이 따라 들어온 것 — 재생 바는 건드리지 않는다 */
     tickChunks(t);               /* 새 화면에 재생 중인 문장·청크를 곧바로 켠다 */
     /* 새 토픽은 제목부터 보여 주고, 재생 중인 문장이 그 아래 화면에 없으면 그 문장으로 내린다 */
-    try { window.scrollTo(0, 0); } catch(e){}
     var el = document.querySelector('.sent.playing');
     if (!el) return;
     var bar = document.querySelector('.topbar');
     var off = (bar ? bar.getBoundingClientRect().height : 40) + 10;
     var r = el.getBoundingClientRect();
     if (r.top >= off - 2 && r.bottom <= window.innerHeight - 8) return;
-    try { window.scrollTo(0, Math.max(0, r.top + (window.pageYOffset || 0) - off)); } catch(e){}
+    window.scrollTo(0, Math.max(0, r.top + (window.pageYOffset || 0) - off));
   }
   function tickChunks(t){
     if (view !== 'detail') return;
@@ -1790,7 +1769,6 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
      구해 그 차이만큼 시각을 옮긴다. 광고는 재생 중에 자동으로 건너뛴다. */
   function round2(v){ return Math.round(v * 100) / 100; }
   var AD = { busy: false, status: 'idle', detail: null, promise: null };
-  var rerendering = false;      /* 다시 그리기 재진입 방지 */
   var ADSTORE = 'cnn5.ads.v4';
 
   function adState(ep){
@@ -2181,18 +2159,24 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     applyIdle();            /* 멈춰서 슬라이더만 옮겨 둔 경우, 새 광고 길이로 같은 본문 위치를 다시 잡는다 */
   }
 
+  /* 광고 길이를 새로 알아내면 문장 시각이 바뀐다 — 화면은 그대로 두고 시각 글자만 고친다
+     (본문을 다시 그리면 읽던 자리가 튀고, 그 자리를 되돌리는 우회가 필요해진다). */
   function rerenderTimes(){
-    if (rerendering) return;              /* 다시 그리기 중에 또 그리기를 부르면 한 번만 처리 */
-    rerendering = true;
-    try {
-      if (view === 'detail'){
-        var y = window.scrollY;
-        openSection(cur, true);
-        try { window.scrollTo(0, y); } catch(e){}
-      } else {
-        renderHome();
-      }
-    } finally { rerendering = false; }
+    function range(s){ return mmss(realTime(D, s.start)) + '–' + mmss(realTime(D, s.end)); }
+    if (view === 'detail'){
+      var s = D.sections[cur];
+      s.sents.forEach(function(st){
+        var t = $('#artWrap .sent[data-i="' + st.i + '"] .sno .tm');
+        if (t) t.textContent = mmss(realTime(D, st.start));
+      });
+      var b = $('#artWrap .byline .tm');
+      if (b) b.textContent = range(s);
+      return;
+    }
+    D.sections.forEach(function(s){
+      var t = $('.card[data-no="' + s.no + '"] .meta .tm');
+      if (t) t.textContent = range(s);
+    });
   }
 
   /* 프리롤만 알고 있을 때 중간 광고를 뒤에서 이어서 감지한다(토픽 04를 누르기 전에 준비) */
