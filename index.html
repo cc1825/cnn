@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-anchor:none}
 :root{
   --paper:#f6f3ea; --paper2:#fffdf8; --ink:#15151a; --ink2:#3b3b45; --ink3:#73737e;
   --rule:#dcd5c6; --rule2:#c7bfab; --accent:#8e2419; --accentSoft:#f1e0da;
@@ -39,12 +39,19 @@ html{-webkit-text-size-adjust:100%}
   --read:'Hahmlet','Pretendard',Georgia,serif;
   --sans:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,'Segoe UI',sans-serif;
   --cond:'Barlow Condensed','Pretendard',-apple-system,sans-serif;
-  --play:calc(70px + var(--sat));
-  /* 아이폰 홈 화면 앱: 상태 바와 시스템 유리(블러) 띠가 덮는 높이.
-     이 띠 아래로 내용을 내려야 제목·버튼이 흐려지거나 가려지지 않는다. */
   --sat:env(safe-area-inset-top,0px);
   --sab:env(safe-area-inset-bottom,0px);
-  --topguard:calc(var(--sat) + 30px);
+  --play:calc(70px + var(--sat));
+  /* 첫 화면이 상태 바 아래에서 시작하도록 주는 여백.
+     스크롤하면 이 여백은 내용과 함께 자연스럽게 화면 위로 올라간다(덮개 띠는 두지 않는다). */
+  --topguard:calc(var(--sat) + 14px);
+}
+/* 아이폰 홈 화면 앱(standalone)에서는 화면 맨 위를 상태 바와 시스템 유리 띠가 덮는다.
+   이 환경에서 env(safe-area-inset-top)가 0으로 오는 경우가 있고(2026-12-10 실측),
+   값이 0 → 59px 로 늦게 잡히면 그만큼 내용이 아래로 밀린다. 그래서 상태 바 높이만큼은
+   늘 비워 두고(max 로 고정), env() 값이 나중에 바뀌어도 제호·날짜·뒤로 버튼이 움직이지 않게 한다. */
+@media (display-mode:standalone){
+  :root{ --topguard:max(calc(var(--sat) + 14px), 84px) }
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -322,8 +329,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tabbar{position:static;z-index:auto;bottom:auto;padding-bottom:0}
 body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
 .toast{bottom:calc(var(--dockh,112px) + 16px + var(--sab))}
-/* 상태 바 아래 띠를 종이색으로 덮는다 — 스크롤한 내용이 시스템 블러 띠에서 뭉개지지 않는다 */
-.topcover{position:fixed;left:0;right:0;top:0;height:var(--topguard);background:var(--paper);z-index:19;pointer-events:none}
 .sheet .grip{touch-action:none;cursor:grab;position:relative}
 .sheet .grip:after{content:'';position:absolute;left:50%;top:-8px;width:88px;height:26px;transform:translateX(-50%)}
 .sheet.drag{transition:none}
@@ -351,8 +356,6 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
 </style>
 </head>
 <body>
-<div class="topcover" aria-hidden="true"></div>
-
 <div class="wrap">
   <!-- ================= HOME ================= -->
   <div id="home">
@@ -447,8 +450,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       </div>
     </div>
     <div class="pctrl">
-      <button id="back5" aria-label="5초 뒤로">−5</button>
-      <button id="fwd5" aria-label="5초 앞으로">+5</button>
+      <button id="back5" aria-label="5초 뒤로">&lt;&lt;5</button>
+      <button id="fwd5" aria-label="5초 앞으로">&gt;&gt;5</button>
       <button id="spd" class="spd" aria-label="재생 속도">1.0x</button>
     </div>
   </div>
@@ -541,8 +544,15 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     }
   })();
   function seenOf(ep){
-    if (!seenStore[ep.date] || typeof seenStore[ep.date] !== 'object') seenStore[ep.date] = {};
-    return seenStore[ep.date];
+    var k = epid(ep);
+    var m = seenStore[k];
+    if (!m || typeof m !== 'object'){
+      /* 옛 저장값은 날짜 하나로만 남아 있었다 — 그 편의 키로 옮겨 이어 쓴다 */
+      var old = seenStore[ep.date];
+      m = (old && typeof old === 'object') ? old : {};
+      seenStore[k] = m;
+    }
+    return m;
   }
 
   var today = (function(){
@@ -568,12 +578,18 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     var n0 = Date.UTC(+b[0], +b[1] - 1, +b[2]);
     var n = Math.round((n0 - t) / 86400000);
     if (!isFinite(n) || n < 0 || n > 7) return '';
-    return n === 0 ? '오늘' : (n === 1 ? '어제' : n + '일 전');
+    if (n === 0) return '최신';
+    return n + '일 전';
   }
 
   /* ---------------- episodes ---------------- */
   function epByDate(d){ for (var i=0;i<EPLIST.length;i++) if (EPLIST[i].date === d) return EPLIST[i]; return null; }
   function epByAudio(a){ for (var i=0;i<EPLIST.length;i++) if (a && EPLIST[i].audio === a) return EPLIST[i]; return null; }
+  /* 같은 날짜에 여러 편(하루 최대 3편)이 들어가므로 저장 키·음원 식별은 날짜가 아니라 편 고유 키로 한다.
+     id 가 없는 옛 데이터는 날짜를 그대로 쓴다. */
+  function epid(ep){ return (ep && ep.id) ? ep.id : ((ep && ep.date) || ''); }
+  function epByKey(k){ for (var i=0;i<EPLIST.length;i++) if (epid(EPLIST[i]) === k) return EPLIST[i]; return null; }
+  function sameEp(v, ep){ return !!v && ((v.epid || v.ep) === epid(ep)); }
   function normSent(t){
     return String(t || '').toLowerCase().replace(/[“”"]/g, '"').replace(/[‘’]/g, "'")
       .replace(/\s+/g, ' ').trim();
@@ -600,8 +616,9 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     return partial;
   }
   function epForVocab(v){
-    if (v.ep){ var e = epByDate(v.ep); if (e) return e; }
+    if (v.epid){ var e0 = epByKey(v.epid); if (e0) return e0; }
     if (v.audio){ var e2 = epByAudio(v.audio); if (e2) return e2; }
+    if (v.ep){ var e = epByDate(v.ep); if (e) return e; }
     var hit = findSentByText(v.ex, null);
     if (hit) return hit.ep;
     return EPLIST[EPLIST.length-1];
@@ -615,6 +632,11 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       if (!v.ep && v.audio){
         var byAudio = epByAudio(v.audio);
         if (byAudio){ v.ep = byAudio.date; changed = true; }
+      }
+      /* 저장된 음원으로 그 편을 찾아 편 고유 키를 함께 남긴다(같은 날짜 3편 구분) */
+      if (!v.epid && v.audio){
+        var byA2 = epByAudio(v.audio);
+        if (byA2 && byA2.id){ v.epid = byA2.id; changed = true; }
       }
       if (!v.ep || !v.audio || v.t0 == null || v.t1 == null){
         var known = v.ep ? epByDate(v.ep) : null;
@@ -807,7 +829,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     knob.style.left = (r*100) + '%';
     ptime.textContent = mmss(c) + ' / ' + mmss(d);
   }
-  function loadedEp(){ return au.dataset.ep ? epByDate(au.dataset.ep) : null; }
+  function loadedEp(){ return au.dataset.ep ? epByKey(au.dataset.ep) : null; }
   var seekNote = '';        /* 광고 위치를 재는 동안 재생 바에 띄우는 안내 */
   function updatePlayerTitle(){
     if (seekNote){ ptitle.textContent = seekNote; return; }
@@ -820,13 +842,13 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     stopAt = null;
     /* 메타데이터가 아직 없어도 같은 음원이면 다시 load() 하지 않는다 — 재로딩이 재생 위치를 흔든다.
        아직 준비되지 않은 상태의 시크는 playFrom 이 metadata 를 기다렸다가 잡는다. */
-    var same = (au.dataset.ep === ep.date) && (au.getAttribute('src') === ep.audio) && !!ep.audio && !au.error;
-    au.dataset.ep = ep.date;
+    var same = (au.dataset.ep === epid(ep)) && (au.getAttribute('src') === ep.audio) && !!ep.audio && !au.error;
+    au.dataset.ep = epid(ep);
     au.dataset.dur = String(ep.duration || '');
     au.dataset.alt = ep.audioAlt || '';
     if (!same){ au.src = ep.audio; au.load(); }
     var apply = function(){
-      if (au.dataset.ep !== ep.date) return;
+      if (au.dataset.ep !== epid(ep)) return;
       if (resume){
         var p = resumePos(ep);
         if (p > 1){ try { au.currentTime = p; } catch(e){} }
@@ -845,7 +867,10 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   }
   /* 이어 듣기 위치 — 저장값이 이번 음원 길이 안에 있을 때만 쓴다 */
   function resumePos(ep){
-    var p = parseFloat(localStorage.getItem(POS + ep.date) || '0');
+    var k = epid(ep);
+    var v = localStorage.getItem(POS + k);
+    if (v == null && k !== ep.date) v = localStorage.getItem(POS + ep.date);   /* 옛 저장값 */
+    var p = parseFloat(v || '0');
     return (p > 1 && (!dur() || p < dur() - 5)) ? p : 0;
   }
 
@@ -968,7 +993,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   var idleWant = null;
   function clearIdle(){ idleWant = null; }
   function applyIdle(){
-    if (!idleWant || au.dataset.ep !== D.date) return;
+    if (!idleWant || au.dataset.ep !== epid(D)) return;
     if (!au.paused) return;                 /* 재생 중이면 재생 바를 건드리지 않는다 */
     var t = (idleWant.body != null) ? realTime(D, idleWant.body) : idleWant.abs;
     var set = function(){
@@ -984,7 +1009,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     seekWant = null;
     stopAt = null;
     setSeekNote('');
-    if (au.dataset.ep !== D.date){ loadAudio(D, false, applyIdle); return; }
+    if (au.dataset.ep !== epid(D)){ loadAudio(D, false, applyIdle); return; }
     applyIdle();
   }
 
@@ -998,7 +1023,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       if (ep !== D) return;
       playFrom(realTime(ep, bodyT), null);
     };
-    if (au.dataset.ep !== ep.date){ loadAudio(ep, false, go); return; }
+    if (au.dataset.ep !== epid(ep)){ loadAudio(ep, false, go); return; }
     var st = adState(ep);
     if ((st.src === 'base' && !adsTrusted(ep)) || (needMid && !st.midKnown)){
       setSeekNote('위치 확인 중…');
@@ -1073,7 +1098,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     var pos = function(){
       if (idleWant && idleWant.body != null) return realTime(D, idleWant.body);
       if (idleWant && idleWant.abs != null) return idleWant.abs;
-      return (au.dataset.ep === D.date) ? (au.currentTime || 0) : 0;
+      return (au.dataset.ep === epid(D)) ? (au.currentTime || 0) : 0;
     };
     var play = function(){
       var t = pos();
@@ -1081,7 +1106,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       if (adsTrusted(D) && t < adState(D).pre - 0.5) t = adState(D).pre + 0.05;
       playFrom(t, null);
     };
-    if (au.dataset.ep !== D.date){ loadAudio(D, false, play); return; }
+    if (au.dataset.ep !== epid(D)){ loadAudio(D, false, play); return; }
     if (adState(D).src === 'base' && !adsTrusted(D)){ setSeekNote('위치 확인 중…'); whenAds(D, false).then(play, play); } else play();
   });
   $('#back5').addEventListener('click', function(){ clearIdle(); stopAt = null; dropSeekWant(); au.currentTime = Math.max(0, au.currentTime - 5); });
@@ -1100,6 +1125,16 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
 
   /* ---------------- views ---------------- */
   var view = 'home', cur = 0;
+  /* iOS 는 화면을 다시 그리거나 폰트·음원 정보가 늦게 붙을 때 이전 스크롤 위치로 되돌리거나
+     앵커를 스스로 옮긴다(2026-12-10 실측: 처음엔 멀쩡하던 상단이 쓰다 보면 상태 바 밑으로 내려갔다).
+     그래서 (1) 스크롤 앵커링을 끄고(html{overflow-anchor:none}) (2) 화면을 바꿀 때 0으로 두 번 잡는다. */
+  function resetScroll(){
+    try { window.scrollTo(0, 0); } catch(e){}
+    try {
+      requestAnimationFrame(function(){ try { window.scrollTo(0, 0); } catch(e){} });
+    } catch(e){}
+  }
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(e){}
   function show(v, keepScroll){
     view = v;
     $('#home').hidden = v !== 'home';
@@ -1107,7 +1142,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     $('#vocab').hidden = v !== 'vocab';
     $('#tabHome').classList.toggle('on', v !== 'vocab');
     $('#tabVocab').classList.toggle('on', v === 'vocab');
-    if (!keepScroll) window.scrollTo(0, 0);
+    if (!keepScroll) resetScroll();
   }
 
   /* ---------------- episode chrome ---------------- */
@@ -1115,7 +1150,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   function applyEpisodeChrome(){
     $('#epKicker').textContent = D.show + ' · Ep. ' + fmtDate(D.date);
     $('#epDate').textContent = D.dateKo;
-    $('#epMeta').textContent = '· ' + lenText(loadedEp() === D && dur() ? dur() : D.duration) + (relDay(D.date) ? ' · ' + relDay(D.date) : '');
+    var rl = (curEp === 0) ? '최신' : relDay(D.date);
+    $('#epMeta').textContent = '· ' + lenText(loadedEp() === D && dur() ? dur() : D.duration) + (rl ? ' · ' + rl : '');
     $('#epSub').textContent = D.episodeKo || '';
     $('#srcLine').textContent = '원본: ' + D.show + ' 「' + D.episode + '」 (' + D.dateKo + ') · 광고 구간은 빼고 뉴스 대본만 실었습니다';
     document.title = '데일리 모닝 CNN — ' + fmtDate(D.date) + ' · 오늘의 다섯 가지';
@@ -1152,7 +1188,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       var b = document.createElement('span'); b.className = 'dot' + (sn[s.no] ? ' on' : ''); dots.appendChild(b);
     });
     var n = D.sections.filter(function(s){ return sn[s.no]; }).length;
-    var epWords = vocab.filter(function(v){ return v.ep === D.date; }).length;
+    var epWords = vocab.filter(function(v){ return sameEp(v, D); }).length;
     $('#cntRead').innerHTML = n + '<i>/' + D.sections.length + '</i>';    $('#cntWord').innerHTML = epWords + '<i>개</i>';
     $('#endline').innerHTML = '오늘의 다섯 가지 · <b>' + n + '/' + D.sections.length + '</b> 들음';
     var badge = $('#tabBadge');
@@ -1452,8 +1488,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     $('#snote').textContent = r.info.note || '';
     $('#sctx').textContent = ex ? '“' + ex + '”' : '';
     var saved = phrase
-      ? vocab.some(function(v){ return v.w === phraseKey(phrase) && v.ep === D.date; })
-      : (r.key && vocab.some(function(v){ return v.w === r.key && v.ep === D.date; }));
+      ? vocab.some(function(v){ return v.w === phraseKey(phrase) && sameEp(v, D); })
+      : (r.key && vocab.some(function(v){ return v.w === r.key && sameEp(v, D); }));
     var btn = $('#addbtn');
     btn.textContent = saved ? '단어장에 담겨 있음 ✓'
       : (phrase ? (phrase.kind === 'i' ? '이 숙어 담기' : '이 구 담기') : '단어장에 담기');
@@ -1468,12 +1504,12 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     var entry;
     if (curPhrase){
       var key = phraseKey(curPhrase);
-      if (vocab.some(function(v){ return v.w === key && v.ep === D.date; })){ closeSheet(); return; }
+      if (vocab.some(function(v){ return v.w === key && sameEp(v, D); })){ closeSheet(); return; }
       entry = {
         w: key, display: curPhrase.d,
         pos: curPhrase.kind === 'i' ? '숙어' : (curPhrase.pos || '명'),
         mean: curPhrase.m, note: phraseNote(curPhrase), ex: ex,
-        ep: D.date, audio: D.audio,
+        ep: D.date, epid: epid(D), audio: D.audio,
         t0: hit ? hit.start : null, t1: hit ? hit.end : null,
         added: today, st: 'study', updatedAt: new Date().toISOString()
       };
@@ -1481,11 +1517,11 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       if (curPhrase.ipa) entry.ipa = curPhrase.ipa;
     } else {
       var w = curWord; if (!w) return;
-      if (vocab.some(function(v){ return v.w === w && v.ep === D.date; })){ closeSheet(); return; }
+      if (vocab.some(function(v){ return v.w === w && sameEp(v, D); })){ closeSheet(); return; }
       var r = WORDS[w] || { pos: '—', mean: '', note: '' };
       entry = {
         w: w, display: $('#sw').textContent, pos: r.pos, mean: $('#smean').textContent, note: r.note, ex: ex,
-        ep: D.date, audio: D.audio,
+        ep: D.date, epid: epid(D), audio: D.audio,
         t0: hit ? hit.start : null, t1: hit ? hit.end : null,
         added: today, st: 'study', updatedAt: new Date().toISOString()
       };
@@ -1708,7 +1744,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
      그 아래에 영어 문장과 해석을 붙인다. 새 에피소드에 질문이 없으면 이 자리는 숨긴다. */
   function speakList(ep){
     var all = (window.CNN5_SPEAK && typeof window.CNN5_SPEAK === 'object') ? window.CNN5_SPEAK : {};
-    var list = all[ep && ep.date];
+    var list = all[epid(ep)];
+    if (!Array.isArray(list)) list = all[ep && ep.date];   /* 옛 편은 날짜 키로 저장돼 있다 */
     return Array.isArray(list) ? list : [];
   }
   function renderSpeak(){
@@ -1766,14 +1803,14 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   }
   /* 지금 알고 있는 pre/mid 를 믿어도 되는가 — 감지 결과·캐시가 있거나, 실제 음원 길이를 알고 그 길이가 기준과 같으면 같은 변형이다 */
   function curDur(ep){
-    var d = (au.dataset.ep === ep.date && isFinite(au.duration) && au.duration > 0) ? au.duration : ep.duration;
+    var d = (au.dataset.ep === epid(ep) && isFinite(au.duration) && au.duration > 0) ? au.duration : ep.duration;
     return round2(d || 0);
   }
   /* 실제로 받은 음원의 길이를 알고, 그게 기준 음원과 같다 → 광고 구성도 기준 그대로다.
      길이를 아직 모를 때(metadata 전)는 '같다'고 말할 수 없다 — 추정으로 판단하지 않는다. */
   function baseMatches(ep){
     if (au.error) return true;                     /* 음원을 받을 수 없는 상태 — 잴 것도 없다 */
-    if (au.dataset.ep !== ep.date) return false;
+    if (au.dataset.ep !== epid(ep)) return false;
     var d = au.duration;
     return isFinite(d) && d > 0 && Math.abs(d - ep.duration) < 0.6;
   }
@@ -1790,9 +1827,13 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
      같은 URL 의 파일 크기도 10,430,171→10,566,011바이트로 바뀌었다). 그래서 저장값을 무조건 믿으면 틀리고,
      그렇다고 들어올 때마다 다시 재면 첫 소리가 늦다. 그래서 '지금 받은 파일이 그때와 같은 파일일 때만' 쓴다.
      두 가지 열쇠로 확인한다 — 파일 전체 바이트 수(Content-Length)와 음원 길이. 둘 중 하나라도 다르면 다시 잰다. */
-  function adRec(ep){ var r = adCache()[ep.date]; return (r && typeof r === 'object') ? r : null; }
+  function adRec(ep){
+    var m = adCache(), r = m[epid(ep)];
+    if ((!r || typeof r !== 'object') && epid(ep) !== ep.date) r = m[ep.date];   /* 옛 저장값 */
+    return (r && typeof r === 'object') ? r : null;
+  }
   function adRecPut(ep, val){
-    var m = adCache(); m[ep.date] = val;
+    var m = adCache(); m[epid(ep)] = val; if (epid(ep) !== ep.date) delete m[ep.date];
     var keys = Object.keys(m);
     while (keys.length > 12){ delete m[keys.shift()]; }
     try { localStorage.setItem(ADSTORE, JSON.stringify(m)); } catch(e){}
@@ -1806,7 +1847,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       }, function(){ ep.__clenDoing = false; });
     }
   }
-  function adRecDrop(ep){ var m = adCache(); delete m[ep.date]; try { localStorage.setItem(ADSTORE, JSON.stringify(m)); } catch(e){} }
+  function adRecDrop(ep){ var m = adCache(); delete m[epid(ep)]; delete m[ep.date]; try { localStorage.setItem(ADSTORE, JSON.stringify(m)); } catch(e){} }
 
   /* 지금 재생할 음원이 저장해 둔 그 파일과 같은지 */
   function adRecMatches(ep, rec, d){
@@ -2159,7 +2200,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     if (!ep || !ep.align || !ep.align.anchors || ep.align.anchors.length < 2) return Promise.resolve(false);
     if (!window.fetch || !window.Promise) return Promise.resolve(false);
     /* 이 회차 음원의 실제 길이를 아직 모르면 재지 않는다 — 기준값으로 재면 '다른 파일'을 같은 파일로 착각한다 */
-    if (au.dataset.ep === ep.date && !au.error && !(au.readyState >= 1)){
+    if (au.dataset.ep === epid(ep) && !au.error && !(au.readyState >= 1)){
       return new Promise(function(res){
         var done = false;
         var go = function(){
@@ -2281,8 +2322,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
 
   /* ---------------- nav ---------------- */
   $('#tabHome').addEventListener('click', function(){ if (view === 'vocab') show('home'); });
-  $('#tabVocab').addEventListener('click', function(){ show('vocab'); renderVocab(); });
-  $('#back').addEventListener('click', function(){ show('home'); renderHome(); });
+  $('#tabVocab').addEventListener('click', function(){ renderVocab(); show('vocab'); });
+  $('#back').addEventListener('click', function(){ renderHome(); show('home'); });
 
   /* ---------------- init ---------------- */
   function fitBars(){
@@ -2306,7 +2347,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
      재생을 누를 때 광고 위치를 재느라 기다리지 않게, 감지를 미리 시작한다. */
   if (window.fetch && D.align && D.align.anchors && D.align.anchors.length > 1) epPrefix(D, 0).catch(function(){});
   /* 실제 음원 길이(metadata)가 오는 대로 광고 위치를 잰다 — 길이를 모르면 기준 음원과 같은 파일인지 알 수 없다 */
-  whenReady(function(){ if (au.dataset.ep === D.date) ensureAds(D, false); }, 8000);
+  whenReady(function(){ if (au.dataset.ep === epid(D)) ensureAds(D, false); }, 8000);
   window.__app = {
     get D(){ return D; },
     EPISODES: EPLIST,
