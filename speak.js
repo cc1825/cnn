@@ -3,6 +3,100 @@
    앱은 window.CNN5_SPEAK[에피소드 날짜] 를 읽는다. 새 에피소드에 이 항목이 없으면 '말해 보기' 자리는 숨겨진다.
    data.js 는 build/make_data6.py 가 다시 만들므로 이 파일은 따로 둔다(빌드에 덮이지 않는다). */
 window.CNN5_SPEAK = {
+  "2026-12-10-1": [
+    {
+      q: "연준이 또 금리를 올렸고, 트럼프 대통령은 ‘경제를 죽이려 한다’고 비난했습니다. 대통령이 연준 이사회에 직접 메일을 보내는 일은 어디까지 허용되어야 할까요?",
+      qEn: "The Fed raised rates again and Trump accused it of trying to kill the economy. How far should a president be allowed to pressure the Fed?",
+      lines: [
+        { en: "A central bank is only independent if it can ignore the person who appointed it.", ko: "중앙은행은 자신을 임명한 사람을 무시할 수 있을 때만 독립적입니다." },
+        { en: "Sending an aide to email the board is pressure with a paper trail.", ko: "보좌관을 시켜 이사회에 메일을 보내는 것은 기록이 남는 압박입니다." },
+        { en: "Higher rates hurt now, but they are the price of being believed later.", ko: "금리를 올리면 지금은 아프지만, 나중에 신뢰받는 값입니다." }
+      ]
+    },
+    {
+      q: "하원의원은 젠슨 황이 ‘모른다’고 한 것에 대해 ‘팀 테터는 모든 사안을 솔직하게 말했는데 CEO만 몰랐다는 게 믿기 어렵다’고 했습니다. 이 의심은 타당할까요?",
+      qEn: "A congressman says it is hard to believe the CEO knew nothing when Tim Teter could speak so openly. Is that suspicion fair?",
+      lines: [
+        { en: "A CEO who knows the whole globe but not his own supply chain is a strange defense.", ko: "전 세계를 알면서 자기 공급망은 모른다는 CEO는 이상한 변명입니다." },
+        { en: "If the lawyer can answer, the boss probably can too.", ko: "변호사가 답할 수 있다면, 사장도 답할 수 있을 겁니다." },
+        { en: "Lawmakers are asking what he told Alice, not what he forgot.", ko: "의원들이 묻는 것은 앨리스에게 뭘 말했느냐이지, 뭘 잊었느냐가 아닙니다." }
+      ]
+    },
+    {
+      q: "망조네가 연방 혐의에 유죄를 인정한 뒤 주(州)에서 다시 재판을 받는 것이 이중 처벌인지가 쟁점입니다. 같은 살해에 두 번 책임을 묻는 것은 공정할까요?",
+      qEn: "Mangione already pleaded guilty federally, and now a state trial may follow. Is that double jeopardy, or fair?",
+      lines: [
+        { en: "The same act broke two sets of laws, and each set has its own victim.", ko: "같은 행위가 두 개의 법을 어겼고, 각각의 피해자가 있습니다." },
+        { en: "Double jeopardy protects the accused from a state that keeps trying until it wins.", ko: "이중 처벌 금지는 이길 때까지 재판을 반복하는 국가로부터 피고인을 지킵니다." },
+        { en: "His lawyers are not arguing about guilt, they are arguing about limits.", ko: "변호인단은 유죄 여부가 아니라 한계를 다투고 있습니다." }
+      ]
+    },
+    {
+      q: "FBI 국장이 예고 없이 모스크바를 다녀왔고, 법무장관은 ‘사이버·대테러 협력’이라고만 했습니다. 이런 방문은 투명하게 공개되어야 할까요?",
+      qEn: "The FBI director made an unannounced trip to Moscow and the attorney general only said cybersecurity and counterterrorism. Should such trips be public?",
+      lines: [
+        { en: "The last director who went to Russia was Mueller in 2013, so this is not routine.", ko: "러시아를 찾은 마지막 국장은 2013년 뮬러였으니 일상적인 일이 아닙니다." },
+        { en: "Counterterrorism talks can be quiet, but their existence should not be a secret.", ko: "대테러 협의는 조용할 수 있지만, 그 존재까지 비밀일 수는 없습니다." },
+        { en: "Democrats asked him not to go in October, and he went anyway.", ko: "민주당은 10월에 가지 말라고 했고, 그는 그대로 갔습니다." }
+      ]
+    },
+    {
+      q: "파리 근교 요양원이 활동 시간에 GTA 6을 들여왔고, 82세 재클린은 슬픔을 잊는 데 도움이 된다고 했습니다. 폭력적인 게임을 어르신 활동에 넣는 것을 어떻게 생각하세요?",
+      qEn: "A retirement home near Paris added GTA 6 to its activity hour. What do you make of that?",
+      lines: [
+        { en: "If it gives her two hours away from grief, the plot matters less than the company.", ko: "슬픔에서 두 시간 벗어나게 해 준다면, 줄거리보다 함께하는 시간이 중요합니다." },
+        { en: "We decide what old people can handle far earlier than they do.", ko: "어르신들이 감당할 수 있는 것을 우리가 먼저 정해 버리는 경우가 많습니다." },
+        { en: "The best part is not the game, it is the new thing to talk about with her grandkids.", ko: "가장 좋은 건 게임이 아니라 손주와 새로 나눌 이야깃거리입니다." }
+      ]
+    }
+  ],
+  "2026-12-10-2": [
+    {
+      q: "젠슨 황이 하원 정보위원회 문을 닫고 진행된 청문회에 다시 나왔습니다. 기밀 청문회는 국민의 알 권리와 어떻게 균형을 맞춰야 할까요?",
+      qEn: "Jensen Huang testified behind closed doors to the House Intelligence Committee. How should a classified hearing balance the public's right to know?",
+      lines: [
+        { en: "A closed door is fine for sources and methods, not for embarrassment.", ko: "출처와 수법을 감추는 문은 괜찮지만, 망신을 감추는 문은 안 됩니다." },
+        { en: "If the hearing is secret, the transcript of what was asked should not be.", ko: "청문회가 비밀이라면, 무엇을 물었는지는 비밀이 아니어야 합니다." },
+        { en: "The public will judge by the report that comes out, not by the door.", ko: "국민은 문이 아니라 나중에 나오는 보고서로 판단할 것입니다." }
+      ]
+    },
+    {
+      q: "판사가 망조네의 주(州) 살인 재판을 허용하기로 했습니다. 연방에서 유죄를 인정한 사람에게 다시 재판을 여는 것은 어떤 의미가 있을까요?",
+      qEn: "A judge let Mangione face a state murder trial after his federal plea. What does a second trial add?",
+      lines: [
+        { en: "It adds a second chance for the family to be heard in their own state.", ko: "가족이 자기 주에서 다시 목소리를 낼 기회가 생깁니다." },
+        { en: "It also adds years of uncertainty for everyone involved.", ko: "관련된 모든 사람에게 수년의 불확실성이 더해지기도 합니다." },
+        { en: "The appeal will decide whether this is justice or double punishment.", ko: "항소가 이것이 정의인지 이중 처벌인지를 가를 것입니다." }
+      ]
+    },
+    {
+      q: "AI를 동원한 사이버 공격으로 여러 주의 실업급여 시스템이 멈췄습니다. 실업급여처럼 약한 사람이 기대는 시스템은 어떻게 지켜야 할까요?",
+      qEn: "AI-assisted cyberattacks took down unemployment systems in at least nine states. How should we protect services people depend on?",
+      lines: [
+        { en: "Attackers go where the passwords are old and the budget is thin.", ko: "공격자들은 비밀번호가 낡고 예산이 얇은 곳으로 갑니다." },
+        { en: "A delayed check is not a data problem, it is a missed rent payment.", ko: "늦어진 급여는 데이터 문제가 아니라 밀린 월세입니다." },
+        { en: "If a dead person can file a claim, the system is already telling us something.", ko: "죽은 사람이 청구할 수 있다면, 그 시스템은 이미 말해 주고 있는 것입니다." }
+      ]
+    },
+    {
+      q: "푸틴의 연말 기자회견 화면에 ‘전쟁은 언제 끝나나’, ‘왜 제대로 때려잡지 않나’라는 질문이 떴습니다. 그는 답하지 않았습니다. 그 침묵은 무엇을 보여 줄까요?",
+      qEn: "Pointed questions about the war appeared on screen at Putin's news conference, and he ignored them. What does that silence show?",
+      lines: [
+        { en: "Nearly five years in, the questions have moved from the front line to the living room.", ko: "거의 5년이 지나, 질문은 전선에서 거실로 옮겨 왔습니다." },
+        { en: "He would not give a date because a date is a promise he cannot keep.", ko: "날짜를 주지 않은 것은 지킬 수 없는 약속이기 때문입니다." },
+        { en: "The screens showed what the state could not unshow.", ko: "화면은 국가가 지울 수 없는 것을 보여 줬습니다." }
+      ]
+    },
+    {
+      q: "파이어 페스티벌이 내년 11월 피지에서 2.0으로 돌아옵니다. 티켓은 1,800달러부터이고 빌리 맥패런드는 관여하지 않습니다. 이번에는 성공할 수 있을까요?",
+      qEn: "Fyre Fest is coming back next November in Fiji, from $1,800 a ticket, without Billy McFarland. Would you trust it this time?",
+      lines: [
+        { en: "The pitch is the same, only the island changed.", ko: "상품 설명은 그대로이고 섬만 바뀌었습니다." },
+        { en: "Trust is the one thing a deposit cannot buy.", ko: "신뢰는 예약금으로 살 수 없는 유일한 것입니다." },
+        { en: "If it happens, it will be because strangers paid first again.", ko: "실제로 열린다면, 이번에도 낯선 사람들이 먼저 돈을 냈기 때문일 것입니다." }
+      ]
+    }
+  ],
   "2026-12-09-3": [
     {
       q: "연준이 트럼프 대통령의 인하 요구에도 금리를 또 올렸고, 내년 전망도 두 차례로 늘렸습니다. 중앙은행이 정치적 압력과 시장 기대 사이에서 어떤 원칙을 지켜야 할까요?",
