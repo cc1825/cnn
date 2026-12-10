@@ -157,6 +157,7 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
   사전에 없는 표기가 0건임을 빌드 검사와 테스트로 확인합니다(`window.__dictMiss` 비어 있음).
 - **내 단어장(localStorage)**: 카드 맨 윗줄이 **단어 + 발음기호(IPA)**, 오른쪽에 **`▶ 발음`**(기기 TTS, en-US)이 있습니다. 품사 배지(`n.`/`v.` …)는 한글 뜻 앞으로 옮겼습니다.
   발음기호는 `ipa.js` 표(앱 사전 단어 1,400개, open-dict-data/ipa-dict)에서 네트워크 없이 바로 붙습니다. 표에 없는 고유명사·숫자만 dictionaryapi.dev 에 한 번 물어보고, 그것도 없으면 그 칸만 생략합니다.
+  **TTS 발음 보정표(`SAY_FIX`)**: 화면 철자와 IPA는 그대로 두고, 기기 음성에 넘기는 문자열만 발음용 철자로 바꿉니다. 영어 기본 음성이 어색하게 읽는 네 편의 외래어·고유명사 19개 — `Houthi→Hoothi`·`Houthis→Hoothis`·`Kyiv→Keev`·`Riyadh→Ree-yahd`·`Volodymyr→Vuh-loh-dee-meer`·`Eisenkot→Eye-zen-kot`·`Gadi→Gah-dee`·`Lancini→Lan-chee-nee`·`Isaguirre→Ee-sah-gee-reh`·`Jose→Ho-zay`·`Liang→Lee-ahng`·`Jie→Jyeh`·`Tai→Tie`·`Huang→Hwong`·`Yeung→Yung`·`Foroohar→Foh-roo-har`·`Afoma→Ah-foh-mah`·`Sarov→Sah-rov`·`Nika→Nee-kah`. 소유격(`Netanyahu's`)과 하이픈으로 이어진 말(`Houthi-run`)은 조각마다 바꾸고 꼬리는 그대로 붙입니다.
   `공부 중`/`외움` 필터와 개수, `외웠어요 ✓`/`다시 공부`, 삭제, `뜻 가리기` 플래시카드 토글(카드를 누르면 열림), 예문 포함.
   단어를 담을 때 그 에피소드의 음원(`audio`)과 문장 구간(`t0`,`t1`)을 함께 저장하므로, 다른 날짜를 보다가도
   `▶ 문장 듣기`를 누르면 그 단어가 나온 원 방송 구간이 재생됩니다(다른 음원이면 `<audio>`의 `src`를 바꿔 재생).

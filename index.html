@@ -710,6 +710,41 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     return true;
   }
 
+  /* ---------------- TTS 발음 보정표 ----------------
+     화면에 보이는 철자와 IPA는 그대로 두고, 기기 음성에 넘기는 문자열만 바꾼다.
+     영어 기본 음성이 어색하게 읽는 외래어·고유명사만 담는다(12-09·12-08·12-07·12-04 네 편의 단어·고유명사 구 사전 기준).
+     키는 소문자이고, 소유격('s)은 떼었다가 그대로 붙이며 하이픈으로 이어진 말은 조각마다 바꾼다. */
+  var SAY_FIX = {
+    'houthi': 'Hoothi', 'houthis': 'Hoothis',
+    'kyiv': 'Keev',
+    'riyadh': 'Ree-yahd',
+    'volodymyr': 'Vuh-loh-dee-meer',
+    'eisenkot': 'Eye-zen-kot',
+    'gadi': 'Gah-dee',
+    'lancini': 'Lan-chee-nee',
+    'isaguirre': 'Ee-sah-gee-reh',
+    'jose': 'Ho-zay',
+    'liang': 'Lee-ahng',
+    'jie': 'Jyeh',
+    'tai': 'Tie',
+    'huang': 'Hwong',
+    'yeung': 'Yung',
+    'foroohar': 'Foh-roo-har',
+    'afoma': 'Ah-foh-mah',
+    'sarov': 'Sah-rov',
+    'nika': 'Nee-kah'
+  };
+  function sayText(text){
+    var s = String(text == null ? '' : text);
+    if (!s) return s;
+    return s.replace(/[A-Za-z]+(?:['’]s)?/g, function(tok){
+      var poss = '', low = tok.toLowerCase().replace(/’/g, "'");
+      if (/'s$/.test(low)){ poss = "'s"; low = low.slice(0, -2); }
+      var rep = SAY_FIX[low];
+      return rep ? rep + poss : tok;
+    });
+  }
+
   var spkVoice = null;
   function pickEnVoice(){
     var s = window.speechSynthesis; if (!s) return null;
@@ -732,7 +767,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     if (!S || !U){ toast('이 브라우저에서는 발음을 재생할 수 없습니다'); return; }
     try {
       S.cancel();
-      var u = new U(String(text || ''));
+      var u = new U(sayText(text));
       u.lang = 'en-US'; u.rate = 0.9; u.pitch = 1;
       if (!spkVoice) spkVoice = pickEnVoice();
       if (spkVoice) u.voice = spkVoice;
@@ -2282,7 +2317,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     ad: AD, adState: adState, realTime: realTime, bodyTime: bodyTime, midAdOf: midAdOf,
     ensureAds: ensureAds, skipAds: skipAds, speakList: speakList, openSection: openSection,
     resyncAds: resyncAds, idleWant: function(){ return idleWant; }, clenProbe: clenProbe,
-    ipa: function(word, cb){ return ipaFor(word, cb); }, speakWord: speakWord,
+    ipa: function(word, cb){ return ipaFor(word, cb); }, speakWord: speakWord, sayText: sayText, sayFix: SAY_FIX,
     probeAnchor: probeAnchor,
     relDay: relDay,
     setMean: function(k, v){ return setMean(k, v); }, means: function(){ return MEANS; }
