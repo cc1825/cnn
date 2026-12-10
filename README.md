@@ -282,3 +282,14 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
 - **하루 여러 편(3편 체제)**: 편마다 `id`(`2026-12-09-1/2/3`)와 `ed`를 두고, 재생 위치·들은 토픽·광고 캐시·말해보기를 **날짜가 아니라 `id`로** 저장합니다(옛 데이터는 날짜 키로 폴백·이전). `speak.js`도 `window.CNN5_SPEAK[id]`를 먼저 보고 없으면 날짜 키를 봅니다. 단어장 항목에는 `epid`를 함께 남겨 같은 날짜 3편에서 담은 단어를 구분합니다.
 - **새 회차 2편**(2026-12-09): `Microsoft Calls for New Limits on Dangerous AI Capabilities`(12:17 UTC, Kate Bolduan, 50문장·39구·13숙어, 프리롤 3.9초·중간 59.6초)와 `Fed's 2027 Forecast Rattles Wall Street`(22:04 UTC, Afoma DK, 35문장·43구·13숙어, 프리롤 26.9초·중간 61.3초). 두 편 모두 말해보기 5문항, 사전 미해결 0건.
 - 검증(로컬 390×844): 6편 × 6토픽, `최신`·`1일 전`·`2일 전`·`3일 전`·`6일 전` 표기, 세 편 음원 서로 다름, 말해보기 5문항, 사전 미해결 0, 구 시트(표기·IPA·품사), 지문 대조 위치 오차 0.02초 이내(상관 0.57~1.00), 콘솔 에러 0. `_work1210/t_new_episodes.py`·`t_ui_1210.py`.
+
+## 2026-12-10 변경 — 상단 여백 84px 우회·스크롤 누더기 제거 (커밋 `e84b5c8`)
+
+위 '상단 덮개 띠 제거' 항목의 `--topguard`·`@media (display-mode:standalone)`·스크롤 우회는 이 정리로 대체되었습니다.
+
+- **상단 여백 하나로**: `--topguard` 변수와 standalone 84px 최소 여백을 지우고, `.mast`·`.vhead`는 `padding-top: calc(env(safe-area-inset-top) + 18px)`(넓은 화면은 +26px), `.topbar`는 `position: sticky; top: 0; padding-top: calc(env(safe-area-inset-top) + 10px)` 하나만 남겼습니다. 상태 바 아래 18px에서 제호가 시작하고, 상세의 `‹ 오늘의 5가지`는 인셋 59px이면 82px 자리에 붙어 스크롤해도 그 자리에 머뭅니다.
+- **스크롤 코드 정리**: `html{overflow-anchor:none}`, `try{history.scrollRestoration='manual'}`, `resetScroll()`(즉시 + `requestAnimationFrame` 두 번)을 모두 지우고, 화면을 바꾸는 `show(v)`가 `window.scrollTo(0, 0)`을 한 번 부릅니다. 홈·단어장·상세 전환과 탭 전환이 모두 맨 위에서 시작하는 것을 실측으로 확인했습니다.
+- **광고 감지 뒤 시각 갱신**: 예전에는 `rerenderTimes()`가 열린 토픽을 통째로 다시 그린 뒤 `scrollY`를 저장·복원했습니다. 이제 상세는 `.sent .sno .tm`·`.byline .tm`, 홈은 `.card .meta .tm`의 글자만 바꿉니다 — 다시 그리기가 없으니 읽던 자리가 튀지 않고 되돌리는 우회도 필요 없습니다.
+- **이름 정리**: `openSection(idx, keepScroll)` → `openSection(idx, following)`(연속 재생이 따라 들어온 경우).
+- **검증**(라이브 `https://cc1825.github.io/cnn/`, `t_topguard.py`·`t_topguard2.py`·`t_live_smoke.py`): 390×844에서 안전 영역 59px·0px 두 경우 홈·단어장 첫 글자 77px·18px, 상세 뒤로가기 top 82px·23px, 1400px 스크롤해도 상단 바 top 0·버튼 클릭 가능, 광고 감지로 시각이 바뀌어도 스크롤 유지, 탭 전환 스크롤 0, 문장 듣기·청크 하이라이트 정상, 콘솔 에러 0, 가로 넘침 0. 1280×800도 통과.
+- 남은 위험: 아이폰 홈 화면 앱에서 `env(safe-area-inset-top)`가 0으로 오면(예전 84px 우회의 근거) 제호가 상태 바 밑에 붙습니다. 이때는 `.mast`·`.vhead`·`.topbar`의 `18px`·`10px`을 `max(calc(env(safe-area-inset-top) + 18px), 40px)`처럼 최소값으로 한 번만 감싸면 됩니다.
