@@ -259,7 +259,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pctrl button{font-family:var(--cond);font-size:10px;letter-spacing:.06em;border:1px solid var(--rule2);border-radius:2px;padding:3px 6px 2px;color:var(--ink2);white-space:nowrap}
 .pctrl button:active{background:var(--shade)}
 .pctrl .spd{min-width:38px;text-align:center;color:var(--accent);border-color:var(--accentSoft)}
-.pctrl .sync{min-width:26px;text-align:center;padding:3px 4px 2px;color:var(--ink3)}
 
 /* ---------- tabbar ---------- */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:33;background:var(--paper2);border-top:1px solid var(--rule2);padding-bottom:var(--sab)}
@@ -451,7 +450,6 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       <button id="back5" aria-label="5초 뒤로">−5</button>
       <button id="fwd5" aria-label="5초 앞으로">+5</button>
       <button id="spd" class="spd" aria-label="재생 속도">1.0x</button>
-      <button id="adsync" class="sync" aria-label="광고 위치 다시 맞추기" title="광고 위치 다시 맞추기">↻</button>
     </div>
   </div>
 </div>
@@ -1058,7 +1056,6 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     au.playbackRate = SPEEDS[spdIdx];
     this.textContent = SPEEDS[spdIdx].toFixed(1) + 'x';
   });
-  $('#adsync').addEventListener('click', function(){ resyncAds(); });
   track.addEventListener('click', function(e){
     var r = track.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
     clearIdle(); stopAt = null; dropSeekWant();
