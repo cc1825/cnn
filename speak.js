@@ -3,6 +3,147 @@
    앱은 window.CNN5_SPEAK[에피소드 날짜] 를 읽는다. 새 에피소드에 이 항목이 없으면 '말해 보기' 자리는 숨겨진다.
    data.js 는 build/make_data6.py 가 다시 만들므로 이 파일은 따로 둔다(빌드에 덮이지 않는다). */
 window.CNN5_SPEAK = {
+  "2026-12-11-2": [
+    {
+      q: "금리 인상이 AI 데이터센터에 투자한 기업들을 압박하면서 증시가 흔들렸습니다. AI 붐은 금리에 얼마나 취약할까요?",
+      qEn: "Higher rates are squeezing the smaller companies building AI data centers. How fragile is the AI boom to interest rates?",
+      lines: [
+        { en: "A boom built on borrowed money feels every rate hike twice.", ko: "빌린 돈으로 세운 붐은 금리 인상이 한 번 오면 두 배로 아픕니다." },
+        { en: "The biggest names can wait, but the suppliers cannot.", ko: "가장 큰 회사들은 기다릴 수 있지만 부품·시공 업체는 못 합니다." },
+        { en: "Cheap money made the plan look safe; higher rates reveal who actually is.", ko: "싼 돈이 계획을 안전해 보이게 했고, 금리 인상은 누가 정말 안전한지 드러냅니다." }
+      ]
+    },
+    {
+      q: "한 ‘윤리적 해커’가 왕족과 유명인의 여권 정보를 온라인에 올렸습니다. 공익을 위한 폭로는 어디까지 허용될까요?",
+      qEn: "A self-described ethical hacker posted passport details of royals and celebrities to expose weak systems. Where should that kind of leak stop?",
+      lines: [
+        { en: "Showing that a lock is broken does not require publishing everyone's keys.", ko: "자물쇠가 망가졌다는 걸 보여 주는 데 모두의 열쇠를 공개할 필요는 없습니다." },
+        { en: "He blurred some of it, which means he knew the difference.", ko: "일부를 흐리게 했다는 건 그 차이를 알고 있었다는 뜻입니다." },
+        { en: "The system was the problem, but the families pay the price.", ko: "문제는 시스템이었지만 값은 그 가족들이 치릅니다." }
+      ]
+    },
+    {
+      q: "THC 0.4밀리그램 기준으로 헴프 제품이 금지되면서 켄터키 업체들은 사업이 끝났다고 말합니다. 아이를 보호한다는 명분은 어디까지 통할까요?",
+      qEn: "A 0.4 milligram THC limit is wiping out hemp businesses. How far should child protection go when it decides who can sell what?",
+      lines: [
+        { en: "Protecting children is a good reason, but it is not a blank check.", ko: "아이를 보호하는 것은 좋은 이유지만 무제한 수표는 아닙니다." },
+        { en: "A limit that no product can meet is a ban with extra steps.", ko: "어떤 제품도 맞출 수 없는 기준은 절차를 덧붙인 금지령입니다." },
+        { en: "Good policy explains the number, not just the worry.", ko: "좋은 정책은 걱정만 말하지 않고 그 숫자를 설명합니다." }
+      ]
+    },
+    {
+      q: "연방 정부가 최소 성과 기준을 못 채운 장기 조달기관 14곳을 교체합니다. 생명이 달린 서비스를 ‘성과’로 평가하는 것은 타당할까요?",
+      qEn: "Fourteen organ procurement organizations are being replaced for missing performance standards. Is a score the right way to judge work that saves lives?",
+      lines: [
+        { en: "If nobody measures it, the weakest link stays invisible.", ko: "아무도 측정하지 않으면 가장 약한 고리는 보이지 않습니다." },
+        { en: "But a transplant rate also reflects who gets referred in the first place.", ko: "하지만 이식률은 애초에 누가 의뢰되는지도 반영합니다." },
+        { en: "Patients do not care about the score; they care that the phone gets answered.", ko: "환자는 점수에 신경 쓰지 않고, 전화를 받는지에 신경 씁니다." }
+      ]
+    },
+    {
+      q: "16개월 된 눈원숭이 펀치의 죽음에 전 세계가 애도했습니다. 동물의 죽음이 이렇게 많은 사람을 움직이는 이유는 무엇일까요?",
+      qEn: "Punch the monkey died at 16 months and people around the world are mourning. Why does one animal move so many?",
+      lines: [
+        { en: "He was abandoned and then carried that toy everywhere, which we all understand.", ko: "그는 버림받은 뒤 그 인형을 어디든 안고 다녔고, 우리 모두 그 마음을 압니다." },
+        { en: "A small life is easier to hold in your hands than a big headline.", ko: "작은 삶은 거대한 헤드라인보다 손에 쥐기 쉽습니다." },
+        { en: "Mourning him is also a way of admitting we like animals more than we admit.", ko: "그를 애도하는 것은 우리가 인정하는 것보다 동물을 더 좋아한다는 고백이기도 합니다." }
+      ]
+    }
+  ],
+  "2026-12-11-1": [
+    {
+      q: "에이젠코트는 ‘과거는 바꿀 수 없고 전쟁의 고통은 지울 수 없지만 미래는 쓸 수 있다’고 말했습니다. 지도자의 이런 말은 책임일까요, 위로일까요?",
+      qEn: "Eisenkot said the pain of war cannot be erased but the future can be written. Is that accountability or comfort?",
+      lines: [
+        { en: "Naming what cannot be fixed is the first honest thing a new leader can do.", ko: "고칠 수 없는 것을 먼저 말하는 게 새 지도자가 할 수 있는 첫 번째 정직한 일입니다." },
+        { en: "The sentence is only meaningful if the next budget proves it.", ko: "그 문장은 다음 예산이 증명할 때만 의미가 있습니다." },
+        { en: "Comfort without a plan is just a nicer way to delay.", ko: "계획 없는 위로는 미루는 일을 더 멋있게 말한 것뿐입니다." }
+      ]
+    },
+    {
+      q: "하원 정보위는 젠슨 황의 증언 뒤 엔비디아 사건을 ‘방첩 참사’라고 불렀습니다. 기업이 국가안보의 핵심이 될 때 CEO는 무엇까지 알아야 할까요?",
+      qEn: "Lawmakers now call the Nvidia case a counterintelligence catastrophe. How much should a CEO of a strategic company be expected to know?",
+      lines: [
+        { en: "A CEO does not need to read every file, but must know who could sell him out.", ko: "CEO가 모든 서류를 읽을 필요는 없지만, 누가 자기를 팔 수 있는지는 알아야 합니다." },
+        { en: "Claiming ignorance is a defense that costs the company its clearances.", ko: "모른다고 말하는 변명은 회사의 보안 인가를 앗아갑니다." },
+        { en: "If the chips are strategic, then the people around them are too.", ko: "칩이 전략 자산이라면 그 주변의 사람들도 전략 자산입니다." }
+      ]
+    },
+    {
+      q: "상원 공화당이 하원의 단기 예산안에 동참해 셧다운을 피했습니다. 1월에 권력을 넘기는 쪽은 협력할 유인이 없다는데, 그런 협상은 누구를 위한 것일까요?",
+      qEn: "Senate Republicans folded and the shutdown was averted, but Thune admits Democrats have no incentive to deal. Who is this compromise really for?",
+      lines: [
+        { en: "It is for the people who still expect the lights to come on.", ko: "여전히 불이 켜지기를 기대하는 사람들을 위한 것입니다." },
+        { en: "A deal that only delays the fight is a deal both sides can sell.", ko: "싸움을 미루기만 하는 합의는 양쪽 모두 팔 수 있는 합의입니다." },
+        { en: "Lame ducks still sign the checks, and that is not nothing.", ko: "권력을 넘기는 의회도 여전히 수표에 서명합니다, 그게 아무것도 아닌 건 아닙니다." }
+      ]
+    },
+    {
+      q: "AI를 활용한 공격으로 실업급여 사이트가 17개 주에서 마비됐습니다. AI가 공격 도구가 되는 시대에 무엇을 먼저 준비해야 할까요?",
+      qEn: "AI-assisted attacks knocked out unemployment websites in at least 17 states. What should be fixed first?",
+      lines: [
+        { en: "Backups and paper forms are unglamorous and they work.", ko: "백업과 종이 서식은 멋없지만 통합니다." },
+        { en: "If one attack can reroute benefits, the routing itself was too easy to change.", ko: "공격 한 번에 급여가 다른 곳으로 갈 수 있다면, 그 경로는 너무 쉽게 바뀝니다." },
+        { en: "The people who need the money fastest are always hit first.", ko: "돈이 가장 급한 사람들이 언제나 먼저 맞습니다." }
+      ]
+    },
+    {
+      q: "피츠버그의 아마존 배송기사가 그린치 분장을 하고 아이들을 웃게 합니다. 이런 작은 장난이 동네에 어떤 힘을 가질까요?",
+      qEn: "An Amazon driver in Pittsburgh delivers packages dressed as the Grinch. What can a small joke do for a neighborhood?",
+      lines: [
+        { en: "It turns a stranger at the door into someone the kids wait for.", ko: "문 앞의 낯선 사람을 아이들이 기다리는 사람으로 바꿉니다." },
+        { en: "Twenty minutes of chasing a kid can reframe a whole shift.", ko: "아이를 20분 쫓아다니는 일이 근무 한 판의 의미를 바꿉니다." },
+        { en: "Small joy travels faster than any ad campaign.", ko: "작은 즐거움은 어떤 광고보다 빨리 퍼집니다." }
+      ]
+    }
+  ],
+  "2026-12-10-3": [
+    {
+      q: "에이젠코트가 초정통파부터 아랍계 정당까지 묶은 연립정부로 네타냐후를 꺾었습니다. 넓은 연립정부는 안정에 유리할까요, 결정을 느리게 할까요?",
+      qEn: "Eisenkot built a coalition stretching from ultra-Orthodox to Arab parties. Does a wider coalition buy stability or slow decisions?",
+      lines: [
+        { en: "A coalition that wide can survive a crisis but struggle to make one decision.", ko: "그렇게 넓은 연립정부는 위기는 버텨도 결정 하나를 내리기 어려울 수 있습니다." },
+        { en: "Every partner gets a veto, and every veto has a price.", ko: "모든 파트너에게 거부권이 생기고, 그 거부권마다 대가가 따릅니다." },
+        { en: "Unity is only useful if it can still act.", ko: "통합은 행동할 수 있을 때만 쓸모가 있습니다." }
+      ]
+    },
+    {
+      q: "전체 물가는 내렸는데 연간 상승률은 3.7%이고 식료품값은 3년여 만에 가장 크게 뛰었습니다. ‘체감 물가’와 ‘통계 물가’는 왜 어긋날까요?",
+      qEn: "Overall prices fell, but inflation is still 3.7% and groceries jumped the most in three years. Why do the numbers and the shopping cart disagree?",
+      lines: [
+        { en: "Gas prices move first and get noticed last.", ko: "휘발유값은 가장 먼저 움직이지만 가장 늦게 체감됩니다." },
+        { en: "The index follows averages, and your cart follows habits.", ko: "지수는 평균을 따르고, 당신의 장바구니는 습관을 따릅니다." },
+        { en: "A drop from a spike still leaves you higher than last year.", ko: "급등에서 내려온 값도 작년보다는 여전히 높습니다." }
+      ]
+    },
+    {
+      q: "상원이 단기 예산안으로 셧다운을 겨우 피하려 합니다. 이런 ‘임시 연장’이 반복되는 것은 정상적인 통치 방식일까요?",
+      qEn: "Congress is about to pass another short-term funding bill. Is governing by stopgap a failure, or just how it works now?",
+      lines: [
+        { en: "A stopgap is a bandage, not a budget.", ko: "임시 예산은 예산이 아니라 반창고입니다." },
+        { en: "When every deadline becomes a crisis, nothing long-term gets planned.", ko: "모든 시한이 위기가 되면 장기 계획은 아무것도 세울 수 없습니다." },
+        { en: "The cost stays invisible until a program quietly falls behind.", ko: "사업이 조용히 뒤처질 때까지 그 비용은 보이지 않습니다." }
+      ]
+    },
+    {
+      q: "트럼프 행정부가 미국변호사협회의 법학전문대학원 인가 권한을 빼앗았습니다. 인가 기관은 정부로부터 얼마나 독립적이어야 할까요?",
+      qEn: "The government stripped the American Bar Association of its power to accredit law schools. How independent should an accreditor be?",
+      lines: [
+        { en: "An accreditor that answers to the government is a regulator with a friendlier name.", ko: "정부에 답하는 인가기관은 이름만 친근한 규제기관입니다." },
+        { en: "Someone has to set standards, but the same someone should not also set the politics.", ko: "누군가는 기준을 세워야 하지만, 그 누군가가 정치까지 정하면 안 됩니다." },
+        { en: "Law schools will follow whatever the money and the rules reward.", ko: "법학전문대학원은 돈과 규정이 보상하는 쪽을 따릅니다." }
+      ]
+    },
+    {
+      q: "120억 광년 떨어진 은하에서 초대형 블랙홀 두 개가 570광년 거리로 붙어 있습니다. 이런 발견은 우리 삶에 어떤 의미가 있을까요?",
+      qEn: "Two supermassive black holes may be on a collision course 12 billion light years away. Why should anyone care?",
+      lines: [
+        { en: "We are watching a galaxy's past, which is also a map of our own future.", ko: "우리는 한 은하의 과거를 보고 있고, 그것은 우리 자신의 미래 지도이기도 합니다." },
+        { en: "Every answer about black holes changes the physics we build everything else on.", ko: "블랙홀에 대한 답은 우리가 모든 것을 세운 물리학을 바꿉니다." },
+        { en: "Curiosity is the only budget line that never gets cut.", ko: "호기심은 결코 삭감되지 않는 유일한 예산 항목입니다." }
+      ]
+    }
+  ],
   "2026-12-10-1": [
     {
       q: "연준이 또 금리를 올렸고, 트럼프 대통령은 ‘경제를 죽이려 한다’고 비난했습니다. 대통령이 연준 이사회에 직접 메일을 보내는 일은 어디까지 허용되어야 할까요?",
