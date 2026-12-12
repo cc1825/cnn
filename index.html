@@ -623,112 +623,81 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     }
     return inner || partial;
   }
-  /* 저장 카드가 가리키는 편 — 그 편에 예문이 실제로 있으면 그 편을 믿고,
-     날짜만 남은 옛 저장본(같은 날 2~3편)은 예문·표기로 그 편을 다시 찾는다. */
-  function epForVocab(v){
-    var byKey = v.epid ? epByKey(v.epid) : null;
-    var byA = v.audio ? epByAudio(v.audio) : null;
-    if (byKey && (!v.ex || findSentByText(v.ex, byKey))) return byKey;
-    if (byA && (!v.ex || findSentByText(v.ex, byA))) return byA;
-    var hit = findSentByText(v.ex || '', null);
-    if (hit) return hit.ep;
-    /* 예문이 없거나 어느 문장과도 맞지 않으면 그 날짜 안에서 숙어·구 표기로 찾는다 */
-    var same = v.ep ? EPLIST.filter(function(e){ return e.date === v.ep; }) : [];
-    var byPhrase = vocabEpByPhrase(v, same) || vocabEpByPhrase(v, EPLIST);
-    if (byPhrase) return byPhrase;
-    if (byKey) return byKey;
-    if (byA) return byA;
-    if (same.length) return same[0];
-    return EPLIST[EPLIST.length-1];
-  }
-  function phraseKeyOf(it){ return String(it.d || it.p || '').toLowerCase(); }
-  /* 그 편의 숙어·구 목록에서 저장 카드와 같은 표기를 찾는다 */
-  function vocabPhraseOf(v, ep){
+  /* 그 편의 숙어·구 목록에서 카드와 같은 표기를 찾는다 */
+  function phraseIn(ep, v){
     if (!ep) return null;
     var keys = [String(v.w || '').toLowerCase(), String(v.display || '').toLowerCase()];
     var lists = [['i', ep.idioms || []], ['t', ep.terms || []]];
     for (var a = 0; a < lists.length; a++){
       var arr = lists[a][1];
       for (var i = 0; i < arr.length; i++){
-        var it = arr[i], k = phraseKeyOf(it), p = String(it.p || '').toLowerCase();
+        var it = arr[i], k = phraseKey(it), p = String(it.p || '').toLowerCase();
         if (keys.indexOf(k) >= 0 || (p && keys.indexOf(p) >= 0)) return { kind: lists[a][0], it: it };
       }
     }
     return null;
   }
-  function vocabEpByPhrase(v, eps){
-    for (var i = 0; i < (eps || []).length; i++) if (vocabPhraseOf(v, eps[i])) return eps[i];
-    return null;
-  }
-  /* 저장 카드에 보여 줄 최신 정보 — 사용자가 ‘뜻 고치기’로 바꾼 뜻은 그대로 두고
-     설명·예문·해석만 최신 데이터에서 채운다(옛 카드가 빈 채로 남지 않게). */
-  function vocabRich(v, ep){
-    ep = ep || epForVocab(v);
-    var ph = vocabPhraseOf(v, ep);
-    var out = { ep: ep, ph: ph, mean: v.mean || '', note: v.note || '', ex: v.ex || '', exKo: v.exKo || '', s: null };
-    if (ph){
-      if (!out.mean) out.mean = ph.it.m || '';
-      if (ph.kind === 'i'){
-        if (!out.note) out.note = phraseNote({ kind: 'i' });
-      } else if (ph.it.note){
-        out.note = ph.it.note;
-      }
-      out.s = sentByKey(ph.it.s, ep);
-      if (out.s){
-        if (out.s.en) out.ex = out.s.en;
-        if (out.s.ko) out.exKo = out.s.ko;
+  /* 저장 카드가 어느 편의 어느 문장·구인지 — 저장한 편 키(또는 음원)가 맞으면 그 편을 먼저 보고,
+     날짜만 남은 옛 카드는 같은 날짜(하루 2~3편) 안에서, 마지막으로 전체 회차에서 찾는다. */
+  function locateCard(v){
+    var known = (v.epid ? epByKey(v.epid) : null) || (v.audio ? epByAudio(v.audio) : null);
+    var same = [];
+    if (v.ep) EPLIST.forEach(function(e){ if (e.date === v.ep) same.push(e); });
+    var groups = [known ? [known] : [], same, EPLIST];
+    for (var g = 0; g < groups.length; g++){
+      for (var i = 0; i < groups[g].length; i++){
+        var ep = groups[g][i];
+        var hit = v.ex ? findSentByText(v.ex, ep) : null;
+        var ph = phraseIn(ep, v);
+        if (hit || ph) return { ep: ep, s: hit ? hit.sent : null, ph: ph };
       }
     }
-    if (!out.mean || !out.note){
-      var w = WORDS[String(v.w || '').toLowerCase()] || null;
-      if (w){
-        if (!out.mean) out.mean = w.mean || '';
-        if (!out.note) out.note = w.note || '';
-      }
-    }
-    if (!out.exKo && out.ex){
-      var hit = findSentByText(out.ex, ep) || findSentByText(out.ex, null);
-      if (hit && hit.sent && hit.sent.ko) out.exKo = hit.sent.ko;
-    }
-    return out;
+    return { ep: known || same[0] || EPLIST[EPLIST.length-1], s: null, ph: null };
   }
 
-  /* legacy vocab entries: fill in episode + audio + the sentence span + updatedAt */
-  function migrateVocab(){
+  /* 옛 저장 카드를 최신 사전·대본에서 **한 번만** 채운다.
+     비어 있는 설명·예문·해석·재생 구간을 채우고, 사용자가 ‘뜻 고치기’로 바꾼 뜻(mean)은 건드리지 않는다.
+     채운 카드에는 v.hv 를 남겨 다음 로드·다시 그리기에서는 사전을 다시 뒤지지 않는다. */
+  var VOCAB_HV = 2;                     /* 카드 보강 버전 — 값을 올리면 모든 카드를 한 번 다시 채운다 */
+  function hydrateCard(v){
+    if (v.hv === VOCAB_HV) return false;
+    if (!v.updatedAt) v.updatedAt = v.added ? v.added + 'T00:00:00.000Z' : new Date().toISOString();
+    var c = locateCard(v), ep = c.ep, ph = c.ph;
+    /* 숙어·구는 그 구의 문장 키가 정본이고, 단어 카드는 예문으로 찾은 문장을 쓴다 */
+    var s = (ph && ph.it.s ? sentByKey(ph.it.s, ep) : null) || c.s;
+    if (ep){
+      if (v.epid !== epid(ep)) v.epid = epid(ep);
+      if (v.ep !== ep.date) v.ep = ep.date;
+      if (v.audio !== ep.audio) v.audio = ep.audio;
+    }
+    var mean = '', note = '';
+    if (ph){
+      mean = ph.it.m || '';
+      note = ph.kind === 'i' ? phraseNote({ kind: 'i' })
+                             : (ph.it.note || phraseNote({ kind: 't', pos: ph.it.pos }));
+      v.hl = ph.it.p || ph.it.d || '';
+    } else {
+      v.hl = '';
+      var w = WORDS[String(v.w || '').toLowerCase()];
+      if (w){ mean = w.mean || ''; note = w.note || ''; }
+    }
+    if (!v.mean && mean) v.mean = mean;
+    if (note) v.note = note;
+    if (s){
+      if (s.en) v.ex = s.en;
+      if (s.ko) v.exKo = s.ko;
+      if (typeof s.start === 'number') v.t0 = s.start;
+      if (typeof s.end === 'number') v.t1 = s.end;
+    }
+    v.hv = VOCAB_HV;
+    return true;
+  }
+  function hydrateVocab(){
     var changed = false;
-    vocab.forEach(function(v){
-      if (!v.updatedAt){ v.updatedAt = v.added ? v.added + 'T00:00:00.000Z' : new Date().toISOString(); changed = true; }
-      if (!v.ep && v.audio){
-        var byAudio = epByAudio(v.audio);
-        if (byAudio){ v.ep = byAudio.date; changed = true; }
-      }
-      /* 저장된 음원으로 그 편을 찾아 편 고유 키를 함께 남긴다(같은 날짜 3편 구분) */
-      if (!v.epid && v.audio){
-        var byA2 = epByAudio(v.audio);
-        if (byA2 && byA2.id){ v.epid = byA2.id; changed = true; }
-      }
-      if (!v.ep || !v.audio || v.t0 == null || v.t1 == null){
-        var ep0 = epForVocab(v);
-        if (!v.ep){ v.ep = ep0.date; changed = true; }
-        if (!v.audio){ v.audio = ep0.audio; changed = true; }
-        var hit0 = findSentByText(v.ex, ep0);
-        if ((v.t0 == null || v.t1 == null) && hit0){ v.t0 = hit0.start; v.t1 = hit0.end; changed = true; }
-      }
-      /* 저장할 때 없던 설명·예문·해석(또는 옛 버전)은 최신 데이터로 채워 둔다 */
-      var rich = vocabRich(v);
-      if (rich.ep && epid(rich.ep) !== (v.epid || '')){
-        v.epid = epid(rich.ep); v.ep = rich.ep.date; v.audio = rich.ep.audio; changed = true;
-      }
-      if (rich.note && rich.note !== v.note){ v.note = rich.note; changed = true; }
-      if (rich.ex && rich.ex !== v.ex){ v.ex = rich.ex; changed = true; }
-      if (rich.exKo && rich.exKo !== v.exKo){ v.exKo = rich.exKo; changed = true; }
-      if (rich.s && (v.t0 !== rich.s.start || v.t1 !== rich.s.end)){
-        v.t0 = rich.s.start; v.t1 = rich.s.end; changed = true;
-      }
-    });
+    vocab.forEach(function(v){ if (hydrateCard(v)) changed = true; });
     if (changed) save();
   }
-  migrateVocab();
+  hydrateVocab();
 
   /* the vocabulary was merged with the Google sheet — re-read it from this device */
   function reloadVocab(){
@@ -736,7 +705,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){ list = []; }
     if (!Array.isArray(list)) list = [];
     vocab = list;
-    migrateVocab();
+    hydrateVocab();
     renderStatus(); renderVocab();
   }
   document.addEventListener('cnn5:vocab-changed', reloadVocab);
@@ -913,18 +882,12 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     });
   }
   /* 예문에서 그 구(숙어·복합 명사)를 굵게 표시한다 — 시트와 같은 규칙. 찾지 못하면 문장만 */
-  function exMarkup(en, terms){
+  function exMarkup(en, term){
     var text = String(en || '').replace(/<[^>]*>/g, '');
     if (!text) return '';
-    var low = text.toLowerCase(), arr = terms || [], at = -1, len = 0;
-    for (var i = 0; i < arr.length && at < 0; i++){
-      var t = String(arr[i] || '').toLowerCase();
-      if (!t) continue;
-      var k = low.indexOf(t);
-      if (k >= 0){ at = k; len = t.length; }
-    }
+    var t = String(term || '').toLowerCase(), at = t ? text.toLowerCase().indexOf(t) : -1;
     if (at < 0) return esc(text);
-    return esc(text.slice(0, at)) + '<b>' + esc(text.slice(at, at + len)) + '</b>' + esc(text.slice(at + len));
+    return esc(text.slice(0, at)) + '<b>' + esc(text.slice(at, at + t.length)) + '</b>' + esc(text.slice(at + t.length));
   }
 
   /* ---------------- player ---------------- */
@@ -1879,14 +1842,6 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     });
     if (asked === false){ ipaBusy = false; setTimeout(ipaPump, 60); }
   }
-  /* 저장된 카드의 예문 해석 — 저장할 때 넣어 두고, 없던 옛 카드는 대본에서 찾아 채운다 */
-  function exKoOf(v){
-    if (v.exKo) return v.exKo;
-    if (!v.ex) return '';
-    var ep = epForVocab(v);
-    var hit = ep ? findSentByText(v.ex, ep) : null;
-    return (hit && hit.ko) ? hit.ko : '';
-  }
   function renderVocab(){    var study = vocab.filter(function(v){ return v.st !== 'mem'; });
     var mem = vocab.filter(function(v){ return v.st === 'mem'; });
     $('#cStudy').textContent = study.length;
@@ -1902,9 +1857,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     ipaFillLocal(arr);
     ipaQueueUp(arr);
     arr.forEach(function(v){
-      /* 저장 당시 비어 있던 설명·예문·해석은 그릴 때도 최신 데이터에서 보충한다 */
-      var rich = vocabRich(v);
-      var ex = rich.ex || '', ko = rich.exKo || exKoOf(v);
+      /* 카드는 처음 한 번 채워 저장한 값만 쓴다(hydrateCard) — 그릴 때마다 사전을 다시 찾지 않는다 */
       var card = document.createElement('div');
       card.className = 'vcard' + (maskOn ? ' masked' : '');
       card.dataset.w = v.w;
@@ -1912,10 +1865,10 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
         '<div class="vtop"><span class="vw">' + esc(v.display || v.w) + '</span>' +
           (v.ipa ? '<span class="vips">' + esc(v.ipa) + '</span>' : '') +
           '<button class="vspk" data-act="speak" type="button" aria-label="단어 발음 듣기" title="단어 발음 듣기">▶ 발음</button></div>' +
-        '<div class="vmean">' + (v.pos ? '<span class="pos">' + esc(v.pos) + '</span>' : '') + esc(rich.mean || v.mean) + '</div>' +
-        (rich.note ? '<div class="vnote">' + esc(rich.note) + '</div>' : '') +
-        (ex ? '<div class="vex">' + exMarkup(ex, rich.ph ? [rich.ph.it.p, v.display, v.w] : null) + '</div>' : '') +
-        (ko ? '<div class="vexko">' + esc(ko) + '</div>' : '') +
+        '<div class="vmean">' + (v.pos ? '<span class="pos">' + esc(v.pos) + '</span>' : '') + esc(v.mean) + '</div>' +
+        (v.note ? '<div class="vnote">' + esc(v.note) + '</div>' : '') +
+        (v.ex ? '<div class="vex">' + exMarkup(v.ex, v.hl) + '</div>' : '') +
+        (v.exKo ? '<div class="vexko">' + esc(v.exKo) + '</div>' : '') +
         '<div class="vacts">' +
           '<button class="btn" data-act="listen">▶ 문장 듣기</button>' +
           '<button class="btn" data-act="edit">뜻 고치기</button>' +
@@ -1931,25 +1884,11 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
         speakWord(v.display || v.w, this);
       });
       card.querySelector('[data-act="listen"]').addEventListener('click', function(){
-        /* 예문은 최신 데이터에서 보충한 값으로 찾는다 — 옛 카드는 예문이 비었거나 문장이 바뀌어 있다.
-           그 문장이 실제로 들어 있는 편(같은 날 2~3편 중)까지 찾아 그 편 음원으로 재생한다. */
-        var ep = rich.ep || epForVocab(v);
-        var ex = rich.ex || v.ex;
-        var hit = findSentByText(ex, ep) || findSentByText(ex, null);
-        if (hit) ep = hit.ep;
-        var t0 = hit ? hit.start : ((typeof v.t0 === 'number') ? v.t0 : null);
-        var t1 = hit ? hit.end : ((typeof v.t1 === 'number') ? v.t1 : null);
-        if (t0 == null || t1 == null){ toast('이 문장의 오디오 구간을 찾을 수 없습니다'); return; }
-        /* 찾은 편·시각이 저장값과 다르면 지금 값으로 고쳐 둔다(옛 음원 기준·다른 편이던 카드) */
-        var moved = hit && (epid(ep) !== (v.epid || '') || Math.abs((v.t0 == null ? -99 : v.t0) - t0) > 0.3
-                            || Math.abs((v.t1 == null ? -99 : v.t1) - t1) > 0.3);
-        if (moved){
-          v.epid = epid(ep); v.ep = ep.date; v.audio = ep.audio;
-          v.t0 = t0; v.t1 = t1; v.updatedAt = new Date().toISOString();
-          save();
-          if (window.CNN5Sheets && window.CNN5Sheets.noteUpdated) window.CNN5Sheets.noteUpdated(v);
-        }
-        playRange(t0, t1, ep);
+        /* 채워 둔 편·구간으로 바로 재생한다 — 다른 회차 카드면 playRange 가 그 편 음원(loadedmetadata)을
+           먼저 안은 뒤 광고를 재고 이동한다(act 05d4418). */
+        var ep = epByKey(v.epid) || D;
+        if (typeof v.t0 !== 'number' || typeof v.t1 !== 'number'){ toast('이 문장의 오디오 구간을 찾을 수 없습니다'); return; }
+        playRange(v.t0, v.t1, ep);
         if (ep !== D) toast(fmtDate(ep.date) + ' ' + (ep.episodeKo || ep.episode || '') + ' 음원');
       });
       card.querySelector('[data-act="edit"]').addEventListener('click', function(){
@@ -1983,7 +1922,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       });
       card.querySelector('[data-act="del"]').addEventListener('click', function(){
         if (window.CNN5Sheets && window.CNN5Sheets.noteDeleted) window.CNN5Sheets.noteDeleted(v);
-        vocab = vocab.filter(function(x){ return x.w !== v.w || x.ep !== v.ep; });
+        /* 같은 날 2~3편에 담은 같은 단어는 따로 지운다 — 날짜가 아니라 편 고유 키로 맞춘다 */
+        vocab = vocab.filter(function(x){ return !(x.w === v.w && (x.epid || x.ep) === (v.epid || v.ep)); });
         save(); renderStatus(); renderVocab();
       });
       host.appendChild(card);
