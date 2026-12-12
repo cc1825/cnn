@@ -153,10 +153,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .c6{--c:#2f7c7a;--m:rgba(47,124,122,.34);--t:rgba(47,124,122,.12)}
 .c7{--c:#7a6a2a;--m:rgba(122,106,42,.34);--t:rgba(122,106,42,.12)}
 /* ad divider */
-.adrow{margin:18px 0 0;padding:12px 13px;border:1px dashed var(--rule2);border-radius:3px;display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--paper2)}
-.adrow .t{font-family:var(--cond);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);line-height:1.5}
+.adrow{margin:18px 0 0;padding:12px 13px;border:1px dashed var(--rule2);border-radius:3px;display:flex;align-items:center;gap:8px 10px;justify-content:space-between;flex-wrap:wrap;background:var(--paper2)}
+.adrow .t{font-family:var(--cond);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);line-height:1.5;min-width:0;flex:1 1 auto}
 .adrow .t b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:0;color:var(--ink2);text-transform:none;font-weight:500}
-.adrow button{font-family:var(--cond);font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 10px 3px;white-space:nowrap}
+.adrow .adbtns{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:auto}
+.adrow button{font-family:var(--cond);font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 10px 3px;white-space:nowrap;line-height:1.35}
+.adrow button.ghost{border-color:var(--rule2);color:var(--ink2)}
+.adrow button[disabled]{opacity:.45;cursor:default}
 
 .artnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;padding:16px 0 calc(22px + var(--sab));border-top:1px solid var(--rule)}
 .artnav button{font-family:var(--cond);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding:6px 0;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -223,22 +226,24 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ---------- player ---------- */
 .player{position:fixed;left:0;right:0;bottom:calc(58px + var(--sab));z-index:32;background:var(--paper2);border-top:1px solid var(--rule2)}
-.player .in{max-width:720px;margin:0 auto;padding:8px 16px 9px;display:grid;grid-template-columns:38px 1fr auto;gap:11px;align-items:center}
+.player .in{max-width:720px;margin:0 auto;padding:7px 12px 8px;display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:center}
 .pp{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper2);display:flex;align-items:center;justify-content:center;flex:none}
 .pp .ic{width:0;height:0;border-left:10px solid currentColor;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent;margin-left:2px}
 .pp.on .ic{width:9px;height:11px;border:0;border-left:3px solid currentColor;border-right:3px solid currentColor;margin-left:0;background:none}
 .ptitle{font-size:10px;color:var(--ink3);font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ptitle b{color:var(--ink2);font-weight:500;letter-spacing:.02em;text-transform:none;font-family:var(--sans);font-size:10.5px}
-.pbar{margin-top:6px;display:flex;align-items:center;gap:8px}
-.track{position:relative;flex:1;height:14px;cursor:pointer}
-.track:before{content:'';position:absolute;left:0;right:0;top:6px;height:2px;background:var(--rule)}
-.track .fill{position:absolute;left:0;top:6px;height:2px;background:var(--accent);width:0}
-.track .knob{position:absolute;top:3px;width:8px;height:8px;border-radius:50%;background:var(--accent);left:0;transform:translateX(-4px)}
-.ptime{font-family:var(--cond);font-size:10px;letter-spacing:.06em;color:var(--ink3);white-space:nowrap;font-variant-numeric:tabular-nums}
-.pctrl{display:flex;align-items:center;gap:6px}
-.pctrl button{font-family:var(--cond);font-size:10px;letter-spacing:.06em;border:1px solid var(--rule2);border-radius:2px;padding:3px 6px 2px;color:var(--ink2);white-space:nowrap}
+.pbar{margin-top:5px;display:flex;align-items:center;gap:6px}
+.track{position:relative;flex:1;height:28px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.track:before{content:'';position:absolute;left:0;right:0;top:13px;height:2px;background:var(--rule)}
+.track .fill{position:absolute;left:0;top:13px;height:2px;background:var(--accent);width:0}
+.track .knob{position:absolute;top:10px;width:8px;height:8px;border-radius:50%;background:var(--accent);left:0;transform:translateX(-4px)}
+.track.drag .knob{transform:translateX(-4px) scale(1.45)}
+.track:focus-visible{outline:2px solid var(--accentSoft);outline-offset:2px;border-radius:2px}
+.ptime{font-family:var(--cond);font-size:9.5px;letter-spacing:.04em;color:var(--ink3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pctrl{display:flex;align-items:center;gap:4px}
+.pctrl button{font-family:var(--cond);font-size:9.5px;line-height:1.3;letter-spacing:.04em;border:1px solid var(--rule2);border-radius:2px;padding:3px 5px 2px;color:var(--ink2);white-space:nowrap}
 .pctrl button:active{background:var(--shade)}
-.pctrl .spd{min-width:38px;text-align:center;color:var(--accent);border-color:var(--accentSoft)}
+.pctrl .spd{min-width:28px;text-align:center;color:var(--accent);border-color:var(--accentSoft);padding-left:3px;padding-right:3px}
 
 /* ---------- tabbar ---------- */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:33;background:var(--paper2);border-top:1px solid var(--rule2);padding-bottom:var(--sab)}
@@ -423,7 +428,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     <div>
       <div class="ptitle" id="ptitle"><b>CNN 5 Things</b> · 2026.12.07</div>
       <div class="pbar">
-        <div class="track" id="track"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
+        <div class="track" id="track" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
         <span class="ptime" id="ptime">0:00 / 9:50</span>
       </div>
     </div>
@@ -849,10 +854,18 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     return (isFinite(d) && d > 0) ? d : 0;
   }
   function paint(){
-    var d = dur(), c = au.currentTime || 0, r = d ? Math.min(1, c/d) : 0;
+    if (drag && drag.ratio != null) return;      /* 드래그 중에는 손가락이 정한 위치를 그대로 보여 준다 */
+    paintBar(au.currentTime || 0, dur());
+  }
+  /* 재생 바·시각·스크린리더 값을 한 곳에서 그린다. ratio 를 주면 그 비율 그대로(드래그 중) */
+  function paintBar(c, d, ratio){
+    var r = (ratio != null) ? ratio : (d ? Math.min(1, c/d) : 0);
     fill.style.width = (r*100) + '%';
     knob.style.left = (r*100) + '%';
     ptime.textContent = mmss(c) + ' / ' + mmss(d);
+    track.setAttribute('aria-valuemax', String(Math.round(d)));
+    track.setAttribute('aria-valuenow', String(Math.round(c)));
+    track.setAttribute('aria-valuetext', mmss(c) + ' / ' + mmss(d));
   }
   function loadedEp(){ return au.dataset.ep ? epByKey(au.dataset.ep) : null; }
   var seekNote = '';        /* 광고 위치를 재는 동안 재생 바에 띄우는 안내 */
@@ -1142,11 +1155,57 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     au.playbackRate = SPEEDS[spdIdx];
     this.textContent = SPEEDS[spdIdx].toFixed(1) + 'x';
   });
-  track.addEventListener('click', function(e){
-    var r = track.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+  /* 슬라이더 드래그 — 재생 바를 끌거나 탭한 지점으로 옮긴다.
+     끄는 동안에는 바·노브·시각만 손가락을 따라 움직이고(오디오를 계속 시크하지 않는다),
+     놓을 때 그 시각으로 한 번 이동한다. 탭만 해도 같은 경로로 동작한다. */
+  var drag = { id: null, ratio: null };
+  function trackRatio(e){
+    var r = track.getBoundingClientRect();
+    if (!(r.width > 0)) return 0;
+    return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  }
+  function paintAt(ratio){
+    var d = dur();
+    var c = Math.max(0, Math.min(d ? d - 0.2 : 0, ratio * d));
+    paintBar(c, d, ratio);
+  }
+  function trackSeek(c){
     clearIdle(); stopAt = null; dropSeekWant();
-    au.currentTime = Math.max(0, Math.min(dur()-0.2, x * dur()));
+    if (isFinite(c)) { try { au.currentTime = c; } catch(e){} }
     paint();
+  }
+  track.addEventListener('pointerdown', function(e){
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!dur()) return;
+    drag.id = e.pointerId; drag.ratio = trackRatio(e);
+    try { track.setPointerCapture(e.pointerId); } catch(err){}
+    track.classList.add('drag');
+    paintAt(drag.ratio);
+    e.preventDefault();
+  });
+  track.addEventListener('pointermove', function(e){
+    if (drag.id == null || e.pointerId !== drag.id) return;
+    drag.ratio = trackRatio(e);
+    paintAt(drag.ratio);
+  });
+  function endDrag(e){
+    if (drag.id == null) return;
+    if (e && e.pointerId != null && e.pointerId !== drag.id) return;
+    var ratio = drag.ratio;
+    drag.id = null; drag.ratio = null;
+    track.classList.remove('drag');
+    try { if (e && e.pointerId != null && track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId); } catch(err){}
+    var d = dur();
+    trackSeek(Math.max(0, Math.min(d ? d - 0.2 : 0, ratio * d)));
+  }
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  /* 키보드로도 같은 슬라이더 — 좌우 5초(재생 바의 <<5·>>5와 같은 폭) */
+  track.addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var d = dur(); if (!d) return;
+    e.preventDefault();
+    trackSeek(Math.max(0, Math.min(d - 0.2, (au.currentTime || 0) + (e.key === 'ArrowRight' ? 5 : -5))));
   });
 
   /* ---------------- views ---------------- */
@@ -1346,15 +1405,16 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       var row = document.createElement('div'); row.className = 'adrow';
       /* 이 기기 음원의 중간 광고 길이를 아직 못 찾았으면 기준값을 사실처럼 보여 주지 않는다 */
       var midKnown = adState(D).midKnown;
-      var midTxt = midKnown
-        ? mmss(ad.start) + '–' + mmss(ad.end) + ' · ' + ad.label
-        : (AD.status === 'failed'
-            ? '≈ ' + mmss(ad.start) + '–' + mmss(ad.end) + ' · 추정'
-            : '중간 광고 위치 확인 중…');
-      row.innerHTML = '<div class="t">Ad break<b>' + midTxt + '</b></div>';
+      row.innerHTML = '<div class="t">Ad break<b>' + adRowTxt(D) + '</b></div>';
+      /* 두 버튼은 한 묶음으로 두어 390px 폭에서도 글자와 겹치지 않고, 자리가 모자라면 버튼 줄이 아래로 내려간다 */
+      var btns = document.createElement('div'); btns.className = 'adbtns';
       var sk = document.createElement('button'); sk.type='button'; sk.textContent = '광고 건너뛰기 →';
       sk.addEventListener('click', function(){ playRange(s.start, s.end + 0.3, D); });
-      row.appendChild(sk);
+      var rc = document.createElement('button'); rc.type='button'; rc.className='ghost';
+      rc.textContent = '위치 재인식'; rc.setAttribute('aria-label','중간 광고 위치 다시 인식');
+      rc.addEventListener('click', function(){ resyncAds(); });
+      btns.appendChild(sk); btns.appendChild(rc);
+      row.appendChild(btns);
       a.insertBefore(row, a.children[5] || null);
       /* 길이를 아직 모른 채 열었다면 여기서 한 번 더 찾아본다(감지 실패·시차 회차 대비).
          지금 그리는 중에 부르면 다시 그리기가 겹치므로 다음 틱으로 미룬다. */
@@ -1856,7 +1916,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
      구해 그 차이만큼 시각을 옮긴다. 광고는 재생 중에 자동으로 건너뛴다. */
   function round2(v){ return Math.round(v * 100) / 100; }
   var AD = { busy: false, status: 'idle', detail: null, promise: null };
-  var ADSTORE = 'cnn5.ads.v4';
+  var ADSTORE = 'cnn5.ads.v5';
 
   function adState(ep){
     return ep.__ad || (ep.__ad = { pre: ep.preBase || 0, mid: ep.midBase || 0, src: 'base', dur: 0, midKnown: false });
@@ -1873,6 +1933,21 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     if (!(a.mid > 0.5)) return null;                 /* 이 기기 음원에는 중간 광고가 없다 */
     var s = round2(a.pre + ep.midAt);
     return { start: s, end: round2(s + a.mid), label: '중간 광고' };
+  }
+  /* 중간 광고 배너의 시각 문구 — 아는 값과 추정·모름을 섞지 않고 적는다 */
+  function adRowTxt(ep){
+    var ad = midAdOf(ep);
+    if (!ad) return '이 기기 음원에는 중간 광고가 없습니다';
+    if (adState(ep).midKnown) return mmss(ad.start) + '–' + mmss(ad.end) + ' · ' + ad.label;
+    if (AD.status === 'failed') return '≈ ' + mmss(ad.start) + '–' + mmss(ad.end) + ' · 추정';
+    return '중간 광고 위치 확인 중…';
+  }
+  function setAdRowTxt(txt){ var b = $('#artWrap .adrow .t b'); if (b) b.textContent = txt; }
+  function setAdRowBusy(on){
+    var btns = document.querySelectorAll('#artWrap .adrow button');
+    for (var i=0;i<btns.length;i++) btns[i].disabled = !!on;
+    var rc = document.querySelector('#artWrap .adrow button.ghost');
+    if (rc) rc.textContent = on ? '인식 중…' : '위치 재인식';
   }
   /* 지금 알고 있는 pre/mid 를 믿어도 되는가 — 감지 결과·캐시가 있거나, 실제 음원 길이를 알고 그 길이가 기준과 같으면 같은 변형이다 */
   function curDur(ep){
@@ -2218,9 +2293,10 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   function applyAds(ep, pre, mid, dur, src){
     var a = adState(ep), oldPre = a.pre;
     /* 이미 같은 값이 걸려 있으면 아무것도 하지 않는다 — 다시 그리기가 열린 토픽을 다시 그리며
-       같은 자리로 돌아와 무한 재귀(스택 넘침)가 되던 길을 막는다. */
+       같은 자리로 돌아와 무한 재귀(스택 넘침)가 되던 길을 막는다.
+       단, 같은 값이라도 '잰 값'임을 아직 모르는 상태(midKnown=false)라면 지금 알아냈다는 사실은 남긴다. */
     if (a.src === src && Math.abs(a.pre - pre) < 0.01 && Math.abs(a.dur - dur) < 0.01
-        && (mid == null || Math.abs(a.mid - mid) < 0.01)) return;
+        && (mid == null || (a.midKnown && Math.abs(a.mid - mid) < 0.01))) return;
     var prev = adRec(ep);
     a.pre = round2(pre);
     if (mid != null) a.mid = round2(mid);
@@ -2251,11 +2327,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   function rerenderTimes(){
     function range(s){ return mmss(realTime(D, s.start)) + '–' + mmss(realTime(D, s.end)); }
     if (view === 'detail'){
-      var adEl = $('#artWrap .adrow b');
-      if (adEl && adState(D).midKnown){
-        var ad = midAdOf(D);
-        if (ad) adEl.textContent = mmss(ad.start) + '–' + mmss(ad.end) + ' · ' + ad.label;
-      }
+      var adEl = $('#artWrap .adrow .t b');
+      if (adEl) adEl.textContent = adRowTxt(D);
       var s = D.sections[cur];
       s.sents.forEach(function(st){
         var t = $('#artWrap .sent[data-i="' + st.i + '"] .sno .tm');
@@ -2387,21 +2460,39 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     try { au.currentTime = Math.max(0, t); } catch(e){}
   }
 
-  /* 저장해 둔 광고 시점이 의심될 때(광고가 바뀐 것 같다) — 이 회차 저장값을 버리고 지금 파일에서 다시 잰다 */
+  /* 저장해 둔 광고 시점이 의심될 때(광고가 바뀐 것 같다) — 이 회차 저장값과 메모리 상태를 버리고 지금 파일에서 다시 잰다.
+     재는 동안 배너·토스트로 상태를 보여 주고, 겹쳐 눌러도 한 번만 돈다(측정 중에는 버튼도 잠근다). */
+  var resyncBusy = false;
   function resyncAds(){
     var ep = D;
+    if (resyncBusy) return Promise.resolve(false);
+    if (!ep || !ep.align || !ep.align.anchors || ep.align.anchors.length < 2) return Promise.resolve(false);
     var body = (idleWant && idleWant.body != null) ? idleWant.body
              : (loadedEp() === ep ? bodyTime(ep, au.currentTime || 0) : 0);
-    adRecDrop(ep);
-    ep.__ad = null; ep.__clen = undefined;
-    AD.status = 'idle'; AD.detail = null;
-    toast('광고 위치를 다시 맞추는 중…');
-    ensureAds(ep, true).then(function(ok){
-      if (ep !== D) return;
-      if (!ok){ toast('광고 위치를 확인하지 못했어요 — 잠시 뒤 다시 눌러 주세요'); return; }
-      toast('광고 위치를 다시 맞췄습니다');
-      if (au.paused) idleShow({ body: body });
-    });
+    resyncBusy = true;
+    setAdRowBusy(true);
+    setAdRowTxt('중간 광고 위치 확인 중…');
+    toast('광고 위치를 다시 인식하는 중…');
+    var done = function(ok){
+      resyncBusy = false;
+      setAdRowBusy(false);
+      if (ep !== D) return ok;
+      rerenderTimes();
+      toast(ok ? '광고 위치를 다시 인식했습니다'
+               : '광고 위치를 확인하지 못했어요 — 잠시 뒤 다시 눌러 주세요');
+      if (ok && au.paused) idleShow({ body: body });
+      return ok;
+    };
+    var go = function(){
+      if (ep !== D) return done(false);
+      adRecDrop(ep); ep.__ad = null; ep.__clen = undefined;
+      AD.status = 'idle'; AD.detail = null;
+      setAdRowTxt('중간 광고 위치 확인 중…');
+      return ensureAds(ep, true).then(function(){ return done(!!adState(ep).midKnown); });
+    };
+    /* 이미 재고 있는 중이면 그 감지가 끝난 뒤에 버리고 다시 잰다(끝나지 않은 감지가 옛 값을 되살리지 않게) */
+    if (AD.busy && AD.promise) return AD.promise.then(go, go);
+    return go();
   }
 
   /* ---------------- nav ---------------- */
