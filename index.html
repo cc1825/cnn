@@ -63,8 +63,13 @@ body{
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
 
+/* 상태 바 뒤를 같은 종이색 불투명 띠로 덮는다.
+   ① 사파리는 상태 바 색을 위 가장자리의 fixed/sticky 요소에서 뽑아 쓰므로 페이지와 같은 색이 된다.
+   ② iOS 26+ 홈 화면 앱은 상단에 플랫폼 블러(스크롤 가장자리 효과)를 그리는데,
+      가장자리에 폭 90% 넘고 두 방향 10px 넘는 불투명 fixed 요소가 있으면 그 블러를 그리지 않는다. */
+.topfill{position:fixed;left:0;right:0;top:0;height:max(12px,var(--sat));background:var(--paper);z-index:39;pointer-events:none}
+
 /* ---------- masthead ---------- */
-.topfill{position:fixed;left:0;right:0;top:0;height:var(--sat);background:var(--paper);z-index:30;pointer-events:none}
 .mast{padding:calc(var(--sat) + 18px) 0 0;text-align:center}
 .mast .eyebrow{font-family:var(--cond);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .mast h1{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;margin:11px 0 0;letter-spacing:-.02em}
