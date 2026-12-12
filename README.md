@@ -354,6 +354,7 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
 - **코드 정리**: 중복 조회 경로 다섯 개(`vocabRich`·`vocabPhraseOf`·`vocabEpByPhrase`·`phraseKeyOf`·`exKoOf`)와 `migrateVocab` 을 없애고, 카드 한 장의 편·문장·구를 한 번에 찾는 `locateCard`(저장 편 키 → 같은 날짜 편 → 전체 회차 순)와 보강 `hydrateCard` 두 함수로 모았습니다. `epForVocab` 은 사라졌고 `findSentByText` 는 "담을 때"(`이 구 담기`)와 보강에서만 쓰입니다. `exMarkup` 은 배열 대신 표기 하나만 받고, 카드 삭제는 날짜가 아니라 편 고유 키로 맞춰 같은 날 2~3편에 담은 같은 단어를 따로 지웁니다(예전에는 한 장을 지우면 같은 날짜의 같은 단어가 함께 사라졌습니다). `index.html` 기준 **132줄 삭제 · 72줄 추가**.
 - **검증**: `work/cnn-5things-app/verify_vocab_hv.py` (신규, 로컬 390×844, **16/16 ALL PASS**) — 옛 저장본 6종(숙어·복합 명사·고유 명사·잘못된 편 키·`<b>` 섞인 예문·`뜻 고치기` 로 뜻을 바꾼 카드)을 심고 새로 열어 전 카드에 뜻풀이·예문·해석·재생 구간이 채워지고 `hv` 가 남는지, **회차 데이터(`sections`·`idioms`·`terms`)를 통째로 비운 뒤 10번 다시 그려도 카드가 똑같이 그려지는지**(= 그릴 때 조회 없음, 6장 10회 17ms), 뜻 고친 카드의 `mean` 보존, 저장 예문의 `<b>` 태그가 글자로 새지 않음, 새로고침해도 `hv` 유지·콘솔 오류 0. `verify_ads_drag.py` 33/33 · `verify_idiom_ex.py` 35/35 · `tools1211/t_real_play.py` 7/7 도 로컬에서 그대로 통과했습니다.
 - 스크린샷: `work/cnn-5things-app/_shots_hv/vocab-hv.png`.
+
 ## 2026-12-12 변경 — 숙어 148개 개별 활용 예문·용법
 
 숙어 카드에만 `구동사·관용표현 — 덩어리째 익혀 두면 말할 때 바로 나옵니다` 라는 **고정 문구**가 뜨던 것을 없애고, 복합 명사·고유명사 카드처럼 **숙어마다 다른 활용 예문과 용법**을 넣었습니다.
