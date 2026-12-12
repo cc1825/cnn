@@ -51,6 +51,9 @@ html{-webkit-text-size-adjust:100%}
   }
 }
 html,body{margin:0;padding:0}
+/* 사파리는 상태 바·주소 바 색을 페이지에서 뽑아 쓴다 — 위아래로 늘렸을 때 흰 띠가 보이지 않게
+   html 바탕까지 같은 종이색으로 깔고, 상태 바 뒤는 불투명한 fixed 띠로 덮는다(아래 .topfill) */
+html{background:var(--paper)}
 body{
   background:var(--paper); color:var(--ink); font-family:var(--sans);
   font-size:15px; line-height:1.6; letter-spacing:-.003em;
@@ -61,6 +64,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
 
 /* ---------- masthead ---------- */
+.topfill{position:fixed;left:0;right:0;top:0;height:var(--sat);background:var(--paper);z-index:30;pointer-events:none}
 .mast{padding:calc(var(--sat) + 18px) 0 0;text-align:center}
 .mast .eyebrow{font-family:var(--cond);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .mast h1{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;margin:11px 0 0;letter-spacing:-.02em}
@@ -211,6 +215,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .vmean{margin-top:4px;font-size:13.5px;font-weight:600;line-height:1.5}
 .vnote{margin-top:3px;font-size:11.5px;line-height:1.6;color:var(--ink3)}
 .vex{margin-top:7px;padding-left:9px;border-left:2px solid var(--rule2);font-family:var(--read);font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.vexko{margin-top:4px;padding-left:9px;border-left:2px solid transparent;font-family:var(--read);font-size:11.5px;line-height:1.6;color:var(--ink3)}
 .vcard.masked:not(.revealed) .vmean,.vcard.masked:not(.revealed) .vnote,.vcard.masked:not(.revealed) .vex{filter:blur(5px);opacity:.5;user-select:none}
 .peek{margin-top:3px;font-size:10.5px;color:var(--ink3)}
 .vacts{display:flex;align-items:center;gap:10px;margin-top:10px}
@@ -280,7 +285,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sipa:empty{display:none}
 .smean{margin-top:6px;font-size:16px;font-weight:600;line-height:1.45}
 .snote{margin-top:7px;padding-left:10px;border-left:2px solid var(--rule2);font-size:11.5px;line-height:1.65;color:var(--ink3)}
-.sctx{margin-top:9px;font-family:var(--read);font-size:12px;line-height:1.55;color:var(--ink2);font-style:italic}
+.sctx{margin-top:11px;padding-top:9px;border-top:1px solid var(--rule)}
+.sctx[hidden]{display:none}
+.sctx .tag{display:block;font-family:var(--cond);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.sctx .en{margin:5px 0 0;font-family:var(--read);font-size:12.5px;line-height:1.6;color:var(--ink2);font-style:italic}
+.sctx .en b{font-style:normal;font-weight:600;color:var(--ink);background:var(--accentSoft);border-radius:2px;padding:0 2px}
+.sctx .ko{margin:4px 0 0;font-family:var(--read);font-size:12px;line-height:1.7;color:var(--ink3)}
 .addbtn{display:block;width:100%;margin-top:14px;padding:12px 0 11px;text-align:center;background:var(--ink);color:var(--paper2);border-radius:3px;font-family:var(--cond);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .addbtn.saved{background:transparent;color:var(--ink3);border:1px solid var(--rule2)}
 .addbtn:active{opacity:.7}
@@ -346,6 +356,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
 </style>
 </head>
 <body>
+<div class="topfill" aria-hidden="true"></div>
 <div class="wrap">
   <!-- ================= HOME ================= -->
   <div id="home">
@@ -460,7 +471,11 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   <div class="srow"><span class="sw" id="sw">word</span><span class="sipa" id="sipa"></span><span class="pos" id="spos">n.</span></div>
   <div class="smean" id="smean">뜻</div>
   <div class="snote" id="snote"></div>
-  <div class="sctx" id="sctx"></div>
+  <div class="sctx" id="sctx" hidden>
+    <span class="tag">예문</span>
+    <p class="en" id="sexen"></p>
+    <p class="ko" id="sexko"></p>
+  </div>
   <button class="addbtn" id="addbtn">단어장에 담기</button>
 </div>
 <div class="toast" id="toast"></div>
@@ -1495,15 +1510,28 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   }
 
   /* ---------------- word sheet ---------------- */
-  var sheet = $('#sheet'), scrim = $('#scrim'), curWord = null, curPhrase = null;
+  var sheet = $('#sheet'), scrim = $('#scrim'), curWord = null, curPhrase = null, curEx = '', curExKo = '';
   /* dataset.ph: i3 = 이 편의 숙어 3번, t7 = 복합 명사·고유명사 구 7번 */
+  function sentByKey(code){
+    var no = String(code || '').slice(0, 2), i = parseInt(String(code || '').slice(3), 10);
+    var secs = D.sections || [];
+    for (var k = 0; k < secs.length; k++){
+      if (secs[k].no !== no) continue;
+      var ss = secs[k].sents || [];
+      for (var j = 0; j < ss.length; j++) if (ss[j].i === i) return ss[j];
+    }
+    return null;
+  }
   function phraseAt(code){
     if (!code) return null;
     var kind = code.charAt(0), i = parseInt(code.slice(1), 10);
     var list = kind === 'i' ? (D.idioms || []) : (D.terms || []);
     var it = list[i];
     if (!it) return null;
-    return { kind: kind, d: it.d, p: it.p, m: it.m, pos: it.pos, ipa: it.ipa, note: it.note };
+    /* 그 구가 나온 문장을 대본에서 찾아 예문과 해석으로 쓴다 */
+    var sent = sentByKey(it.s);
+    return { kind: kind, d: it.d, p: it.p, m: it.m, pos: it.pos, ipa: it.ipa, note: it.note,
+             ex: sent ? sent.en : '', exKo: sent ? sent.ko : '' };
   }
   function phraseKey(it){ return String(it.d || it.p || '').toLowerCase(); }
   function phraseNote(it){
@@ -1518,6 +1546,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       ? { key: null, info: { pos: phrase.kind === 'i' ? '숙어' : (phrase.pos || '명'), mean: phrase.m, note: phraseNote(phrase) } }
       : wordInfo(raw);
     curWord = r.key; curPhrase = phrase || null;
+    curEx = (phrase && phrase.ex) ? phrase.ex : (ex || '');
+    curExKo = phrase ? (phrase.exKo || '') : '';
     $('#sw').textContent = phrase ? phrase.d : raw;
     $('#sipa').textContent = (phrase && phrase.ipa) ? phrase.ipa : '';
     $('#spos').textContent = r.info.pos;
@@ -1528,7 +1558,9 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     }
     $('#smean').textContent = ctxMean || r.info.mean;
     $('#snote').textContent = r.info.note || '';
-    $('#sctx').textContent = ex ? '“' + ex + '”' : '';
+    paintExample(curEx, phrase ? phrase.d : '');
+    $('#sexko').textContent = curExKo;
+    $('#sexko').hidden = !curExKo;
     var saved = phrase
       ? vocab.some(function(v){ return v.w === phraseKey(phrase) && sameEp(v, D); })
       : (r.key && vocab.some(function(v){ return v.w === r.key && sameEp(v, D); }));
@@ -1539,9 +1571,23 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     sheet.classList.add('on'); scrim.classList.add('on');
   }
   function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); }
+  /* 예문에서 그 구를 강조해 보여 준다(구를 못 찾으면 문장만) */
+  function paintExample(en, term){
+    var p = $('#sexen');
+    $('#sctx').hidden = !en;
+    p.textContent = '';
+    if (!en) return;
+    var low = en.toLowerCase(), t = String(term || '').toLowerCase(), at = t ? low.indexOf(t) : -1;
+    if (at < 0){ p.textContent = '“' + en + '”'; return; }
+    p.appendChild(document.createTextNode('“' + en.slice(0, at)));
+    var b = document.createElement('b');
+    b.textContent = en.slice(at, at + t.length);
+    p.appendChild(b);
+    p.appendChild(document.createTextNode(en.slice(at + t.length) + '”'));
+  }
   scrim.addEventListener('click', closeSheet);
   $('#addbtn').addEventListener('click', function(){
-    var ex = $('#sctx').textContent.replace(/^“|”$/g, '');
+    var ex = curEx;
     var hit = findSentByText(ex, D);
     var entry;
     if (curPhrase){
@@ -1550,7 +1596,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       entry = {
         w: key, display: curPhrase.d,
         pos: curPhrase.kind === 'i' ? '숙어' : (curPhrase.pos || '명'),
-        mean: curPhrase.m, note: phraseNote(curPhrase), ex: ex,
+        mean: curPhrase.m, note: phraseNote(curPhrase), ex: ex, exKo: curExKo,
         ep: D.date, epid: epid(D), audio: D.audio,
         t0: hit ? hit.start : null, t1: hit ? hit.end : null,
         added: today, st: 'study', updatedAt: new Date().toISOString()
@@ -1683,8 +1729,15 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     });
     if (asked === false){ ipaBusy = false; setTimeout(ipaPump, 60); }
   }
-  function renderVocab(){
-    var study = vocab.filter(function(v){ return v.st !== 'mem'; });
+  /* 저장된 카드의 예문 해석 — 저장할 때 넣어 두고, 없던 옛 카드는 대본에서 찾아 채운다 */
+  function exKoOf(v){
+    if (v.exKo) return v.exKo;
+    if (!v.ex) return '';
+    var ep = epForVocab(v);
+    var hit = ep ? findSentByText(v.ex, ep) : null;
+    return (hit && hit.ko) ? hit.ko : '';
+  }
+  function renderVocab(){    var study = vocab.filter(function(v){ return v.st !== 'mem'; });
     var mem = vocab.filter(function(v){ return v.st === 'mem'; });
     $('#cStudy').textContent = study.length;
     $('#cMem').textContent = mem.length;
@@ -1699,6 +1752,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     ipaFillLocal(arr);
     ipaQueueUp(arr);
     arr.forEach(function(v){
+      var ko = exKoOf(v);
       var card = document.createElement('div');
       card.className = 'vcard' + (maskOn ? ' masked' : '');
       card.dataset.w = v.w;
@@ -1709,6 +1763,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
         '<div class="vmean">' + (v.pos ? '<span class="pos">' + esc(v.pos) + '</span>' : '') + esc(v.mean) + '</div>' +
         (v.note ? '<div class="vnote">' + esc(v.note) + '</div>' : '') +
         (v.ex ? '<div class="vex">' + esc(v.ex) + '</div>' : '') +
+        (ko ? '<div class="vexko">' + esc(ko) + '</div>' : '') +
         '<div class="vacts">' +
           '<button class="btn" data-act="listen">▶ 문장 듣기</button>' +
           '<button class="btn" data-act="edit">뜻 고치기</button>' +
