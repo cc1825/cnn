@@ -194,7 +194,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .vw{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.01em;word-break:break-word}
 .pos{font-family:var(--cond);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--rule2);border-radius:2px;padding:1px 5px;white-space:nowrap}
 .vmean{margin-top:4px;font-size:13.5px;font-weight:600;line-height:1.5}
-.vnote{margin-top:3px;font-size:11.5px;line-height:1.6;color:var(--ink3)}
+.vnote{margin-top:3px;font-size:11.5px;line-height:1.6;color:var(--ink3);white-space:pre-line}
 .vex{margin-top:7px;padding-left:9px;border-left:2px solid var(--rule2);font-family:var(--read);font-size:12.5px;line-height:1.55;color:var(--ink2)}
 .vexko{margin-top:4px;padding-left:9px;border-left:2px solid transparent;font-family:var(--read);font-size:11.5px;line-height:1.6;color:var(--ink3)}
 .vcard.masked:not(.revealed) .vmean,.vcard.masked:not(.revealed) .vnote,.vcard.masked:not(.revealed) .vex{filter:blur(5px);opacity:.5;user-select:none}
@@ -267,13 +267,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sipa{font-family:var(--cond);font-size:13px;letter-spacing:.02em;color:var(--ink3);white-space:nowrap}
 .sipa:empty{display:none}
 .smean{margin-top:6px;font-size:16px;font-weight:600;line-height:1.45}
-.snote{margin-top:7px;padding-left:10px;border-left:2px solid var(--rule2);font-size:11.5px;line-height:1.65;color:var(--ink3)}
-.sctx{margin-top:11px;padding-top:9px;border-top:1px solid var(--rule)}
-.sctx[hidden]{display:none}
-.sctx .tag{display:block;font-family:var(--cond);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
-.sctx .en{margin:5px 0 0;font-family:var(--read);font-size:12.5px;line-height:1.6;color:var(--ink2);font-style:italic}
-.sctx .en b{font-style:normal;font-weight:600;color:var(--ink);background:var(--accentSoft);border-radius:2px;padding:0 2px}
-.sctx .ko{margin:4px 0 0;font-family:var(--read);font-size:12px;line-height:1.7;color:var(--ink3)}
+.snote{margin-top:7px;padding-left:10px;border-left:2px solid var(--rule2);font-size:11.5px;line-height:1.65;color:var(--ink3);white-space:pre-line}
 .addbtn{display:block;width:100%;margin-top:14px;padding:12px 0 11px;text-align:center;background:var(--ink);color:var(--paper2);border-radius:3px;font-family:var(--cond);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .addbtn.saved{background:transparent;color:var(--ink3);border:1px solid var(--rule2)}
 .addbtn:active{opacity:.7}
@@ -453,11 +447,6 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   <div class="srow"><span class="sw" id="sw">word</span><span class="sipa" id="sipa"></span><span class="pos" id="spos">n.</span></div>
   <div class="smean" id="smean">뜻</div>
   <div class="snote" id="snote"></div>
-  <div class="sctx" id="sctx" hidden>
-    <span class="tag">예문</span>
-    <p class="en" id="sexen"></p>
-    <p class="ko" id="sexko"></p>
-  </div>
   <button class="addbtn" id="addbtn">단어장에 담기</button>
 </div>
 <div class="toast" id="toast"></div>
@@ -659,8 +648,9 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
      비어 있는 설명·예문·해석·재생 구간을 채우고, 예전 카드에 박혀 있던 고정 안내 문구는 최신 note 로 바꾼다.
      사용자가 ‘뜻 고치기’로 바꾼 뜻(mean)은 건드리지 않는다.
      채운 카드에는 v.hv 를 남겨 다음 로드·다시 그리기에서는 사전을 다시 뒤지지 않는다. */
-  var VOCAB_HV = 3;                     /* 카드 보강 버전 — 값을 올리면 모든 카드를 한 번 다시 채운다 */
+  var VOCAB_HV = 4;                     /* 카드 보강 버전 — 값을 올리면 모든 카드를 한 번 다시 채운다 */
   var OLD_NOTE = /^(구동사·관용표현|복합 명사|고유명사) —/;   /* 예전 카드의 고정 안내 문구 */
+  var FLAT_NOTE = / · /;               /* 예문과 풀이를 한 줄에 이어 붙인 옛 note — 이제 줄로 나눈다 */
   function hydrateCard(v){
     /* 보강을 마친 카드는 다시 조회하지 않는다 — 옛 고정 문구가 남아 있는 카드만 한 번 더 고친다 */
     if (v.hv === VOCAB_HV && !OLD_NOTE.test(String(v.note || ''))) return false;
@@ -684,9 +674,10 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       if (w){ mean = w.mean || ''; note = w.note || ''; }
     }
     if (!v.mean && mean) v.mean = mean;
-    /* 비어 있거나 옛 고정 안내 문구('구동사·관용표현 —'·'복합 명사 —'·'고유명사 —')인 카드는
-       최신 it.note 로 한 번 바꾼다. 사용자가 고친 뜻(mean)은 건드리지 않는다. */
-    var staleNote = !v.note || OLD_NOTE.test(String(v.note));
+    /* 비어 있거나 옛 고정 안내 문구('구동사·관용표현 —'·'복합 명사 —'·'고유명사 —')이거나
+       ` · ` 로 한 줄에 이어 붙은 옛 note 인 카드는 최신 note 로 한 번 바꾼다.
+       사용자가 고친 뜻(mean)은 건드리지 않는다. */
+    var staleNote = !v.note || OLD_NOTE.test(String(v.note)) || FLAT_NOTE.test(String(v.note));
     if (note && (ph || staleNote)) v.note = note;
     if (s){
       if (s.en) v.ex = s.en;
@@ -1648,6 +1639,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       : '복합 명사 — 두세 단어가 한 덩어리로 굳어진 구입니다(앞뒤 단어를 붙여 익히세요)';
   }
   function openSheet(raw, ex, phrase){
+    /* ex·exKo 는 시트에 그리지 않고 `단어장에 담기` 로 저장할 때만 쓴다(카드에서 보여 준다) */
     var r = phrase
       ? { key: null, info: { pos: phrase.kind === 'i' ? '숙어' : (phrase.pos || '명'), mean: phrase.m, note: phraseNote(phrase) } }
       : wordInfo(raw);
@@ -1669,10 +1661,6 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     }
     $('#smean').textContent = ctxMean || r.info.mean;
     $('#snote').textContent = r.info.note || '';
-    /* 예문 속에서 그 구를 강조한다 — 본문에 실제로 나온 표기(p)를 먼저 찾고, 없으면 보여 줄 표기(d) */
-    paintExample(curEx, phrase ? [phrase.p, phrase.d] : '');
-    $('#sexko').textContent = curExKo;
-    $('#sexko').hidden = !curExKo;
     var saved = phrase
       ? vocab.some(function(v){ return v.w === phraseKey(phrase) && sameEp(v, D); })
       : (r.key && vocab.some(function(v){ return v.w === r.key && sameEp(v, D); }));
@@ -1683,27 +1671,6 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     sheet.classList.add('on'); scrim.classList.add('on');
   }
   function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); }
-  /* 예문에서 그 구를 강조해 보여 준다(구를 못 찾으면 문장만) */
-  function paintExample(en, term){
-    var p = $('#sexen');
-    $('#sctx').hidden = !en;
-    p.textContent = '';
-    if (!en) return;
-    var low = en.toLowerCase(), at = -1, len = 0;
-    var arr = (term && term.length != null) ? term : (term ? [term] : []);
-    for (var i = 0; i < arr.length && at < 0; i++){
-      var t = String(arr[i] || '').toLowerCase();
-      if (!t) continue;
-      var k = low.indexOf(t);
-      if (k >= 0){ at = k; len = t.length; }
-    }
-    if (at < 0){ p.textContent = '“' + en + '”'; return; }
-    p.appendChild(document.createTextNode('“' + en.slice(0, at)));
-    var b = document.createElement('b');
-    b.textContent = en.slice(at, at + len);
-    p.appendChild(b);
-    p.appendChild(document.createTextNode(en.slice(at + len) + '”'));
-  }
   scrim.addEventListener('click', closeSheet);
   $('#addbtn').addEventListener('click', function(){
     var ex = curEx;
@@ -1715,7 +1682,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       entry = {
         w: key, display: curPhrase.d,
         pos: curPhrase.kind === 'i' ? '숙어' : (curPhrase.pos || '명'),
-        mean: curPhrase.m, note: phraseNote(curPhrase), ex: ex, exKo: curExKo,
+        mean: curPhrase.m, note: phraseNote(curPhrase), ex: ex, exKo: curExKo || (hit && hit.sent ? hit.sent.ko : ''),
         ep: D.date, epid: epid(D), audio: D.audio,
         t0: hit ? hit.start : null, t1: hit ? hit.end : null,
         added: today, st: 'study', updatedAt: new Date().toISOString()
@@ -1728,11 +1695,17 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       var r = WORDS[w] || { pos: '—', mean: '', note: '' };
       entry = {
         w: w, display: $('#sw').textContent, pos: r.pos, mean: $('#smean').textContent, note: r.note, ex: ex,
+        exKo: hit && hit.sent ? (hit.sent.ko || '') : '',
         ep: D.date, epid: epid(D), audio: D.audio,
         t0: hit ? hit.start : null, t1: hit ? hit.end : null,
         added: today, st: 'study', updatedAt: new Date().toISOString()
       };
     }
+    /* 시트에서는 예문을 보여 주지 않는다 — 담는 순간 본문 문장·해석·강조 표기를 함께 저장해야
+       `내 단어장` 카드가 다시 그려질 때(새로고침 전에도) 제 모습으로 바로 뜬다. */
+    entry.hl = curPhrase ? (curPhrase.p || curPhrase.d || '') : entry.display;
+    /* 문장과 해석이 이미 다 찼으면 보강(hydrateCard)이 다시 조회하지 않게 표시해 둔다 */
+    if (entry.ex && entry.exKo) entry.hv = VOCAB_HV;
     vocab.unshift(entry);
     save(); renderStatus(); renderVocab();
     /* 발음기호는 저장할 때 한 번 받아 둔다 — 받지 못하면 그 칸만 생략된다(구는 위에서 이미 붙였다) */

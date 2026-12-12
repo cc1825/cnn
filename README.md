@@ -365,3 +365,17 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
 - **`index.html`**: `phraseNote()` 가 `kind === 'i'` 일 때도 `it.note` 를 먼저 돌려주고, 없으면 빈 값입니다(고정 문구 없음). `VOCAB_HV` 를 `2 → 3` 으로 올렸고, `hydrateCard()` 는 **비어 있거나 옛 고정 문구(`구동사·관용표현 —`·`복합 명사 —`·`고유명사 —`)로 시작하는 `note`** 를 최신 `it.note` 로 한 번 바꿔 저장합니다(`v.hv = 3`). 보강을 마친 카드는 다시 조회하지 않지만, 옛 고정 문구가 남아 있는 카드는 `hv` 가 같아도 한 번 더 고칩니다. `뜻 고치기` 로 바꾼 `mean` 은 건드리지 않습니다.
 - **검증**(`work/cnn-5things-app/verify_idiom_notes.py`, 로컬·라이브 390×844): 148개 숙어 전부 `note` 보유·고정 문구 0건, 숙어 시트의 설명 칸이 그 숙어의 문장인지, `at odds with`·`federal government`·`stop me if you've heard this one before` 를 **옛 고정 문구 상태의 `localStorage` 카드**로 심어 두고 새로 열었을 때 개별 `note` 로 한 번 교체되는지, 다시 그릴 때 조회가 없는지, 콘솔 오류 0.
 - 스크린샷: `work/cnn-5things-app/_shots_idiom_notes/vocab-notes.png`.
+
+## 2026-12-12 변경 — 단어 시트의 예문 블록 제거 · note 개행 구분
+
+사용자 지시: "이건 왜 이상한 라인과 예문이란 말이 생겼어! 삭제해. 어떤 본문글에서 저장된건진 단어장에서만 보이면 돠", 이어서 "단어장에서 예문과 풀이는 여러개 붙일거면 개행으로 구분해줘".
+
+- **단어 시트에서 예문 블록을 없앴습니다.** 바텀 시트(`.sheet`)는 이제 `표기 / 품사 / 발음기호 / 뜻 / note / 담기 버튼` 만 보여 줍니다. 시트 위쪽 구분선(`border-top`)과 `예문` 라벨, 본문 인용 문장, 한국어 해석(`.sctx`·`#sexen`·`#sexko`)을 HTML·CSS·JS 에서 통째로 걷어냈고(`paintExample()` 삭제), 시트가 쓰지 않게 된 코드는 남기지 않았습니다. 본문 문장은 `내 단어장` 카드에서만 보입니다.
+- **담을 때 카드가 그 자리에서 완성됩니다.** 시트에서 예문을 더는 보여 주지 않으므로, `단어장에 담기` 를 누르는 순간 `ex`(본문 문장)·`exKo`(한국어 해석)·`hl`(문장에서 굵게 표시할 본문 표기)·`t0`/`t1` 을 함께 저장합니다. 예전에는 일반 단어의 `exKo`·`hl` 이 비어 새로고침 뒤 `hydrateCard` 가 채워야 했는데, 이제 저장 직후 그려지는 카드에도 문장·해석·강조가 모두 있습니다(둘 다 차 있으면 `hv` 를 남겨 다시 조회하지 않습니다).
+- **note 는 예문과 풀이를 줄로 나눕니다.** 단어장 카드(`.vnote`)와 시트(`.snote`)에 `white-space: pre-line` 을 걸어 note 안의 줄바꿈이 그대로 줄로 보이게 했습니다.
+  - 숙어(`build/idiom_notes.py`): `활용 예문 = 뜻 · 쓰임 설명` 한 줄을 `활용 예문 = 뜻` + `\n` + `쓰임 설명` 두 줄로 바꿨습니다(142개 표기 전부). `make_idioms.py` 는 그대로 `idioms.json` 의 `note` 로 내보냅니다.
+  - 복합·고유명사(`build/note_lines.py` 신규, `make_nouns.py`): `term_notes.py` 는 한 줄로 적어 두고, 빌드할 때 `split_sentences()` 가 **한국어 문장이 끝난 자리**(마침표 + 띄어쓰기, 소수점·약어는 건드리지 않음)에서 줄을 나눕니다. 525개 구 중 498개가 두 줄 이상이 되었습니다.
+  - `data.js` 는 문장·시각·정렬·지문을 그대로 두고 `note` 값만 위 규칙으로 바꿨습니다(`note` 를 떼면 이전 데이터와 같습니다). 148개 숙어는 모두 두 줄, 525개 구 중 498개가 여러 줄입니다.
+- **옛 카드도 한 번 갱신됩니다.** `VOCAB_HV` 를 `3 → 4` 로 올리고 `hydrateCard()` 가 ` · ` 로 한 줄에 이어 붙은 옛 `note`(`FLAT_NOTE`)도 최신 note 로 바꿔 저장하게 했습니다. 사용자가 `뜻 고치기` 로 바꾼 `mean` 은 그대로입니다.
+- **검증**(라이브 390×844): `work/cnn-5things-app/verify_sheet_clean.py` (신규, **35/35 ALL PASS**) — `worldwide`(일반 단어)·`take a beating`(숙어) 시트에서 `.sctx`·`#sexen`·`#sexko`·`예문` 라벨·인용 문장·구분선 0건, 담은 카드에 문장·해석·`<b>` 강조, 새로고침 뒤에도 유지, 옛 note(` · `, hv=3)가 줄바꿈 note 로 바뀌고(`hv=4`) `.vnote` 가 실제로 여러 줄로 그려지는지, 복합 명사 카드 note 줄나눔, 콘솔 오류 0. `verify_vocab_hv.py` 16/16 · `verify_idiom_ex.py` 37/37 · `verify_terms.py` · `verify_idiom_notes.py` 28/28 · `tools1211/t_real_play.py` 7/7 통과.
+- 스크린샷: `work/cnn-5things-app/_shots_sheet_clean/sheet.png`(단어 시트), `idiom-sheet.png`, `vocab.png`(카드 note 줄나눔), `card-notes.png`, `word-sheet.png`, `card-word.png`, `card-idiom.png`.
