@@ -1842,7 +1842,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     });
     if (asked === false){ ipaBusy = false; setTimeout(ipaPump, 60); }
   }
-  function renderVocab(){    var study = vocab.filter(function(v){ return v.st !== 'mem'; });
+  function renderVocab(){
+    var study = vocab.filter(function(v){ return v.st !== 'mem'; });
     var mem = vocab.filter(function(v){ return v.st === 'mem'; });
     $('#cStudy').textContent = study.length;
     $('#cMem').textContent = mem.length;
@@ -1885,7 +1886,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       });
       card.querySelector('[data-act="listen"]').addEventListener('click', function(){
         /* 채워 둔 편·구간으로 바로 재생한다 — 다른 회차 카드면 playRange 가 그 편 음원(loadedmetadata)을
-           먼저 안은 뒤 광고를 재고 이동한다(act 05d4418). */
+           먼저 안은 뒤 광고를 재고 이동한다(커밋 05d4418). */
         var ep = epByKey(v.epid) || D;
         if (typeof v.t0 !== 'number' || typeof v.t1 !== 'number'){ toast('이 문장의 오디오 구간을 찾을 수 없습니다'); return; }
         playRange(v.t0, v.t1, ep);
