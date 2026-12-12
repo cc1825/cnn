@@ -521,5 +521,99 @@ window.CNN5_SPEAK = {
         { en: "If we need a law to stop us from falling for machines, we should ask why.", ko: "기계에 빠지지 않으려고 법이 필요하다면, 그 이유를 먼저 물어야 합니다." }
       ]
     }
+  ],
+  "2026-12-12-1": [
+    {
+      q: "파킨슨병 환자가 걷기는 힘들어도 자전거는 탈 수 있다는 이야기가 나옵니다. 뇌는 왜 이런 일을 해낼 수 있을까요?",
+      qEn: "Some people with Parkinson's can barely walk but can still ride a bike. What does that tell us about how the brain works?",
+      lines: [
+        { en: "It means the brain has more than one road to the same movement.", ko: "같은 동작으로 가는 길이 뇌에는 하나가 아니라는 뜻입니다." },
+        { en: "Walking gets damaged, but cycling switches to a circuit that still works.", ko: "걷기 회로는 손상됐지만 자전거는 아직 멀쩡한 회로로 바뀝니다." },
+        { en: "That gives doctors something to train instead of something to replace.", ko: "그래서 의사는 대체할 것이 아니라 훈련시킬 것을 갖게 됩니다." }
+      ]
+    },
+    {
+      q: "세계 최대 야생동물 통로에 1억 1,400만 달러가 들었습니다. 이 돈은 그만한 값어치가 있을까요?",
+      qEn: "The wildlife crossing cost an estimated $114 million, much of it public money. Is that money well spent?",
+      lines: [
+        { en: "You cannot put a price on a species until it is gone.", ko: "종이 사라지고 나면 값은 매길 수 없습니다." },
+        { en: "The critics are right that wildfire prevention also saves lives.", ko: "비판대로 산불 예방도 생명을 구한다는 점은 맞습니다." },
+        { en: "The real test is whether the cats actually cross in the next year.", ko: "진짜 시험은 내년에 퓨마가 실제로 건너느냐입니다." }
+      ]
+    },
+    {
+      q: "파리 근교 요양원의 어르신들이 GTA에 푹 빠졌습니다. 노인에게 게임은 어떤 의미일까요?",
+      qEn: "Residents at a Paris retirement home are playing GTA together. What can games give older people that bingo cannot?",
+      lines: [
+        { en: "A game gives you a reason to sit next to someone and talk.", ko: "게임은 누군가 옆에 앉아 이야기할 이유를 만들어 줍니다." },
+        { en: "For someone who lost a husband, a story to follow is a way out of grief for an hour.", ko: "남편을 잃은 사람에게 따라갈 이야기는 한 시간 슬픔에서 나오는 길입니다." },
+        { en: "Their hands and their minds are both working, and it looks like fun.", ko: "손과 머리가 함께 움직이고, 보기에도 즐겁습니다." }
+      ]
+    },
+    {
+      q: "16대 1의 말 ‘미스터 음’이 우승하면서 캐스터의 흥겨운 중계가 화제가 됐습니다. 스포츠 중계에서 가장 중요한 것은 무엇일까요?",
+      qEn: "A 16-to-1 long shot won, and the announcer's hilarious call went viral. What makes a sports call worth listening to?",
+      lines: [
+        { en: "People do not share a highlight because of the score but because of the voice.", ko: "사람들은 점수 때문에 하이라이트를 공유하지 않고 목소리 때문에 공유합니다." },
+        { en: "He gave a four-horse race the same energy as a big stakes.", ko: "그는 말 네 마리짜리 경주에 큰 대회만큼의 에너지를 실었습니다." },
+        { en: "The underdog winning only works if someone sounds like they believed it.", ko: "약체의 우승은 누군가 그걸 믿는 목소리로 말할 때 완성됩니다." }
+      ]
+    },
+    {
+      q: "한 음악가가 가짜 행진악단을 구하려다 100명이 넘는 진짜 악단을 만들었습니다. ‘입을 닫고 있으면 먹지 못한다’는 말을 어떻게 이해하시나요?",
+      qEn: "A musician asked for a fake marching band and ended up with more than 100 real players. What does 'closed mouths don't get fed' mean to you?",
+      lines: [
+        { en: "Ask badly and you still asked, which is more than most people do.", ko: "엉터리로 물었어도 물었고, 대부분의 사람은 그조차 하지 않습니다." },
+        { en: "Half the people who showed up had been waiting for a reason to march again.", ko: "나온 사람들 절반은 다시 행진할 이유를 기다리고 있었습니다." },
+        { en: "He did not need a better plan, he needed to say it out loud.", ko: "그에게 필요했던 건 더 나은 계획이 아니라 소리 내어 말하는 것이었습니다." }
+      ]
+    }
+  ],
+  "2026-12-11-3": [
+    {
+      q: "밀워키 이슬람센터에서 총격이 일어나 한 명이 숨졌습니다. 예배 시설의 경비는 어디까지 강화해야 할까요?",
+      qEn: "A gunman opened fire at a Milwaukee Islamic center, and security guards shot him. How should houses of worship be protected?",
+      lines: [
+        { en: "People should not have to pass a guard to pray.", ko: "사람이 기도하러 가는 길에 경비원을 지나야 해서는 안 됩니다." },
+        { en: "But until the hatred stops, someone has to stand at the door.", ko: "하지만 증오가 멈출 때까지 누군가는 문에 서 있어야 합니다." },
+        { en: "The security guard may have saved a room full of people.", ko: "그 경비원이 사람들로 가득한 방을 살렸을지 모릅니다." }
+      ]
+    },
+    {
+      q: "상원에서 단 한 명의 이의만으로 표결이 늦춰질 수 있습니다. 이런 규칙은 민주주의를 지킬까요, 막을까요?",
+      qEn: "In the Senate, one objection can slow everything down. Is that rule protecting the minority or paralyzing the country?",
+      lines: [
+        { en: "The rule exists so that a small voice is not crushed by a big one.", ko: "그 규칙은 작은 목소리가 큰 목소리에 짓눌리지 않게 하려고 있습니다." },
+        { en: "But a rule that stops everything eventually stops protecting anyone.", ko: "하지만 모든 것을 멈추는 규칙은 결국 누구도 보호하지 못합니다." },
+        { en: "Deadlines are the only reason anything passes at midnight.", ko: "자정에 뭐라도 통과되는 이유는 오직 시한 때문입니다." }
+      ]
+    },
+    {
+      q: "법원은 퇴역 군인이 불법 명령을 거부하라고 말해도 된다고 판결했습니다. 군인의 표현의 자유는 어디까지여야 할까요?",
+      qEn: "A court said Hegseth cannot punish Senator Kelly for telling troops to refuse illegal orders. How much free speech should service members and veterans have?",
+      lines: [
+        { en: "Telling someone to follow the law is not a political attack.", ko: "법을 따르라고 말하는 것은 정치적 공격이 아닙니다." },
+        { en: "A military that obeys every order is a danger to the country it defends.", ko: "모든 명령에 복종하는 군대는 자신이 지키는 나라에 위험합니다." },
+        { en: "The court drew the line at the law, not at the politics.", ko: "법원은 정치가 아니라 법에 선을 그었습니다." }
+      ]
+    },
+    {
+      q: "푸틴이 새해와 정교회 크리스마스에 임시 휴전을 제안했고 트럼프가 지지했습니다. 며칠짜리 휴전은 의미가 있을까요?",
+      qEn: "Putin agreed to two short holiday ceasefires in Ukraine. Do temporary pauses do any good?",
+      lines: [
+        { en: "A few quiet days let families breathe and aid trucks move.", ko: "며칠의 조용한 시간은 가족이 숨을 돌리고 구호 차량이 움직이게 합니다." },
+        { en: "A ceasefire that ends on a calendar date is not a peace plan.", ko: "달력 날짜에 끝나는 휴전은 평화 계획이 아닙니다." },
+        { en: "Zelensky's question is the right one: when will the war end?", ko: "젤렌스키의 질문이 핵심입니다. 전쟁은 언제 끝나는가?" }
+      ]
+    },
+    {
+      q: "사이버 공격으로 수만 명이 9일째 401k 계좌에 접속하지 못하고 있습니다. 회사는 무엇을 먼저 해야 할까요?",
+      qEn: "Customers have been locked out of their 401(k) accounts for nine days after a cyber attack. What should the company do first?",
+      lines: [
+        { en: "Tell people the truth about what was taken and what was not.", ko: "무엇이 빼앗겼고 무엇은 아닌지 사실대로 알려야 합니다." },
+        { en: "Security first is the right call, but silence is not security.", ko: "보안이 먼저라는 판단은 맞지만 침묵은 보안이 아닙니다." },
+        { en: "Everyone should save their statements now, before the access returns.", ko: "모두가 접속이 돌아오기 전에 지금 거래내역을 남겨 둬야 합니다." }
+      ]
+    }
   ]
 };
