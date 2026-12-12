@@ -83,7 +83,8 @@ build/make_data6.py  data.js 생성 (본문 기준 시각 · preBase/midBase/mid
 build/asr_chunked.py  겹쳐 자른 창으로 단어 타임스탬프를 뽑는다(긴 대화에서 whisper가 10~30초를 통째로 빠뜨리는 것 방지)
 build/verify_starts.py  문장 시작을 ASR 두 벌과 대조 · 겹침 0건 확인
 build/probeAnchor 함수 (index.html)  실제 받은 음원에서 임의 지문 위치를 재는 진단용
-build/make_idioms.py   숙어·구동사·관용표현 목록 생성 (에피소드당 10~15개, 문장 안 존재 검사)
+build/make_idioms.py   숙어·구동사·관용표현 목록 생성 (에피소드당 10~15개, 문장 안 존재 검사, 용법은 idiom_notes.py)
+build/idiom_notes.py   숙어별 활용 예문·용법 표 (IDIOM_NOTES — 보여 줄 표기 소문자 → 한 줄 설명)
 build/make_nouns.py    문맥상 한 덩어리인 복합 명사·고유명사 구 목록 생성 (청크 안 포함·숙어와 겹침 검사, IPA는 단어별 표를 이어 붙임)
 build/nouns.json       위 스크립트의 결과 — 에피소드별 구 42·45·46·29개 (표기·뜻·품사·IPA)
 build/ipa_extra.json   ipa.js 표에 없어 dictionaryapi.dev 에서 받아 둔 단어의 IPA (구 IPA 조합용)
@@ -353,3 +354,13 @@ index.html  data.js  ipa.js  speak.js  sheets-sync.js  manifest.webmanifest  ico
 - **코드 정리**: 중복 조회 경로 다섯 개(`vocabRich`·`vocabPhraseOf`·`vocabEpByPhrase`·`phraseKeyOf`·`exKoOf`)와 `migrateVocab` 을 없애고, 카드 한 장의 편·문장·구를 한 번에 찾는 `locateCard`(저장 편 키 → 같은 날짜 편 → 전체 회차 순)와 보강 `hydrateCard` 두 함수로 모았습니다. `epForVocab` 은 사라졌고 `findSentByText` 는 "담을 때"(`이 구 담기`)와 보강에서만 쓰입니다. `exMarkup` 은 배열 대신 표기 하나만 받고, 카드 삭제는 날짜가 아니라 편 고유 키로 맞춰 같은 날 2~3편에 담은 같은 단어를 따로 지웁니다(예전에는 한 장을 지우면 같은 날짜의 같은 단어가 함께 사라졌습니다). `index.html` 기준 **132줄 삭제 · 72줄 추가**.
 - **검증**: `work/cnn-5things-app/verify_vocab_hv.py` (신규, 로컬 390×844, **16/16 ALL PASS**) — 옛 저장본 6종(숙어·복합 명사·고유 명사·잘못된 편 키·`<b>` 섞인 예문·`뜻 고치기` 로 뜻을 바꾼 카드)을 심고 새로 열어 전 카드에 뜻풀이·예문·해석·재생 구간이 채워지고 `hv` 가 남는지, **회차 데이터(`sections`·`idioms`·`terms`)를 통째로 비운 뒤 10번 다시 그려도 카드가 똑같이 그려지는지**(= 그릴 때 조회 없음, 6장 10회 17ms), 뜻 고친 카드의 `mean` 보존, 저장 예문의 `<b>` 태그가 글자로 새지 않음, 새로고침해도 `hv` 유지·콘솔 오류 0. `verify_ads_drag.py` 33/33 · `verify_idiom_ex.py` 35/35 · `tools1211/t_real_play.py` 7/7 도 로컬에서 그대로 통과했습니다.
 - 스크린샷: `work/cnn-5things-app/_shots_hv/vocab-hv.png`.
+## 2026-12-12 변경 — 숙어 148개 개별 활용 예문·용법
+
+숙어 카드에만 `구동사·관용표현 — 덩어리째 익혀 두면 말할 때 바로 나옵니다` 라는 **고정 문구**가 뜨던 것을 없애고, 복합 명사·고유명사 카드처럼 **숙어마다 다른 활용 예문과 용법**을 넣었습니다.
+
+- **`build/idiom_notes.py` (신규)**: `IDIOM_NOTES` 에 보여 줄 표기(`d`)를 소문자로 key 삼아 `활용 예문 = 뜻 · 쓰임 설명` 한 줄을 적었습니다. 같은 숙어가 여러 편에 나오면 한 번만 적습니다(11편 148개 = 서로 다른 숙어 142개). `take to the socials`처럼 그 문장에서만 쓰인 뜻은 문장에 나온 뜻을 먼저 살리고, `stand by`(지켜보시죠)처럼 다른 뜻이 흔한 말은 다른 쓰임도 한 줄 덧붙였습니다.
+- **`build/make_idioms.py`**: `IDIOM_NOTES` 를 읽어 `idioms.json` 의 각 숙어에 `note` 를 붙입니다. 표에 없는 숙어는 `경고: 활용 예문·용법(note) 없음 — …` 만 남기고 **빌드는 계속합니다**(그 숙어의 설명 자리가 빕니다). 고정 안내 문구로 채우지 않습니다.
+- **`data.js`**: 11편 148개 숙어 모두에 `note` 가 들어갔습니다(기존 데이터에 `note` 필드만 더한 것이라 문장·시각·정렬·지문은 그대로입니다 — `note` 를 떼면 이전 데이터와 완전히 같습니다).
+- **`index.html`**: `phraseNote()` 가 `kind === 'i'` 일 때도 `it.note` 를 먼저 돌려주고, 없으면 빈 값입니다(고정 문구 없음). `VOCAB_HV` 를 `2 → 3` 으로 올렸고, `hydrateCard()` 는 **비어 있거나 옛 고정 문구(`구동사·관용표현 —`·`복합 명사 —`·`고유명사 —`)로 시작하는 `note`** 를 최신 `it.note` 로 한 번 바꿔 저장합니다(`v.hv = 3`). 보강을 마친 카드는 다시 조회하지 않지만, 옛 고정 문구가 남아 있는 카드는 `hv` 가 같아도 한 번 더 고칩니다. `뜻 고치기` 로 바꾼 `mean` 은 건드리지 않습니다.
+- **검증**(`work/cnn-5things-app/verify_idiom_notes.py`, 로컬·라이브 390×844): 148개 숙어 전부 `note` 보유·고정 문구 0건, 숙어 시트의 설명 칸이 그 숙어의 문장인지, `at odds with`·`federal government`·`stop me if you've heard this one before` 를 **옛 고정 문구 상태의 `localStorage` 카드**로 심어 두고 새로 열었을 때 개별 `note` 로 한 번 교체되는지, 다시 그릴 때 조회가 없는지, 콘솔 오류 0.
+- 스크린샷: `work/cnn-5things-app/_shots_idiom_notes/vocab-notes.png`.

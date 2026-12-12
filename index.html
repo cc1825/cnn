@@ -656,11 +656,14 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   }
 
   /* 옛 저장 카드를 최신 사전·대본에서 **한 번만** 채운다.
-     비어 있는 설명·예문·해석·재생 구간을 채우고, 사용자가 ‘뜻 고치기’로 바꾼 뜻(mean)은 건드리지 않는다.
+     비어 있는 설명·예문·해석·재생 구간을 채우고, 예전 카드에 박혀 있던 고정 안내 문구는 최신 note 로 바꾼다.
+     사용자가 ‘뜻 고치기’로 바꾼 뜻(mean)은 건드리지 않는다.
      채운 카드에는 v.hv 를 남겨 다음 로드·다시 그리기에서는 사전을 다시 뒤지지 않는다. */
-  var VOCAB_HV = 2;                     /* 카드 보강 버전 — 값을 올리면 모든 카드를 한 번 다시 채운다 */
+  var VOCAB_HV = 3;                     /* 카드 보강 버전 — 값을 올리면 모든 카드를 한 번 다시 채운다 */
+  var OLD_NOTE = /^(구동사·관용표현|복합 명사|고유명사) —/;   /* 예전 카드의 고정 안내 문구 */
   function hydrateCard(v){
-    if (v.hv === VOCAB_HV) return false;
+    /* 보강을 마친 카드는 다시 조회하지 않는다 — 옛 고정 문구가 남아 있는 카드만 한 번 더 고친다 */
+    if (v.hv === VOCAB_HV && !OLD_NOTE.test(String(v.note || ''))) return false;
     if (!v.updatedAt) v.updatedAt = v.added ? v.added + 'T00:00:00.000Z' : new Date().toISOString();
     var c = locateCard(v), ep = c.ep, ph = c.ph;
     /* 숙어·구는 그 구의 문장 키가 정본이고, 단어 카드는 예문으로 찾은 문장을 쓴다 */
@@ -673,8 +676,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
     var mean = '', note = '';
     if (ph){
       mean = ph.it.m || '';
-      note = ph.kind === 'i' ? phraseNote({ kind: 'i' })
-                             : (ph.it.note || phraseNote({ kind: 't', pos: ph.it.pos }));
+      note = ph.it.note || phraseNote({ kind: ph.kind, pos: ph.it.pos });
       v.hl = ph.it.p || ph.it.d || '';
     } else {
       v.hl = '';
@@ -682,7 +684,10 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
       if (w){ mean = w.mean || ''; note = w.note || ''; }
     }
     if (!v.mean && mean) v.mean = mean;
-    if (note) v.note = note;
+    /* 비어 있거나 옛 고정 안내 문구('구동사·관용표현 —'·'복합 명사 —'·'고유명사 —')인 카드는
+       최신 it.note 로 한 번 바꾼다. 사용자가 고친 뜻(mean)은 건드리지 않는다. */
+    var staleNote = !v.note || OLD_NOTE.test(String(v.note));
+    if (note && (ph || staleNote)) v.note = note;
     if (s){
       if (s.en) v.ex = s.en;
       if (s.ko) v.exKo = s.ko;
@@ -1635,8 +1640,9 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   }
   function phraseKey(it){ return String(it.d || it.p || '').toLowerCase(); }
   function phraseNote(it){
-    if (it.kind === 'i') return '구동사·관용표현 — 덩어리째 익혀 두면 말할 때 바로 나옵니다';
+    /* 숙어도 복합 명사·고유명사처럼 그 구의 활용 예문·용법(it.note)을 그대로 보여 준다 */
     if (it.note) return it.note;
+    if (it.kind === 'i') return '';   /* 설명이 없으면 빈 자리 — 고정 안내 문구로 채우지 않는다 */
     return it.pos === '고유'
       ? '고유명사 — 두세 단어가 이름 하나로 굳어진 구입니다(앞뒤 단어를 붙여 익히세요)'
       : '복합 명사 — 두세 단어가 한 덩어리로 굳어진 구입니다(앞뒤 단어를 붙여 익히세요)';
