@@ -1432,7 +1432,8 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
   function openSection(idx, following){
     cur = idx; var s = D.sections[idx];
     var a = $('#artWrap');
-    $('#artPos').textContent = s.no === '00' ? 'OPEN' : s.no + ' / ' + String(D.sections.length - 1).padStart(2, '0');
+    var lastNo = D.sections[D.sections.length - 1].no;
+    $('#artPos').textContent = s.no === '00' ? 'OPEN' : s.no + ' / ' + lastNo;
     a.innerHTML =
       '<div class="kick">' + s.kicker + ' · ' + s.no + '</div>' +
       '<h2>' + s.title + '<small>' + s.koTitle + '</small></h2>' +
