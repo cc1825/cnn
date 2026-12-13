@@ -1978,7 +1978,7 @@ body{padding-bottom:calc(var(--dockh,112px) + 22px + var(--sab))}
      구해 그 차이만큼 시각을 옮긴다. 광고는 재생 중에 자동으로 건너뛴다. */
   function round2(v){ return Math.round(v * 100) / 100; }
   var AD = { busy: false, status: 'idle', detail: null, promise: null };
-  var ADSTORE = 'cnn5.ads.v5';
+  var ADSTORE = 'cnn5.ads.v6';
 
   function adState(ep){
     return ep.__ad || (ep.__ad = { pre: ep.preBase || 0, mid: ep.midBase || 0, src: 'base', dur: 0, midKnown: false });
