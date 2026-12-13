@@ -3,6 +3,53 @@
    앱은 window.CNN5_SPEAK[에피소드 날짜] 를 읽는다. 새 에피소드에 이 항목이 없으면 '말해 보기' 자리는 숨겨진다.
    data.js 는 build/make_data6.py 가 다시 만들므로 이 파일은 따로 둔다(빌드에 덮이지 않는다). */
 window.CNN5_SPEAK = {
+  "2026-12-13-1": [
+    {
+      q: "텍사스의 한 고등학교가 학생 수가 줄어 풋볼 시즌을 통째로 포기했습니다. 학교가 지역의 ‘중심’일 때, 무엇을 지켜야 할까요?",
+      qEn: "A Texas high school forfeited its whole football season because it did not have enough players. What should a town protect first when its school shrinks?",
+      lines: [
+        { en: "A season can come back, but the kids who were left out will not get that year again.", ko: "시즌은 돌아올 수 있지만, 빠진 아이들에게 그 한 해는 돌아오지 않습니다." },
+        { en: "If the school goes quiet on Friday night, the whole town loses its meeting place.", ko: "금요일 밤 학교가 조용해지면 마을 전체가 만날 자리를 잃습니다." },
+        { en: "They kept something smaller instead of losing everything, and that counts.", ko: "모든 것을 잃는 대신 작은 것이라도 지켰고, 그건 의미가 있습니다." }
+      ]
+    },
+    {
+      q: "미국에서는 2007년 이후 출생아가 줄면서 공립학교 학생 수도 함께 줄었습니다. 출생률은 정치로 바꿀 수 있는 것일까요?",
+      qEn: "U.S. public school enrollment is falling because fewer babies are being born. Can any policy change that, or is this simply a demographic fact?",
+      lines: [
+        { en: "No policy makes a family have a child, so the number of babies is not really the question.", ko: "아이를 낳게 만드는 정책은 없으니, 사실 아기 수 자체가 질문은 아닙니다." },
+        { en: "What policy can change is what a school does with the students it still has.", ko: "정책이 바꿀 수 있는 것은 남은 학생으로 학교가 무엇을 하느냐입니다." },
+        { en: "A baby born today is a kindergartner in five years, and there is no shortcut.", ko: "오늘 태어난 아기가 5년 뒤 유치원생이 되고, 지름길은 없습니다." }
+      ]
+    },
+    {
+      q: "텍사스는 바우처로 학부모가 사립학교를 고를 수 있게 했습니다. 선택권과 공교육 유지는 양립할 수 있을까요?",
+      qEn: "Texas lets families use public money for private or charter schools. Can school choice and strong public schools exist at the same time?",
+      lines: [
+        { en: "Choice is real only if the public school on the other side is still worth choosing.", ko: "선택은 반대편의 공립학교가 여전히 고를 만할 때만 진짜 선택입니다." },
+        { en: "If the money follows the child and the child leaves, the building that stays gets weaker.", ko: "돈이 아이를 따라가고 아이가 떠나면, 남은 학교는 약해집니다." },
+        { en: "The families who cannot drive to a private school are the ones who pay for this experiment.", ko: "사립학교까지 차로 갈 수 없는 가정이 이 실험의 값을 치릅니다." }
+      ]
+    },
+    {
+      q: "필라델피아는 2012년에 학교 30곳을 닫았다가 더 나쁜 결과를 얻었습니다. 이번에는 무엇을 다르게 해야 할까요?",
+      qEn: "Philadelphia closed 30 schools in 2012 and students did worse. What should the district do differently this time?",
+      lines: [
+        { en: "Tell families early, in person, and before the newspaper does.", ko: "가정에 먼저, 직접, 신문보다 앞서 알려야 합니다." },
+        { en: "A transition office is not decoration, it is the difference between moving and being moved.", ko: "전환 사무소는 장식이 아니라, 옮겨 가는 것과 끌려가는 것의 차이입니다." },
+        { en: "Never close the school that is working, even if it has empty rooms.", ko: "잘 되고 있는 학교는 빈 교실이 있어도 닫지 않아야 합니다." }
+      ]
+    },
+    {
+      q: "전문가들은 폐교를 ‘스프레드시트 작업’처럼 다루지 말라고 합니다. 숫자와 사람 사이에서 어떻게 결정해야 할까요?",
+      qEn: "Experts warn that closing schools is not a spreadsheet exercise. How should a district balance the numbers and the people?",
+      lines: [
+        { en: "The spreadsheet says the building is 35 percent empty, but a parent sees a classroom her child knows.", ko: "표에는 건물이 35퍼센트 비었다고 나오지만, 학부모는 아이가 아는 교실을 봅니다." },
+        { en: "Numbers should start the conversation, not finish it.", ko: "숫자는 대화를 시작해야지 끝내서는 안 됩니다." },
+        { en: "A school is an anchor, and you do not move an anchor without telling the boats.", ko: "학교는 닻이고, 배들에게 알리지 않고 닻을 옮기지는 않습니다." }
+      ]
+    }
+  ],
   "2026-12-11-2": [
     {
       q: "금리 인상이 AI 데이터센터에 투자한 기업들을 압박하면서 증시가 흔들렸습니다. AI 붐은 금리에 얼마나 취약할까요?",
