@@ -3,6 +3,100 @@
    앱은 window.CNN5_SPEAK[에피소드 날짜] 를 읽는다. 새 에피소드에 이 항목이 없으면 '말해 보기' 자리는 숨겨진다.
    data.js 는 build/make_data6.py 가 다시 만들므로 이 파일은 따로 둔다(빌드에 덮이지 않는다). */
 window.CNN5_SPEAK = {
+  "2026-12-14-1": [
+    {
+      q: "트럼프 대통령이 G20 정상회의를 자기 골프장에서 열었습니다. 국제회의 장소로 자기 사업장을 쓰는 일, 어디까지 괜찮을까요?",
+      qEn: "President Trump is hosting the G20 at his own golf club. Where should the line be between a leader's property and a national event?",
+      lines: [
+        { en: "If the venue belongs to the host, every guest is also a customer.", ko: "장소가 주최자의 소유라면, 모든 손님이 동시에 손님이 아니라 고객이 됩니다." },
+        { en: "The cost of the event is public, but the profit from it is private.", ko: "행사 비용은 공적이지만 그 이익은 사적입니다." },
+        { en: "A neutral room is not a luxury; it is part of what makes the meeting fair.", ko: "중립적인 회의장은 사치가 아니라 회의를 공정하게 만드는 조건입니다." }
+      ]
+    },
+    {
+      q: "백악관은 이번 G20에서 기후와 사회 문제를 논의에서 뺐습니다. 국제회의에서 무엇을 빼면 안 된다고 생각하세요?",
+      qEn: "The White House says climate and social issues are off the table at this G20. What should never be dropped from a world leaders' agenda?",
+      lines: [
+        { en: "Trade and war are urgent, but climate decides what is left to trade in.", ko: "무역과 전쟁은 급하지만, 기후는 무엇을 거래할 수 있을지 자체를 정합니다." },
+        { en: "If the biggest economies skip a topic, the smaller ones pay for it.", ko: "가장 큰 경제들이 어떤 의제를 건너뛰면 작은 나라들이 그 값을 치릅니다." },
+        { en: "Leaders chose what to talk about; the world does not get to choose what happens next.", ko: "무엇을 논의할지는 지도자들이 골랐지만, 다음에 무슨 일이 생길지는 고를 수 없습니다." }
+      ]
+    },
+    {
+      q: "뉴욕 지하철에서 중국인 이민자가 숨졌고, 검찰은 증오범죄 혐의를 적용하지 않았습니다. 증오범죄는 어떻게 증명해야 할까요?",
+      qEn: "Prosecutors did not file hate crime charges in the subway killing. How should a hate crime be proven in court?",
+      lines: [
+        { en: "Hate crime law asks about motive, and motive almost never comes with a receipt.", ko: "증오범죄법은 동기를 묻지만, 동기에는 영수증이 붙어 오지 않습니다." },
+        { en: "Rallies can name what happened even when a charge cannot.", ko: "혐의로는 담지 못해도 집회는 무슨 일이 있었는지 말할 수 있습니다." },
+        { en: "The family lost a person, not a category, and the sentence should reflect that.", ko: "유족은 한 사람을 잃었지 분류를 잃은 게 아니고, 판결도 그것을 담아야 합니다." }
+      ]
+    },
+    {
+      q: "밀워키 모스크 총격에서 데이비드 앨스턴이 먼저 총격범에게 맞섰습니다. 위험을 무릅쓰는 용기는 어디서 오는 걸까요?",
+      qEn: "David Alston was the first to confront the gunman at the Milwaukee mosque. Where does that kind of courage come from?",
+      lines: [
+        { en: "People rarely decide to be brave; they decide to protect the person in front of them.", ko: "사람들은 용감해지기로 결심하기보다 눈앞의 사람을 지키기로 결심합니다." },
+        { en: "His brother talked about a hero, and also about a boy he cannot get back.", ko: "그의 동생은 영웅을 말했지만, 되돌아오지 않을 소년도 함께 말했습니다." },
+        { en: "A community that praises him should also protect the next person in that doorway.", ko: "그를 칭송하는 공동체라면 그 문 앞의 다음 사람도 지켜야 합니다." }
+      ]
+    },
+    {
+      q: "텐트 폭풍과 골프공만 한 우박, 인스타그램·왓츠앱 전 세계 장애가 같은 날 있었습니다. 이런 날 무엇부터 확인해야 할까요?",
+      qEn: "Texas saw golf-ball hail and Meta went down worldwide on the same day. What do you check first when everything looks unstable?",
+      lines: [
+        { en: "Check whether the people around you are safe before you check anything on your phone.", ko: "휴대폰의 무엇을 확인하기 전에, 주변 사람이 괜찮은지를 먼저 확인합니다." },
+        { en: "Weather passes quickly, but a global outage reminds us how much sits in one app.", ko: "날씨는 빨리 지나가지만, 전 세계 장애는 한 앱에 얼마나 많은 것이 달려 있는지 보여 줍니다." },
+        { en: "Two separate alerts on one afternoon are a good time to make a simple plan.", ko: "한 오후에 두 가지 경보가 겹친 날은 간단한 대비 계획을 세우기 좋은 때입니다." }
+      ]
+    }
+  ],
+  "2026-12-14-2": [
+    {
+      q: "중국 간쑤성 규모 5.4 지진으로 60명 넘게 숨졌고, 마을들은 영하의 추위와 눈 속에 남았습니다. 이런 재난에서 가장 먼저 필요한 것은 무엇일까요?",
+      qEn: "More than 60 people died in Gansu and survivors are facing freezing cold. What matters most in the first hours after a quake?",
+      lines: [
+        { en: "In freezing weather, a blanket changes a survivor's odds as much as a stretcher does.", ko: "영하의 날씨에서 담요는 들것만큼이나 생존 가능성을 바꿉니다." },
+        { en: "Access is the real rescue; what blocks the road decides who is reached first.", ko: "진짜 구조는 길을 뚫는 일이고, 길을 막는 것이 누구에게 먼저 닿을지를 정합니다." },
+        { en: "The second disaster often takes more lives than the first, and it is preventable.", ko: "2차 재난이 1차 재난보다 더 많은 목숨을 앗을 때가 많고, 그것은 막을 수 있습니다." }
+      ]
+    },
+    {
+      q: "이스라엘 새 정부가 2023년 10월 7일 공격에 대한 국가조사위원회를 만들었습니다. 참사의 책임은 어떻게 밝혀야 할까요?",
+      qEn: "Israel's new government is opening a state inquiry into the October 7 attack. How should a country examine its own failure?",
+      lines: [
+        { en: "An inquiry is only useful if it can name people with power.", ko: "조사는 권력 있는 사람의 이름을 밝힐 수 있을 때만 쓸모가 있습니다." },
+        { en: "Eisenkot called the decision very late, and saying that out loud costs him something.", ko: "에이젠코트 총리는 그 결정이 아주 늦었다고 말했고, 그 말에는 그도 무언가를 내놓아야 합니다." },
+        { en: "Trust comes back slowly, and only through a record people can read.", ko: "신뢰는 천천히 돌아오고, 사람이 읽을 수 있는 기록을 통해서만 돌아옵니다." }
+      ]
+    },
+    {
+      q: "이스라엘 정부는 조사 범위를 12년 전까지 넓혀 가자 정책을 들여다보기로 했습니다. 지도자의 과거 결정은 어디까지 조사해야 할까요?",
+      qEn: "The commission will look back 12 years at Israel's Gaza policy, including years when Eisenkot was chief of staff. How far back should an inquiry go?",
+      lines: [
+        { en: "If the policy started before the war, the inquiry has to start before the war too.", ko: "정책이 전쟁 전에 시작됐다면 조사도 전쟁 전부터 시작해야 합니다." },
+        { en: "A leader who orders an inquiry into his own record is making a real bet.", ko: "자기 기록까지 조사하라고 지시하는 지도자는 진짜로 무언가를 거는 것입니다." },
+        { en: "Looking back 12 years is a way of saying this did not begin on one morning.", ko: "12년을 되짚는 것은 이 일이 어느 한 아침에 시작된 게 아니라고 말하는 방식입니다." }
+      ]
+    },
+    {
+      q: "루이지 망조네의 선고를 앞두고 유족은 종신형을, 변호인은 25년 이하를 요청했습니다. 형량은 무엇을 기준으로 정해야 할까요?",
+      qEn: "Brian Thompson's family wants life in prison, while Mangione's lawyers ask for no more than 25 years. What should decide a sentence like this?",
+      lines: [
+        { en: "A sentence speaks to two people at once: the victim's family and the next person thinking about violence.", ko: "형량은 동시에 두 사람에게 말합니다. 유족과, 폭력을 생각하는 다음 사람에게." },
+        { en: "The online praise he received is a warning, not an argument about the sentence.", ko: "그가 받은 온라인 찬사는 판결의 근거가 아니라 경고입니다." },
+        { en: "A handwritten apology means little if the remorse behind it never arrives.", ko: "자필 사과문은 그 뒤의 반성이 오지 않으면 의미가 거의 없습니다." }
+      ]
+    },
+    {
+      q: "린지 본이 눈꺼풀 아래 기저세포암 수술을 받고도 농담을 남겼습니다. 40대 이후 건강 검진은 얼마나 자주 챙겨야 할까요?",
+      qEn: "Lindsey Vonn had cancerous cells removed and still made a joke about a bar fight. How often do you actually get your health checks?",
+      lines: [
+        { en: "She reminded everyone to schedule those yearly skin checks, and that is the useful part.", ko: "그녀는 모두에게 해마다 피부 검진을 예약하라고 했고, 그게 실질적으로 쓸모 있는 부분입니다." },
+        { en: "Her year had an ACL tear, a broken leg and compartment syndrome before this.", ko: "그녀의 한 해는 그 전에 이미 인대 파열과 골절, 구획증후군을 겪었습니다." },
+        { en: "Humor gets you through the waiting room, but the appointment is what saves you.", ko: "유머는 대기실을 견디게 해주지만, 당신을 살리는 것은 예약입니다." }
+      ]
+    }
+  ],
   "2026-12-13-1": [
     {
       q: "텍사스의 한 고등학교가 학생 수가 줄어 풋볼 시즌을 통째로 포기했습니다. 학교가 지역의 ‘중심’일 때, 무엇을 지켜야 할까요?",
