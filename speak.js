@@ -3,6 +3,147 @@
    앱은 window.CNN5_SPEAK[에피소드 날짜] 를 읽는다. 새 에피소드에 이 항목이 없으면 '말해 보기' 자리는 숨겨진다.
    data.js 는 build/make_data6.py 가 다시 만들므로 이 파일은 따로 둔다(빌드에 덮이지 않는다). */
 window.CNN5_SPEAK = {
+  "2026-12-14-3": [
+    {
+      q: "G20 정상회의가 트럼프 대통령 소유의 골프장에서 열렸습니다. 국제회의를 지도자의 사업장에서 여는 것, 어디까지 괜찮을까요?",
+      qEn: "The G20 was held at a golf club owned by the host president. Where is the line for a leader hosting a world summit on his own property?",
+      lines: [
+        { en: "The room where leaders meet should not belong to one of them.", ko: "지도자들이 만나는 방이 그중 한 사람의 소유여서는 안 됩니다." },
+        { en: "A golf club is not neutral ground, and neutrality is part of the meeting.", ko: "골프장은 중립지가 아니고, 중립성은 회의의 일부입니다." },
+        { en: "The guests paid nothing, but the host's brand got the world's attention.", ko: "손님들은 돈을 내지 않았지만 주최자의 브랜드는 전 세계의 주목을 받았습니다." }
+      ]
+    },
+    {
+      q: "푸틴은 화상으로 참석해 침공을 '자결권을 지키는 일'이라고 했고, 우크라이나 대표는 초청되지 않았습니다. 당사자가 없는 회의는 무엇을 할 수 있을까요?",
+      qEn: "Putin joined by video to defend the invasion while Ukraine was not invited. What can a summit achieve without the party at war?",
+      lines: [
+        { en: "You cannot settle a war in a room where one side is missing.", ko: "한쪽이 빠진 방에서는 전쟁을 끝낼 수 없습니다." },
+        { en: "Letting an aggressor speak is not the same as giving him the floor.", ko: "침략자가 말하게 하는 것과 그에게 발언권을 주는 것은 다릅니다." },
+        { en: "The leaders who clapped back showed that silence was also a choice.", ko: "맞받아친 지도자들은 침묵도 하나의 선택임을 보여 줬습니다." }
+      ]
+    },
+    {
+      q: "미국 대법원이 공립학교 교실의 십계명 게시를 일단 허용했습니다. 교실에 종교적 상징을 두는 일, 어디까지 허용해야 할까요?",
+      qEn: "The Supreme Court let Texas schools keep the Ten Commandments on classroom walls, for now. How far should religious symbols go in public schools?",
+      lines: [
+        { en: "History can be taught without making a classroom feel like a church.", ko: "역사는 교실을 교회처럼 만들지 않고도 가르칠 수 있습니다." },
+        { en: "A symbol on the wall is quiet, but it still speaks to every student.", ko: "벽의 상징은 조용하지만 모든 학생에게 말을 겁니다." },
+        { en: "The court did not decide the principle; it only delayed the question.", ko: "법원은 원칙을 정하지 않았고 질문만 미뤘습니다." }
+      ]
+    },
+    {
+      q: "AI 도구로 미국 정부 웹사이트 80여 곳이 몇 시간 만에 뚫렸습니다. AI는 사이버 공격을 얼마나 바꿔 놓았다고 보세요?",
+      qEn: "Hackers breached more than 80 federal websites in hours with an AI tool. How much has AI changed the balance in cyber attacks?",
+      lines: [
+        { en: "AI does not make hackers smarter; it makes them faster.", ko: "AI는 해커를 더 똑똑하게 만드는 게 아니라 더 빠르게 만듭니다." },
+        { en: "Defense still runs on people, while the attack now runs on a tool.", ko: "방어는 여전히 사람으로 돌아가는데 공격은 이제 도구로 돌아갑니다." },
+        { en: "Eighty sites in a few hours is a warning, not a one-time accident.", ko: "몇 시간에 80개 사이트는 경고이지 일회성 사고가 아닙니다." }
+      ]
+    },
+    {
+      q: "민주당이 2028년 전당대회를 필라델피아에서 열기로 했습니다. 도시를 고르는 일은 당에 어떤 의미가 있을까요?",
+      qEn: "Democrats chose Philadelphia for their 2028 convention. What does the host city actually say about a party?",
+      lines: [
+        { en: "A convention city is a message about who the party wants to reach.", ko: "전당대회 도시는 당이 누구에게 닿고 싶은지를 보여 주는 메시지입니다." },
+        { en: "Going back to a battleground state is safer than making a statement.", ko: "경합주로 돌아가는 것은 새 메시지를 만드는 것보다 안전한 선택입니다." },
+        { en: "The room matters less than what is said in it.", ko: "방보다 그 안에서 하는 말이 더 중요합니다." }
+      ]
+    }
+  ],
+  "2026-12-15-1": [
+    {
+      q: "트럼프 대통령과 시진핑 주석이 G20 뒤 단독 만찬을 합니다. 무역 휴전 연장을 두고, 무엇을 먼저 확인해야 할까요?",
+      qEn: "Trump and Xi meet for a private dinner after the G20, with the trade truce expiring next month. What should we watch first?",
+      lines: [
+        { en: "A dinner is a signal, not a deal.", ko: "만찬은 신호이지 합의가 아닙니다." },
+        { en: "If the truce is extended, the question is what each side gave up.", ko: "휴전이 연장된다면 양쪽이 무엇을 내줬는지가 문제입니다." },
+        { en: "One dinner cannot fix a relationship built on tariffs.", ko: "만찬 한 번으로 관세 위에 쌓인 관계를 고칠 수는 없습니다." }
+      ]
+    },
+    {
+      q: "JFK 공항에서 두 비행기 꼬리가 지상에서 충돌했습니다. 공항 안전에서 가장 중요한 것은 무엇이라고 생각하세요?",
+      qEn: "Two planes clipped tails on the ground at JFK. What matters most in airport safety?",
+      lines: [
+        { en: "Most runway accidents start with a small lapse on the ground.", ko: "활주로 사고는 대부분 지상에서의 작은 방심에서 시작됩니다." },
+        { en: "Three minor injuries is luck, not a safety system.", ko: "가벼운 부상 세 명은 행운이지 안전 시스템이 아닙니다." },
+        { en: "The answer has to come before the next close call.", ko: "답은 다음 아슬아슬한 순간이 오기 전에 나와야 합니다." }
+      ]
+    },
+    {
+      q: "크리스타 파이크의 변호인은 외부 심리학자에게 진단을 받게 해 달라고 합니다. 사형수의 정신 건강은 누가 판단해야 할까요?",
+      qEn: "Christa Pike's lawyers want outside psychologists to examine her. Who should decide on a death row inmate's mental health care?",
+      lines: [
+        { en: "When the state is both the client and the doctor, independence matters.", ko: "주가 의뢰인이자 의사일 때는 독립성이 중요합니다." },
+        { en: "A second opinion is not a threat to care; it is part of it.", ko: "2차 소견은 치료를 위협하는 게 아니라 치료의 일부입니다." },
+        { en: "The person whose life is at stake should not lose the argument by default.", ko: "목숨이 걸린 사람이 기본값으로 논쟁에서 지면 안 됩니다." }
+      ]
+    },
+    {
+      q: "러트닉 상무장관이 엔비디아 사건 뒤 상원의원들에게 직접 연락하고 있습니다. 청문회 전에 의원들과 접촉하는 일, 어떻게 봐야 할까요?",
+      qEn: "Lutnick is calling senators before his hearing on chip export controls. How should we read that?",
+      lines: [
+        { en: "Talking to the people who will question you is normal, but it is still lobbying.", ko: "자신을 추궁할 사람과 이야기하는 건 정상이지만 여전히 로비입니다." },
+        { en: "The hearing should test the policy, not the relationships.", ko: "청문회는 관계가 아니라 정책을 시험해야 합니다." },
+        { en: "If export controls were delayed, the record will show who asked.", ko: "수출 통제가 늦춰졌다면 기록이 누가 요청했는지 보여 줄 것입니다." }
+      ]
+    },
+    {
+      q: "법원이 절차 문제로 코미 전 FBI 국장 기소를 기각했습니다. 혐의가 아니라 절차로 끝나는 재판, 어떻게 생각하세요?",
+      qEn: "A judge dismissed the Comey case because prosecutors missed the proper procedure. What do you think of cases decided on process?",
+      lines: [
+        { en: "Procedure is not a technicality; it is the rule that applies to everyone.", ko: "절차는 형식이 아니라 모두에게 적용되는 규칙입니다." },
+        { en: "If the deadline was missed, the failure belongs to the prosecutors.", ko: "기한을 놓쳤다면 그 실패는 검찰의 몫입니다." },
+        { en: "A dismissal on process does not prove innocence.", ko: "절차상 기각이 무죄를 뜻하지는 않습니다." }
+      ]
+    }
+  ],
+  "2026-12-15-2": [
+    {
+      q: "G20 마지막 날의 진짜 무대는 트럼프와 시진핑의 비공개 만찬입니다. 공개 회의와 비공개 만찬, 어느 쪽을 더 믿으시나요?",
+      qEn: "The real event at the G20 may be a private dinner between Trump and Xi. Which do you trust more, the open session or the private meal?",
+      lines: [
+        { en: "The public session is for the record; the dinner is for the deal.", ko: "공개 회의는 기록을 위한 것이고 만찬은 거래를 위한 것입니다." },
+        { en: "What is agreed over dinner still has to survive the morning.", ko: "만찬에서 합의한 것은 다음 날 아침에도 살아남아야 합니다." },
+        { en: "A fourth meeting means the first three did not settle much.", ko: "네 번째 만남이라는 건 앞의 세 번이 많은 걸 끝내지 못했다는 뜻입니다." }
+      ]
+    },
+    {
+      q: "기록적인 엘니뇨가 동부 해안의 겨울 폭풍을 바꿀 수 있다고 합니다. 이런 예측을 어떻게 받아들이시나요?",
+      qEn: "Forecasters say a strong El Nino could change the East Coast's winter storms. How do you use a forecast like that?",
+      lines: [
+        { en: "A forecast is a range of possibilities, not a promise.", ko: "예측은 가능성의 범위이지 약속이 아닙니다." },
+        { en: "The right response to uncertainty is preparation, not panic.", ko: "불확실성에 대한 올바른 대응은 준비이지 공포가 아닙니다." },
+        { en: "Snow needs cold air, and warm oceans do not always supply it.", ko: "눈에는 한기가 필요하고 따뜻한 바다는 그것을 늘 주지 않습니다." }
+      ]
+    },
+    {
+      q: "뉴섬 주지사가 548명의 사형수를 가석방 없는 종신형으로 감형하려 합니다. 대량 감형, 찬성하시나요?",
+      qEn: "Newsom is one vote away from commuting 548 death sentences to life without parole. Do you support a mass commutation?",
+      lines: [
+        { en: "If the death penalty is wrong, the number of people affected is not the problem.", ko: "사형제가 틀렸다면 영향을 받는 사람 수는 문제가 아닙니다." },
+        { en: "Life without parole still keeps the public safe.", ko: "가석방 없는 종신형도 사회를 안전하게 지킵니다." },
+        { en: "Families deserve to be heard, even when the decision goes the other way.", ko: "결정이 반대로 가더라도 유족의 목소리는 들려야 합니다." }
+      ]
+    },
+    {
+      q: "70세 여성이 테이저를 세 번 맞은 영상 뒤로 경찰서 전원이 사퇴했습니다. 이런 사건은 무엇으로 막을 수 있을까요?",
+      qEn: "An entire police department resigned after a 70-year-old woman was tased three times. What would actually prevent this?",
+      lines: [
+        { en: "Training decides what an officer does in the first thirty seconds.", ko: "경관이 처음 30초에 무엇을 하는지는 훈련이 정합니다." },
+        { en: "Resigning is not accountability; an investigation is.", ko: "사퇴는 책임이 아니고 수사가 책임입니다." },
+        { en: "A ticket was enough, and everyone in that video knew it.", ko: "딱지 한 장이면 충분했고, 그 영상 속 모두가 그것을 알고 있었습니다." }
+      ]
+    },
+    {
+      q: "비트코인이 1년 새 절반으로 떨어졌고, 양자컴퓨터가 암호를 뚫을 수 있다는 두려움이 커지고 있습니다. 기술의 약점을 알게 되면 어떻게 해야 할까요?",
+      qEn: "Bitcoin has halved in a year, and investors fear quantum computers could break its math. What should a community do when it learns its own weakness?",
+      lines: [
+        { en: "Fixing a weakness early is cheaper than explaining it later.", ko: "약점은 일찍 고치는 것이 나중에 설명하는 것보다 쌉니다." },
+        { en: "A system without a leader must still find a way to decide.", ko: "지도자가 없는 시스템도 결정하는 방법을 찾아야 합니다." },
+        { en: "The thing that made Bitcoin attractive is now slowing it down.", ko: "비트코인을 매력적으로 만든 것이 이제 발목을 잡습니다." }
+      ]
+    }
+  ],
   "2026-12-14-1": [
     {
       q: "트럼프 대통령이 G20 정상회의를 자기 골프장에서 열었습니다. 국제회의 장소로 자기 사업장을 쓰는 일, 어디까지 괜찮을까요?",
