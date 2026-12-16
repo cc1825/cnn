@@ -3,6 +3,148 @@
    앱은 window.CNN5_SPEAK[에피소드 날짜] 를 읽는다. 새 에피소드에 이 항목이 없으면 '말해 보기' 자리는 숨겨진다.
    data.js 는 build/make_data6.py 가 다시 만들므로 이 파일은 따로 둔다(빌드에 덮이지 않는다). */
 window.CNN5_SPEAK = {
+window.CNN5_SPEAK = {
+  "2026-12-15-3": [
+    {
+      q: "연방 요원이 시민 총격 사망으로 주 검찰에 기소됐습니다. 연방 요원의 직무 행위를 주 법원이 심판하는 것, 어떻게 보시나요?",
+      qEn: "A federal agent has been charged by a state for a shooting death. Should states be able to prosecute federal officers?",
+      lines: [
+        { en: "Federal officers should answer to the law like everyone else.", ko: "연방 요원도 다른 사람처럼 법의 심판을 받아야 합니다." },
+        { en: "A state prosecution can protect local trust in policing.", ko: "주 검찰의 기소는 지역 사회의 경찰 신뢰를 지켜 줄 수 있습니다." },
+        { en: "If every state can charge federal agents, federal work becomes impossible.", ko: "모든 주가 연방 요원을 기소할 수 있다면 연방 업무는 불가능해집니다." },
+      ]
+    },
+    {
+      q: "FDA가 여러 암을 한 번에 찾는 혈액검사를 승인했습니다. 이런 검사를 받아 보시겠어요?",
+      qEn: "The FDA approved a blood test that screens for several cancers at once. Would you take it?",
+      lines: [
+        { en: "I would take it, but I would not skip my regular screening.", ko: "저는 받아 보겠지만 정기 검진을 건너뛰지는 않겠습니다." },
+        { en: "A negative result can give false comfort, so the doctor's advice still matters.", ko: "음성 결과는 안심을 잘못 줄 수 있어 의사의 판단이 여전히 중요합니다." },
+        { en: "The price matters more than the science for most families.", ko: "대부분의 가정에는 과학보다 가격이 더 중요합니다." },
+      ]
+    },
+    {
+      q: "G20이 끝났지만 미국 협상 대표들은 러시아의 침공이 불법인지 말하지 않았습니다. 중재자는 정치적 판단을 피해도 될까요?",
+      qEn: "The U.S. negotiators refused to say whether Russia's invasion is illegal. Should mediators stay away from political judgments?",
+      lines: [
+        { en: "A mediator who cannot name the aggressor is not neutral, only silent.", ko: "침략자를 말하지 못하는 중재자는 중립이 아니라 침묵일 뿐입니다." },
+        { en: "Staying quiet can keep both sides at the table.", ko: "조용히 있는 것이 양측을 협상 테이블에 붙잡아 둘 수 있습니다." },
+        { en: "Facts are not politics, and calling an invasion illegal is a fact.", ko: "사실은 정치가 아니고, 침공을 불법이라 부르는 것은 사실입니다." },
+      ]
+    },
+    {
+      q: "우크라이나 포로 500명이 벨라루스 국경에서 교환됐습니다. 전쟁 중 포로 교환은 무엇을 바꿀까요?",
+      qEn: "Five hundred Ukrainian prisoners came home in the largest swap of the war. What does a prisoner exchange change?",
+      lines: [
+        { en: "Bringing people home keeps the country willing to keep fighting.", ko: "사람들을 집으로 돌려보내는 일은 국민이 계속 싸울 의지를 갖게 합니다." },
+        { en: "Every exchange also returns soldiers who will fight again.", ko: "모든 교환은 다시 싸울 병사들을 돌려보내기도 합니다." },
+        { en: "A swap is a small piece of trust, and trust is what a ceasefire needs.", ko: "교환은 작은 신뢰의 조각이고, 그 신뢰가 휴전에 필요합니다." },
+      ]
+    },
+    {
+      q: "보이저 1호가 다시 신호를 보냈습니다. 48시간을 기다려야 답이 오는 탐사선을 계속 관리할 가치가 있을까요?",
+      qEn: "Voyager 1 is answering again, with a 48-hour round trip for every command. Is it worth keeping alive?",
+      lines: [
+        { en: "The cost is tiny, and the mission still teaches us about deep space.", ko: "비용은 적고, 이 임무는 여전히 심우주에 대해 가르쳐 줍니다." },
+        { en: "Every year we keep it alive is a year we prove we can fix things far away.", ko: "1년 더 살려 두는 것은 멀리 있는 것을 고칠 수 있음을 증명하는 1년입니다." },
+        { en: "There is also value in letting a machine rest after doing its job.", ko: "임무를 마친 기계를 쉬게 하는 것에도 의미가 있습니다." },
+      ]
+    },
+  ],
+  "2026-12-16-1": [
+    {
+      q: "뉴욕타임스가 젠슨 황의 추가 외도 보도를 냈습니다. 기업 CEO의 사생활은 어디까지 공적 논의의 대상일까요?",
+      qEn: "The New York Times reports more affairs by Nvidia's CEO. How much of a CEO's private life is a public matter?",
+      lines: [
+        { en: "When national security is involved, private conduct becomes public business.", ko: "국가 안보가 걸려 있으면 사생활도 공적 문제가 됩니다." },
+        { en: "A CEO's judgment at home is a signal of judgment at work.", ko: "CEO의 사생활 판단은 업무 판단의 신호입니다." },
+        { en: "Private life should stay private unless it breaks the law.", ko: "법을 어기지 않았다면 사생활은 사생활로 남아야 합니다." },
+      ]
+    },
+    {
+      q: "브루클린 셰프가 지하철에서 숨진 뒤 뉴욕이 3억 5천만 달러를 개찰구에 씁니다. 무임승차를 막는 것이 안전을 높일까요?",
+      qEn: "New York is spending $350 million on fare gates after a subway killing. Does stopping fare evasion make riders safer?",
+      lines: [
+        { en: "Most violent crimes in the subway start with someone who did not pay.", ko: "지하철 강력 범죄의 대부분은 요금을 내지 않은 사람에게서 시작됩니다." },
+        { en: "Gates cost a lot of money that could pay for more police or lights.", ko: "개찰구는 경찰이나 조명에 쓸 수 있는 큰돈을 씁니다." },
+        { en: "Safety is about how a station feels, not just who gets in.", ko: "안전은 누가 들어오는가뿐 아니라 역이 어떻게 느껴지는가의 문제입니다." },
+      ]
+    },
+    {
+      q: "특수부대 병사가 자기가 참여한 작전에 예측 시장으로 베팅해 40만 달러를 땄습니다. 이건 범죄일까요, 요행일까요?",
+      qEn: "A Special Forces soldier bet on his own mission and made $400,000. Crime or luck?",
+      lines: [
+        { en: "Betting on a mission you can influence is a conflict of interest.", ko: "자기가 영향을 줄 수 있는 작전에 거는 것은 이해충돌입니다." },
+        { en: "It becomes a crime the moment classified information is used.", ko: "기밀 정보를 쓰는 순간 그것은 범죄가 됩니다." },
+        { en: "The market, not the soldier, decided the payout.", ko: "지급액을 정한 것은 병사가 아니라 시장입니다." },
+      ]
+    },
+    {
+      q: "두 번의 사형 집행에서 살아남은 수감자의 변호인들이 의료 기록 공개를 요구합니다. 교정 당국은 어디까지 공개해야 할까요?",
+      qEn: "Lawyers for an inmate who survived two executions want her medical records. How much should prisons release?",
+      lines: [
+        { en: "If the state treats a prisoner, the public should be able to see how.", ko: "주가 수감자를 치료한다면 국민은 그 방식을 볼 수 있어야 합니다." },
+        { en: "Medical records are private, even for people in prison.", ko: "의료 기록은 수감자에게도 사적인 것입니다." },
+        { en: "The court ordered the records, so the state should simply hand them over.", ko: "법원이 기록을 명령했으니 주는 그냥 넘겨야 합니다." },
+      ]
+    },
+    {
+      q: "라과디아 공항 충돌 사고 뒤 근무시간 기록 사기로 6명이 해고됐습니다. 관제사의 근무 기록은 어떻게 검증해야 할까요?",
+      qEn: "Six people were fired for timecard fraud after the LaGuardia collision. How should we verify controllers' hours?",
+      lines: [
+        { en: "Electronic records with an independent audit would close the loophole.", ko: "독립 감사가 붙은 전자 기록이 구멍을 막을 것입니다." },
+        { en: "Understaffed towers create pressure to fake the records.", ko: "인력이 부족한 관제탑이 기록을 조작하라는 압력을 만듭니다." },
+        { en: "Punishing six people does not fix a system that let them do it.", ko: "6명을 벌하는 것으로 그들이 그렇게 할 수 있게 한 시스템이 고쳐지지는 않습니다." },
+      ]
+    },
+  ],
+  "2026-12-16-2": [
+    {
+      q: "네 개 주가 위험한 AI 모델을 막으려 소송을 냈습니다. AI 규제는 연방이 맡아야 할까요, 주가 맡아야 할까요?",
+      qEn: "Four states are suing to block high-risk AI models. Should AI rules come from Washington or from the states?",
+      lines: [
+        { en: "AI does not stop at a state line, so the rules should not either.", ko: "AI는 주 경계에서 멈추지 않으니 규칙도 거기서 멈추면 안 됩니다." },
+        { en: "States move faster than Congress, and speed matters with new technology.", ko: "주는 의회보다 빠르게 움직이고, 신기술에서는 속도가 중요합니다." },
+        { en: "A patchwork of state rules makes it impossible to build anything.", ko: "주마다 다른 규칙은 무엇도 만들 수 없게 만듭니다." },
+      ]
+    },
+    {
+      q: "엡스타인 수사 기록 공개 법안이 오늘 효력이 발생합니다. 기록을 다 공개하는 것이 옳을까요?",
+      qEn: "The Epstein records bill becomes law today. Should all of the files be released?",
+      lines: [
+        { en: "Victims' names should be protected even when the files are public.", ko: "기록이 공개되더라도 피해자의 이름은 보호돼야 합니다." },
+        { en: "The public paid for the investigation, so the public should see it.", ko: "국민이 수사를 위해 세금을 냈으니 국민이 봐야 합니다." },
+        { en: "Redactions are where secrets hide, so every page needs a reason.", ko: "가림막 뒤에 비밀이 숨으니, 모든 페이지에 이유가 있어야 합니다." },
+      ]
+    },
+    {
+      q: "65년 연속 통과해 온 국방수권법이 하원 절차 표결에서 무너졌습니다. 이런 관행이 깨지는 것은 문제일까요?",
+      qEn: "The defense bill that passed for 65 straight years just failed in the House. Is breaking that habit a problem?",
+      lines: [
+        { en: "A bill that always passes is a bill nobody really debates.", ko: "늘 통과하는 법안은 아무도 제대로 토론하지 않는 법안입니다." },
+        { en: "The military needs predictable budgets, and this adds uncertainty.", ko: "군은 예측 가능한 예산이 필요하고, 이 일은 불확실성을 더합니다." },
+        { en: "Blocking a procedural vote is not the same as fixing the bill.", ko: "절차 표결을 막는 것은 법안을 고치는 것과 다릅니다." },
+      ]
+    },
+    {
+      q: "대법원이 트랜스젠더 상대와의 경기를 거르려는 레슬러의 신청을 받아들이지 않았습니다. 스포츠에서 공정함은 무엇일까요?",
+      qEn: "The Supreme Court declined a wrestler's request to skip matches against transgender opponents. What is fairness in sport?",
+      lines: [
+        { en: "Fairness means every athlete competes under the same rules.", ko: "공정함은 모든 선수가 같은 규칙에서 겨루는 것을 뜻합니다." },
+        { en: "Fairness also means nobody is put in danger to compete.", ko: "공정함은 누구도 위험을 무릅쓰고 겨루지 않게 하는 것이기도 합니다." },
+        { en: "Courts are a poor place to settle questions about sport.", ko: "법원은 스포츠에 관한 문제를 정하기에 좋은 자리가 아닙니다." },
+      ]
+    },
+    {
+      q: "플로리다의 애완 너구리가 생후 4개월 아기를 숨지게 했습니다. 야생동물을 집에서 기르는 것은 어디까지 허용돼야 할까요?",
+      qEn: "A pet raccoon in Florida killed a four-month-old baby. How far should keeping wild animals at home be allowed?",
+      lines: [
+        { en: "A wild animal in a house with children is a risk nobody should take.", ko: "아이가 있는 집의 야생동물은 누구도 감수해서는 안 될 위험입니다." },
+        { en: "Licensing and inspections would catch the worst cases.", ko: "허가와 점검이 최악의 사례를 걸러 낼 것입니다." },
+        { en: "The blame belongs to the daycare that was not licensed at all.", ko: "책임은 허가도 받지 않은 그 어린이집에 있습니다." },
+      ]
+    },
+  ],
   "2026-12-14-3": [
     {
       q: "G20 정상회의가 트럼프 대통령 소유의 골프장에서 열렸습니다. 국제회의를 지도자의 사업장에서 여는 것, 어디까지 괜찮을까요?",
