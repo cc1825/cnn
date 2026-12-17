@@ -1039,4 +1039,145 @@ window.CNN5_SPEAK = {
       ]
     }
   ]
+  "2026-12-16-3": [
+    {
+      q: "뉴욕 검찰총장이 엔비디아 이사회까지 조사에 나섰습니다. 기업의 정치적 스캔들에서 이사회 책임은 어디까지 물어야 할까요?",
+      qEn: "New York's attorney general is now looking at Nvidia's board. How far should directors be held responsible for a CEO's scandal?",
+      lines: [
+        { en: "A board's job is to ask hard questions before the headlines arrive.", ko: "이사회의 일은 헤드라인이 나기 전에 어려운 질문을 던지는 것입니다." },
+        { en: "Directors cannot audit every private decision of a CEO.", ko: "이사들이 CEO의 사생활 결정을 모두 감사할 수는 없습니다." },
+        { en: "If they knew and stayed quiet, they own part of the damage.", ko: "알고도 침묵했다면 그 피해의 일부는 그들의 몫입니다." }
+      ]
+    },
+    {
+      q: "대법원이 트럼프 대통령의 캐럴 사건 배상 판결을 심리합니다. 대통령의 발언은 개인 책임일까요, 공직 책임일까요?",
+      qEn: "The Supreme Court will review the $83 million Carroll verdict. Should a president's words be his own liability or the government's?",
+      lines: [
+        { en: "A president speaks as one person, not as the whole government.", ko: "대통령은 정부 전체가 아니라 한 사람으로 말합니다." },
+        { en: "If the comment came from the job, the taxpayers should carry the cost.", ko: "그 발언이 직무에서 나왔다면 비용은 납세자가 부담해야 합니다." },
+        { en: "Either way, a verdict should not disappear because of who the defendant is.", ko: "어느 쪽이든 피고가 누구라는 이유로 판결이 사라져서는 안 됩니다." }
+      ]
+    },
+    {
+      q: "지하철 폭력 사건을 연방 범죄로 기소하기 시작했습니다. 지하철 치안은 도시가 맡아야 할까요, 연방이 맡아야 할까요?",
+      qEn: "Subway attacks are now being charged as federal crimes. Should subway safety be a city job or a federal one?",
+      lines: [
+        { en: "The city knows its stations, so it should lead the response.", ko: "도시가 자기 역을 가장 잘 아니 도시가 대응을 이끌어야 합니다." },
+        { en: "Repeat offenders slip through local courts, so federal charges help.", ko: "상습범이 지역 법원을 빠져나가니 연방 기소가 도움이 됩니다." },
+        { en: "Federal involvement should come with money, not just headlines.", ko: "연방의 개입에는 헤드라인이 아니라 예산이 따라야 합니다." }
+      ]
+    },
+    {
+      q: "시리아에서 이스라엘 포탄에 유엔 평화유지군 4명이 숨졌습니다. 오폭이라는 설명만으로 충분할까요?",
+      qEn: "Four UN peacekeepers were killed by an Israeli shell in Syria. Is calling it a mistake enough?",
+      lines: [
+        { en: "An honest investigation matters more than a quick apology.", ko: "빠른 사과보다 정직한 조사가 더 중요합니다." },
+        { en: "Peacekeepers wear UN colors, so every strike near them needs a second check.", ko: "평화유지군은 유엔 표식을 달고 있으니 그 근처의 공격은 한 번 더 확인해야 합니다." },
+        { en: "Trust on the world stage is rebuilt one explanation at a time.", ko: "국제 무대의 신뢰는 설명 하나하나로 다시 쌓입니다." }
+      ]
+    },
+    {
+      q: "메타가 10대의 끝없는 스크롤에 휴식 알림을 넣습니다. 이런 알림이 실제로 도움이 될까요?",
+      qEn: "Meta is adding break reminders for teens. Do nudges like these actually work?",
+      lines: [
+        { en: "A reminder is a speed bump, not a wall.", ko: "알림은 과속방지턱이지 벽은 아닙니다." },
+        { en: "Teens ignore warnings that adults would ignore too.", ko: "10대는 어른도 무시할 경고를 무시합니다." },
+        { en: "Time limits that actually close the app would change more.", ko: "실제로 앱을 닫게 하는 시간 제한이 더 많은 것을 바꿀 것입니다." }
+      ]
+    }
+  ],
+  "2026-12-17-1": [
+    {
+      q: "트럼프 대통령이 엡스타인 기록 공개 법안에 거부권을 행사했습니다. 대통령의 거부권은 어디까지 허용돼야 할까요?",
+      qEn: "Trump vetoed the Epstein records bill. How far should a president's veto power go?",
+      lines: [
+        { en: "A veto is a check, not a way to bury a bill Congress passed.", ko: "거부권은 견제 수단이지 의회가 통과시킨 법안을 묻는 도구가 아닙니다." },
+        { en: "If the law is flawed, the fix belongs in Congress, not on the president's desk.", ko: "법에 결함이 있다면 고칠 곳은 대통령 책상이 아니라 의회입니다." },
+        { en: "Voters deserve a clear reason, not just a letter.", ko: "유권자는 편지 한 장이 아니라 분명한 이유를 받을 자격이 있습니다." }
+      ]
+    },
+    {
+      q: "러트닉 상무장관이 엔비디아 사건으로 의회에 나옵니다. 장관의 책임은 어디까지일까요?",
+      qEn: "Lutnick testifies about the Nvidia scandal. Where does a cabinet secretary's responsibility end?",
+      lines: [
+        { en: "A secretary answers for the policy, not for a CEO's private life.", ko: "장관은 정책에 책임을 지지 CEO의 사생활까지 책임지지는 않습니다." },
+        { en: "If export rules were loosened on his watch, he has to explain why.", ko: "그의 재임 중 수출 규칙이 느슨해졌다면 이유를 설명해야 합니다." },
+        { en: "Testimony under oath is where the facts stop being spin.", ko: "선서 증언에서는 사실이 더 이상 홍보 문구가 아닙니다." }
+      ]
+    },
+    {
+      q: "미네소타가 프레티 사망 사건의 연방 요원에게 자진 출두를 요구합니다. 연방 요원을 주 법원이 심판할 수 있을까요?",
+      qEn: "Minnesota wants the federal agent in the Pretti case to surrender. Should state courts try federal officers?",
+      lines: [
+        { en: "A badge should not put anyone above state law.", ko: "배지가 누구도 주법 위에 두어서는 안 됩니다." },
+        { en: "Federal work needs federal rules, or officers cannot do their jobs.", ko: "연방 업무에는 연방 규칙이 필요합니다. 아니면 요원이 일을 할 수 없습니다." },
+        { en: "The family deserves one clear forum and one honest answer.", ko: "유족은 분명한 법정 하나와 정직한 답 하나를 받을 자격이 있습니다." }
+      ]
+    },
+    {
+      q: "브루클린 셰프 폭행 사건의 10대들이 법정에 섭니다. 미성년 피고인에게 어떤 처분이 맞을까요?",
+      qEn: "Two teens in the Brooklyn chef case are in court. What is the right response for young defendants?",
+      lines: [
+        { en: "The charge should match what each person actually did.", ko: "혐의는 각자가 실제로 한 일과 맞아야 합니다." },
+        { en: "A fifteen-year-old is still someone we are trying to raise, not just punish.", ko: "열다섯 살은 벌할 대상만이 아니라 우리가 함께 키워야 할 사람입니다." },
+        { en: "Victims' families should not have to fight for attention too.", ko: "유족이 관심을 받기 위해 또 싸워서는 안 됩니다." }
+      ]
+    },
+    {
+      q: "지미 키멜이 ABC와 재계약해 2028년까지 방송을 이어갑니다. 방송사의 결정에 정치적 압력이 작용하면 어떻게 봐야 할까요?",
+      qEn: "Jimmy Kimmel signed on with ABC through 2028. What should we make of political pressure on a network?",
+      lines: [
+        { en: "A network should decide its lineup, not the White House.", ko: "편성은 백악관이 아니라 방송사가 정해야 합니다." },
+        { en: "A smaller budget and a pay cut look like a compromise, not a win.", ko: "예산 축소와 출연료 삭감은 승리가 아니라 타협으로 보입니다." },
+        { en: "Viewers can tell the difference between a deal and independence.", ko: "시청자는 계약과 독립성의 차이를 알아봅니다." }
+      ]
+    }
+  ],
+  "2026-12-17-2": [
+    {
+      q: "래스킨 의원이 법무부와 FBI의 엔비디아 대응을 조사합니다. 정치적 편향 의혹은 어떻게 검증해야 할까요?",
+      qEn: "Raskin is investigating how the DOJ and FBI handled Nvidia. How should we test claims of political bias?",
+      lines: [
+        { en: "Show the timeline first, then argue about motives.", ko: "먼저 시간표를 보여 주고, 그다음에 동기를 따져야 합니다." },
+        { en: "Both agencies should hand over the same documents to everyone.", ko: "두 기관은 모두에게 같은 문서를 내놓아야 합니다." },
+        { en: "A probe is not a verdict, and it should not be treated as one.", ko: "조사는 판결이 아니며 그렇게 다뤄져서도 안 됩니다." }
+      ]
+    },
+    {
+      q: "영국 총리가 귀족원을 없애고 선출된 상원으로 바꾸려 합니다. 임명직 상원은 정말 필요한가요?",
+      qEn: "Britain's PM wants an elected senate instead of the House of Lords. Do we still need an appointed upper house?",
+      lines: [
+        { en: "A chamber no one voted for should not block what people chose.", ko: "아무도 뽑지 않은 원이 국민이 고른 것을 막아서는 안 됩니다." },
+        { en: "Appointed experts can add calm to a noisy elected house.", ko: "임명된 전문가는 시끄러운 선출직 원에 침착함을 더할 수 있습니다." },
+        { en: "Change in a centuries-old system should take years, not one term.", ko: "수백 년 된 제도의 변화는 한 임기가 아니라 여러 해가 걸려야 합니다." }
+      ]
+    },
+    {
+      q: "EU가 틱톡에 20억 달러 벌금을 물렸습니다. 중독적 설계를 규제하는 것이 옳을까요?",
+      qEn: "The EU fined TikTok $2 billion over its addictive design. Should governments regulate how apps are built?",
+      lines: [
+        { en: "If a product is designed to hook kids, the design is the problem.", ko: "아이를 붙잡아 두도록 설계된 제품이라면 문제는 그 설계입니다." },
+        { en: "Fines are cheaper than rebuilding a feed for a platform this size.", ko: "이 규모의 플랫폼에서 벌금은 피드를 다시 짜는 것보다 쌉니다." },
+        { en: "Parents cannot fight an algorithm alone.", ko: "부모가 혼자 알고리즘과 싸울 수는 없습니다." }
+      ]
+    },
+    {
+      q: "존슨 의장이 감시 프로그램 연장을 두고 민주당과 막판 거래를 했습니다. 이런 깜짝 합의는 민주주의에 어떤 영향을 줄까요?",
+      qEn: "Speaker Johnson cut a last-minute deal to extend a surveillance program. What does a surprise deal do to trust?",
+      lines: [
+        { en: "Votes should not arrive minutes before the last gavel.", ko: "표결이 마지막 망치 소리 몇 분 전에 나와서는 안 됩니다." },
+        { en: "Surveillance powers need more debate, not less.", ko: "감시 권한은 논의가 덜이 아니라 더 필요합니다." },
+        { en: "Trust breaks in the dark and is rebuilt in the open.", ko: "신뢰는 어둠에서 깨지고 공개된 자리에서 다시 쌓입니다." }
+      ]
+    },
+    {
+      q: "국립공원 공공 구역에서 총기 소지가 허용됐습니다. 공공장소에서 총기 허용은 어디까지 가능할까요?",
+      qEn: "Guns are now allowed in public areas of national parks. How far should carry rights go in public places?",
+      lines: [
+        { en: "A park should feel like a park, not like a security checkpoint.", ko: "공원은 검문소가 아니라 공원처럼 느껴져야 합니다." },
+        { en: "Self-defense rights do not end at a park gate.", ko: "자기방어 권리는 공원 문에서 끝나지 않습니다." },
+        { en: "Rangers and visitors both need clear rules they can follow.", ko: "관리원과 방문자 모두 지킬 수 있는 분명한 규칙이 필요합니다." }
+      ]
+    }
+  ],
 };
