@@ -1038,7 +1038,7 @@ window.CNN5_SPEAK = {
         { en: "Everyone should save their statements now, before the access returns.", ko: "모두가 접속이 돌아오기 전에 지금 거래내역을 남겨 둬야 합니다." }
       ]
     }
-  ]
+  ],
   "2026-12-16-3": [
     {
       q: "뉴욕 검찰총장이 엔비디아 이사회까지 조사에 나섰습니다. 기업의 정치적 스캔들에서 이사회 책임은 어디까지 물어야 할까요?",
