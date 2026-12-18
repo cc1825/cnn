@@ -1180,4 +1180,146 @@ window.CNN5_SPEAK = {
       ]
     }
   ],
+  /* 2026-12-17 저녁판 · 2026-12-18 두 편 */
+  "2026-12-17-3": [
+    {
+      q: "의회가 트럼프의 엡스타인 파일 법안 거부권을 뒤집었습니다. 거부권을 뒤집는 것이 옳은 의회 권한일까요?",
+      qEn: "Congress overrode Trump's veto of the Epstein files bill. Should Congress be able to override a president's veto?",
+      lines: [
+        { en: "Voters expect to see the files, and both parties voted for that.", ko: "유권자들이 파일 공개를 기대하고, 양당 의원들이 그렇게 표결했습니다." },
+        { en: "A veto exists to stop bad bills, not to hide records.", ko: "거부권은 나쁜 법안을 막는 도구이지 기록을 숨기는 도구가 아닙니다." },
+        { en: "The president still has the right to defend his own records.", ko: "대통령도 자기 기록을 지킬 권리는 있습니다." }
+      ]
+    },
+    {
+      q: "상무장관은 엔비디아 칩이 중국으로 흘러갔다고 인정하면서도 허점을 막겠다고 했습니다. 기업의 자체 판매 금지 목록만으로 충분할까요?",
+      qEn: "Commerce Secretary Lutnick admitted Nvidia chips went to China. Is a company's own no-sell list enough?",
+      lines: [
+        { en: "A company list cannot replace government export controls.", ko: "기업의 목록이 정부 수출 통제를 대신할 수는 없습니다." },
+        { en: "Punishing the company only after the chips arrive is too late.", ko: "칩이 도착한 뒤에야 기업을 처벌하는 것은 너무 늦습니다." },
+        { en: "Companies should be allowed to protect their own customers.", ko: "기업이 자기 고객을 스스로 관리할 수 있어야 합니다." }
+      ]
+    },
+    {
+      q: "이스라엘이 정착민 폭력 단속에 나섰지만 하루 전에는 3,000채 넘는 주택을 승인했습니다. 이는 모순일까요, 단계적 행보일까요?",
+      qEn: "Israel ordered a crackdown on settler violence but approved 3,000 new homes the day before. Is that a contradiction?",
+      lines: [
+        { en: "You cannot say you want peace and keep building settlements.", ko: "평화를 원한다면서 정착촌을 계속 짓는 건 모순입니다." },
+        { en: "Dismantling outposts is a real change worth noticing.", ko: "전초기지를 해체하는 것은 주목할 만한 실제 변화입니다." },
+        { en: "Security and housing are separate promises to different voters.", ko: "안보와 주택은 서로 다른 유권자에게 한 별개의 약속입니다." }
+      ]
+    },
+    {
+      q: "브루클린 셰프 사건의 15세 소녀가 구금에서 풀려났습니다. 흉악범죄를 저지른 미성년자는 어떻게 책임을 지게 해야 할까요?",
+      qEn: "A 15-year-old in the Brooklyn chef case was released from detention. How should minors who commit violent crimes be held accountable?",
+      lines: [
+        { en: "Mothers and family court can help, but a life was lost.", ko: "어머니와 가정법원도 도움이 되겠지만 한 사람의 생명이 사라졌습니다." },
+        { en: "Minors should be treated differently from adults.", ko: "미성년자는 성인과 다르게 다뤄져야 합니다." },
+        { en: "The punishment should focus on the victim's family too.", ko: "처벌은 피해자 유족의 입장도 함께 생각해야 합니다." }
+      ]
+    },
+    {
+      q: "엘니뇨가 화이트 크리스마스를 막을 수 있다지만 다음 주 폭풍이 희망을 남깁니다. 날씨 예보를 얼마나 믿나요?",
+      qEn: "El Nino could ruin a white Christmas, but a storm next week leaves hope. How much do you trust long-range forecasts?",
+      lines: [
+        { en: "I plan for snow but always keep a backup.", ko: "눈을 기대하되 늘 대비는 해 둡니다." },
+        { en: "Forecasts change so fast that I check again the day before.", ko: "예보는 너무 빨리 바뀌어서 전날 다시 확인합니다." },
+        { en: "A white Christmas is nice, but safe travel matters more.", ko: "화이트 크리스마스도 좋지만 안전한 이동이 더 중요합니다." }
+      ]
+    }
+  ],
+  "2026-12-18-1": [
+    {
+      q: "러트닉 상무장관이 또 의회의 질타를 받았습니다. 공직자의 답변이 신뢰를 얻으려면 무엇이 필요할까요?",
+      qEn: "Secretary Lutnick faced another round of criticism from Congress. What makes a public official's answer trustworthy?",
+      lines: [
+        { en: "He should admit mistakes instead of blaming the process.", ko: "절차를 탓하기보다 실수를 인정해야 합니다." },
+        { en: "Clear documents are better than clever arguments.", ko: "교묘한 변명보다 분명한 문서가 낫습니다." },
+        { en: "He deserves time to fix the problem he found.", ko: "그가 발견한 문제를 고칠 시간을 줘야 합니다." }
+      ]
+    },
+    {
+      q: "워싱턴DC가 연말 표결로 대통령의 건설 사업을 막는 소송을 냈습니다. 임기 막바지에 밀어붙이는 표결, 어떻게 보나요?",
+      qEn: "DC is suing to stop a New Year's Eve vote on Trump's construction projects. Should lame-duck votes be allowed?",
+      lines: [
+        { en: "A holiday vote should not bypass federal law.", ko: "연휴 표결로 연방법을 우회해서는 안 됩니다." },
+        { en: "Voters chose a new Congress, and it should have a say.", ko: "유권자는 새 의회를 뽑았고, 그 의회가 목소리를 내야 합니다." },
+        { en: "The projects were planned in public and deserve a vote.", ko: "사업들은 공개적으로 계획됐으니 표결받을 자격이 있습니다." }
+      ]
+    },
+    {
+      q: "미국이 쿠바에서 고위급 군사작전을 준비한다는 보도가 나왔습니다. 외국 지도부를 '빼내는' 작전은 정당할 수 있을까요?",
+      qEn: "Reports say the U.S. is planning a high-level military operation in Cuba. Can an operation to remove a foreign leader be justified?",
+      lines: [
+        { en: "Military action without clear goals only creates new problems.", ko: "분명한 목표 없는 군사 행동은 새 문제만 만듭니다." },
+        { en: "Regional security sometimes requires hard choices.", ko: "지역 안보를 위해 어려운 선택이 필요할 때도 있습니다." },
+        { en: "Congress should debate any operation before troops move.", ko: "병력이 움직이기 전에 의회가 논의해야 합니다." }
+      ]
+    },
+    {
+      q: "리처드 글로십이 30년 만에 자유를 얻었습니다. 사형 제도에 대한 생각이 달라졌나요?",
+      qEn: "Richard Glossip is free after nearly 30 years on death row. Has this case changed how you see the death penalty?",
+      lines: [
+        { en: "One innocent night would be one too many.", ko: "단 하룻밤의 억울함도 너무 많습니다." },
+        { en: "Courts should be sure beyond doubt before using the death penalty.", ko: "사형을 내리기 전에 법원은 의심의 여지가 없어야 합니다." },
+        { en: "Justice for the victim's family still matters.", ko: "피해자 가족에 대한 정의도 여전히 중요합니다." }
+      ]
+    },
+    {
+      q: "저스틴 팀버레이크가 세 살 때의 학대를 처음으로 고백했습니다. 어른이 된 뒤 유년기 상처를 말하는 일은 어떤 의미가 있을까요?",
+      qEn: "Justin Timberlake spoke for the first time about abuse he suffered as a toddler. What does it mean when adults share childhood trauma?",
+      lines: [
+        { en: "Speaking openly can help other survivors feel less alone.", ko: "공개적으로 말하는 것은 다른 생존자에게 외로움이 덜하다는 위로가 됩니다." },
+        { en: "It can also protect children in similar situations today.", ko: "오늘날 비슷한 상황의 아이들을 보호하는 데도 도움이 됩니다." },
+        { en: "Such stories should be shared only when the person feels ready.", ko: "그런 이야기는 본인이 준비됐을 때만 꺼내야 합니다." }
+      ]
+    }
+  ],
+  "2026-12-18-2": [
+    {
+      q: "루이지 망조네가 오늘 선고를 받습니다. 검찰은 종신형, 변호인은 25년 이하를 요청했습니다. 어떤 형이 적절할까요?",
+      qEn: "Luigi Mangione is being sentenced today. Prosecutors want life and his lawyers want 25 years or less. What sentence is fair?",
+      lines: [
+        { en: "A life was taken, so the maximum is fair.", ko: "한 사람의 생명이 사라졌으니 최고형이 공정합니다." },
+        { en: "The court must weigh his age and his guilty plea.", ko: "법원은 그의 나이와 유죄 인정을 함께 저울질해야 합니다." },
+        { en: "No sentence can undo what happened that day.", ko: "어떤 형벌도 그날의 일을 되돌릴 수는 없습니다." }
+      ]
+    },
+    {
+      q: "브루클린에서 재키 량의 장례식이 열렸습니다. 지하철 안전을 위해 3억 5천만 달러가 투입됩니다. 그 돈이 어디에 먼저 쓰여야 할까요?",
+      qEn: "Jackie Liang's funeral took place in Brooklyn, and $350 million is going to subway safety. Where should that money go first?",
+      lines: [
+        { en: "Police and cameras should be near platforms at night.", ko: "밤에는 승강장 근처에 경찰과 카메라를 배치해야 합니다." },
+        { en: "Mental health teams can prevent crises before they grow.", ko: "정신건강 대응팀이 위기가 커지기 전에 막을 수 있습니다." },
+        { en: "Regular riders should have a voice in the plan.", ko: "평소 지하철을 타는 시민이 계획에 목소리를 내야 합니다." }
+      ]
+    },
+    {
+      q: "CNN의 에런 블레이크는 트럼프가 더 이상 당 지도부를 신경 쓰지 않는 국면에 들어섰다고 했습니다. 대통령이 지지층만 바라보는 정치, 어떤 결과를 낳을까요?",
+      qEn: "CNN's Aaron Blake says Trump is entering a phase where he no longer cares about party leaders. What does base-first politics produce?",
+      lines: [
+        { en: "It can be honest, but it leaves no room for compromise.", ko: "솔직할 수는 있지만 타협할 여지는 없어집니다." },
+        { en: "A president should work for the whole country, not only supporters.", ko: "대통령은 지지자만이 아니라 온 국민을 위해 일해야 합니다." },
+        { en: "Parties usually pay for this strategy at the polls.", ko: "당은 보통 이런 전략의 대가를 선거에서 치릅니다." }
+      ]
+    },
+    {
+      q: "엘리자베스 홈스가 검찰이 증거를 숨겼다며 유죄 취소를 청구했습니다. 오래된 유죄 판결을 다시 여는 것은 어디까지 허용돼야 할까요?",
+      qEn: "Elizabeth Holmes claims prosecutors hid evidence and wants her conviction thrown out. How far should courts go to reopen old convictions?",
+      lines: [
+        { en: "If evidence was truly hidden, the conviction has to be reviewed.", ko: "증거가 정말 숨겨졌다면 유죄 판결을 다시 봐야 합니다." },
+        { en: "A final verdict protects victims and the justice system.", ko: "확정된 판결은 피해자와 사법 체계를 지켜 줍니다." },
+        { en: "New technology can reveal old mistakes, so courts must stay open.", ko: "새 기술이 옛 실수를 드러낼 수 있으니 법원은 열린 자세여야 합니다." }
+      ]
+    },
+    {
+      q: "대학 미식축구 플레이오프에서 법원 결정으로 쿼터백이 출전 자격을 되찾았습니다. 스포츠의 자격 문제를 법원이 정하는 것, 어떻게 보나요?",
+      qEn: "A court ruling restored a Texas Tech quarterback's eligibility for the playoffs. Should courts decide who can play in college sports?",
+      lines: [
+        { en: "Athletes need quick rulings before the game starts.", ko: "선수들은 경기가 시작되기 전에 신속한 판단이 필요합니다." },
+        { en: "Sports leagues should set clear rules so courts rarely step in.", ko: "스포츠 리그가 규칙을 분명히 정해 법원이 덜 개입하게 해야 합니다." },
+        { en: "One court order can break fairness for the other team.", ko: "법원 결정 하나가 상대 팀의 공정함을 깰 수 있습니다." }
+      ]
+    }
+  ]
 };
