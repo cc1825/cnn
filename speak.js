@@ -1322,4 +1322,99 @@ window.CNN5_SPEAK = {
       ]
     }
   ]
+,
+  "2026-12-18-3": [
+    {
+      q: "망조네가 35년이 넘는 징역형을 선고받았습니다. 검찰은 종신형을 원했고 변호인은 25년 이하를 요청했습니다. 어떤 형이 적절할까요?",
+      qEn: "Mangione was sentenced to just over 35 years in prison. Prosecutors wanted life and his lawyers asked for 25 years or less. What sentence is fair?",
+      lines: [
+        { en: "A life was taken, so a long sentence is justified.", ko: "한 사람의 생명이 사라졌으니 긴 형은 정당합니다." },
+        { en: "The judge had to weigh his guilty plea and his age.", ko: "판사는 유죄 인정과 그의 나이를 함께 저울질해야 했습니다." },
+        { en: "His state murder trial in February will decide the rest.", ko: "남은 문제는 2월의 주 살인 재판이 결정할 것입니다." }
+      ]
+    },
+    {
+      q: "델파이 10대 살인사건에서 항소법원이 리처드 앨런의 유죄 판결을 뒤집고 새 재판을 명령했습니다. 격리 중 정신병을 앓던 피고인의 자백을 증거로 쓴 것은 어떻게 봐야 할까요?",
+      qEn: "An appeals court overturned Richard Allen's Delphi murder convictions and ordered a new trial. What do you think about using confessions from a defendant who was psychotic in isolation?",
+      lines: [
+        { en: "Confessions made in psychosis should never reach a jury.", ko: "정신병 상태에서 한 자백은 배심원에게 전달되지 말아야 합니다." },
+        { en: "The victims' families deserve answers, not endless retrials.", ko: "유족들은 끝없는 재판이 아니라 답을 받을 자격이 있습니다." },
+        { en: "Long solitary confinement is dangerous and must be limited.", ko: "장기 격리는 위험하므로 제한돼야 합니다." }
+      ]
+    },
+    {
+      q: "의회가 8년 만에 농업법을 통과시켰습니다. 식품권(SNAP) 지원 변경이 약 2년 미뤄집니다. 이 타협을 어떻게 평가하나요?",
+      qEn: "Congress passed a farm bill after eight years and delayed changes to SNAP by about two years. How do you view this compromise?",
+      lines: [
+        { en: "Delaying the SNAP cuts protects families for now.", ko: "SNAP 삭감을 미룬 것은 당분간 가정을 보호해 줍니다." },
+        { en: "Congress should not keep pushing hard choices to the future.", ko: "의회는 어려운 결정을 계속 미뤄서는 안 됩니다." },
+        { en: "A bipartisan deal after eight years is a real win.", ko: "8년 만의 초당적 합의는 진짜 성과입니다." }
+      ]
+    },
+    {
+      q: "연방 판사가 쿠바 관타나모만에 ICE 수감자를 구금하는 정책을 막았습니다. 이민자 구금 시설을 해외에 두는 것은 허용돼야 할까요?",
+      qEn: "A federal judge blocked the policy of holding ICE detainees at Guantanamo Bay. Should immigration detention be allowed outside the United States?",
+      lines: [
+        { en: "Federal law stops at the border, so the judge is right.", ko: "연방법은 국경에서 멈추므로 판사의 판단이 맞습니다." },
+        { en: "Detention should stay near lawyers and families.", ko: "구금은 변호사와 가족 가까이에 있어야 합니다." },
+        { en: "The government must explain why a remote base is needed.", ko: "정부는 왜 외딴 기지가 필요한지 설명해야 합니다." }
+      ]
+    },
+    {
+      q: "어벤져스: 둠스데이와 듄: 파트 3가 같은 날 개봉해 '듄스데이'가 됐습니다. 두 작품이 동시에 개봉하는 것이 극장가에 도움이 될까요?",
+      qEn: "Avengers: Doomsday and Dune Part 3 opened on the same day as Dunesday. Does releasing two blockbusters together help movie theaters?",
+      lines: [
+        { en: "It gives audiences a reason to go back to theaters.", ko: "관객에게 다시 극장에 갈 이유를 줍니다." },
+        { en: "Two big movies can crowd out smaller films.", ko: "큰 영화 두 편이 작은 영화를 밀어낼 수 있습니다." },
+        { en: "I will see both and decide for myself.", ko: "저는 둘 다 보고 직접 판단할 것입니다." }
+      ]
+    }
+  ],
+  "2026-12-19-1": [
+    {
+      q: "오케피노키 늪이 미국의 최신 유네스코 세계유산이 됐습니다. 이탄지가 숲보다 두 배 많은 탄소를 저장한다고 합니다. 늪을 지키는 일이 왜 중요할까요?",
+      qEn: "The Okefenokee Swamp became America's newest UNESCO World Heritage Site. Peatlands store twice as much carbon as forests. Why does protecting a swamp matter?",
+      lines: [
+        { en: "Swamps are climate shields that we often misunderstand.", ko: "늪은 우리가 흔히 오해하는 기후 방어벽입니다." },
+        { en: "Preserving wetlands is cheaper than repairing the damage.", ko: "습지를 지키는 것이 피해를 되돌리는 것보다 쌉니다." },
+        { en: "More visitors may bring more support for protection.", ko: "방문이 늘면 보호에 대한 지지도 커질 수 있습니다." }
+      ]
+    },
+    {
+      q: "방글라데시 소녀들이 스케이트보드로 자신감을 키우고 있습니다. 소외된 아이들에게 스포츠가 어떤 힘이 될까요?",
+      qEn: "Girls in Bangladesh are building confidence through skateboarding. How can sports empower children from marginalized communities?",
+      lines: [
+        { en: "Mastering a hard trick teaches you to keep trying.", ko: "어려운 기술을 해내면 계속 도전하는 법을 배웁니다." },
+        { en: "A skateboard gives them a place where everyone is equal.", ko: "스케이트보드는 모두가 평등한 공간을 줍니다." },
+        { en: "Support should continue off the board too.", ko: "보드 밖에서의 지원도 이어져야 합니다." }
+      ]
+    },
+    {
+      q: "아마존 배달 기사 아모스 잭슨이 현관에서 부른 캐럴로 5,000달러가 넘는 선물을 받았습니다. 작은 친절이 이렇게 커질 수 있을까요?",
+      qEn: "Amazon driver Amos Jackson sang a carol on a porch and received more than $5,000 in gifts. How can a small kindness grow so big?",
+      lines: [
+        { en: "One small act of joy can bring strangers together.", ko: "작은 기쁨의 행동 하나가 낯선 사람들을 모읍니다." },
+        { en: "He deserves the chance to pursue his music dream.", ko: "그는 음악 꿈을 좇을 기회를 받을 자격이 있습니다." },
+        { en: "Generosity like this gives people hope.", ko: "이런 베풂은 사람들에게 희망을 줍니다." }
+      ]
+    },
+    {
+      q: "중고 선물을 뜻하는 '쓰리프트마스'가 인기를 얻고 있습니다. 연구에 따르면 받는 사람은 정서적인 선물을 더 좋아합니다. 중고 선물을 해도 될까요?",
+      qEn: "Thriftmas, buying gifts secondhand, is growing. Research says recipients prefer sentimental gifts. Is it okay to give a pre-owned gift?",
+      lines: [
+        { en: "If it is thoughtful and fits their taste, a secondhand gift is great.", ko: "정성이 담겼고 취향에 맞는다면 중고 선물도 훌륭합니다." },
+        { en: "Price does not always equal thoughtfulness.", ko: "가격이 항상 정성을 뜻하지는 않습니다." },
+        { en: "I would rather give something meaningful than something expensive.", ko: "비싼 것보다 의미 있는 것을 주고 싶습니다." }
+      ]
+    },
+    {
+      q: "데이브 퍼처스가 42시간 3분 동안 크리스마스 노래 684곡을 불러 기네스 기록을 세웠습니다. 이런 도전을 어떻게 보나요?",
+      qEn: "Dave Purchase sang 684 Christmas songs for 42 hours and 3 minutes to set a Guinness record. What do you think of this kind of challenge?",
+      lines: [
+        { en: "It is a fun way to bring his community together.", ko: "지역 공동체를 하나로 모으는 재미있는 방법입니다." },
+        { en: "Staying awake for two days sounds incredibly hard.", ko: "이틀을 깨어 있는 것은 믿기 힘들 만큼 어렵습니다." },
+        { en: "I respect anyone who chases a dream that far.", ko: "꿈을 그만큼 좇는 사람을 존경합니다." }
+      ]
+    }
+  ]
 };
