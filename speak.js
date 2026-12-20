@@ -1416,5 +1416,52 @@ window.CNN5_SPEAK = {
         { en: "I respect anyone who chases a dream that far.", ko: "꿈을 그만큼 좇는 사람을 존경합니다." }
       ]
     }
+  ],
+  "2026-12-20-1": [
+    {
+      q: "미군 특수부대 병사가 마두로 체포 작전에 참여하면서 그 작전의 결과에 폴리마켓에서 베팅했습니다. 군인이 자기 작전의 결과에 베팅하는 일을 어떻게 봐야 할까요?",
+      qEn: "A US Special Forces soldier bet on Polymarket about the Maduro raid he helped execute. How should we view a soldier betting on his own mission?",
+      lines: [
+        { en: "Using classified information for personal gain is a serious betrayal of trust.", ko: "기밀 정보로 개인 이득을 보는 것은 신뢰에 대한 중대한 배신입니다." },
+        { en: "Soldiers should follow the same insider trading rules as everyone else.", ko: "군인도 다른 사람과 똑같은 내부자거래 규칙을 따라야 합니다." },
+        { en: "He knew the operation was likely to happen, so his bets were not simple gambling.", ko: "그는 작전이 실행될 가능성이 높다는 걸 알았으니 단순한 도박이 아니었습니다." }
+      ]
+    },
+    {
+      q: "배심원단은 밴다이크에게 전신사기 유죄를 선고했지만, 기밀정보 유용 등 나머지 네 혐의는 무죄로 판단했습니다. 이 엇갈린 평결은 무엇을 뜻할까요?",
+      qEn: "The jury found Van Dyke guilty of wire fraud but not guilty on the four other counts. What does this split verdict mean?",
+      lines: [
+        { en: "The jury may have believed the trades were wrong but did not rely on classified information.", ko: "배심원단은 거래가 잘못됐다고 봤지만 기밀 정보에 의존하지는 않았다고 본 것 같습니다." },
+        { en: "A split verdict sends a mixed message to prosecutors.", ko: "엇갈린 평결은 검찰에 엇갈린 메시지를 보냅니다." },
+        { en: "It may make future insider trading cases harder to bring.", ko: "앞으로 내부자거래 사건을 기소하기 더 어려워질 수 있습니다." }
+      ]
+    },
+    {
+      q: "검찰은 이 베팅이 도박이 아니라 금융 이익과 연결된 계약, 즉 '스왑'이라고 주장했습니다. 베팅과 스왑의 차이가 왜 중요할까요?",
+      qEn: "Prosecutors argued the bets were not gambling but swaps tied to financial interests. Why does the difference between a bet and a swap matter?",
+      lines: [
+        { en: "If it counts as a swap, it is regulated as a financial product.", ko: "스왑으로 인정되면 금융 상품처럼 규제됩니다." },
+        { en: "The platforms say prediction markets are not gambling to avoid gambling regulations.", ko: "예측시장 플랫폼들은 도박 규제를 피하려고 스스로 도박이 아니라고 말합니다." },
+        { en: "The judge's definition of a swap decides several of the charges.", ko: "법원이 스왑을 어떻게 정의하느냐가 여러 혐의를 가릅니다." }
+      ]
+    },
+    {
+      q: "예측시장은 이제 정치 후보나 전쟁 같은 사건에도 베팅할 수 있을 만큼 커졌습니다. 정부 고위층이 가진 정보로 돈을 버는 구조를 어떻게 막아야 할까요?",
+      qEn: "Prediction markets now let people bet on elections and wars. How can we stop government insiders from profiting on information they hold?",
+      lines: [
+        { en: "Government insiders should never be allowed to profit from classified information.", ko: "정부 내부자가 기밀 정보로 이익을 얻도록 허용해서는 안 됩니다." },
+        { en: "Stricter disclosure rules and monitoring could prevent abuse.", ko: "더 엄격한 공개 규정과 감시가 남용을 막을 수 있습니다." },
+        { en: "The platforms themselves should also ban suspicious accounts.", ko: "플랫폼들도 의심스러운 계정을 정지해야 합니다." }
+      ]
+    },
+    {
+      q: "이번 재판은 예측시장 규제 논쟁의 시험대가 됐습니다. 예측시장을 도박으로 규제해야 할까요, 아니면 금융 시장으로 인정해야 할까요?",
+      qEn: "This trial has become a test for how we regulate prediction markets. Should they be treated as gambling or as financial markets?",
+      lines: [
+        { en: "They should be regulated like financial markets, with strong insider trading rules.", ko: "강력한 내부자거래 규칙과 함께 금융시장처럼 규제해야 합니다." },
+        { en: "If they are treated as gambling, states could tax them heavily.", ko: "도박으로 취급되면 주 정부가 세금을 크게 매길 수 있습니다." },
+        { en: "Either way, they cannot be a safe haven for insider trading.", ko: "어느 쪽이든 내부자거래의 안전한 피난처가 되어서는 안 됩니다." }
+      ]
+    }
   ]
 };
