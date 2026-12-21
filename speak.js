@@ -1463,5 +1463,99 @@ window.CNN5_SPEAK = {
         { en: "Either way, they cannot be a safe haven for insider trading.", ko: "어느 쪽이든 내부자거래의 안전한 피난처가 되어서는 안 됩니다." }
       ]
     }
+  ],
+  "2026-12-21-1":   [
+    {
+      q: "미국이 쿠바에서 특수전 병력을 동원한 군사작전을 검토하고 있습니다. 미국이 쿠바에 군사 행동을 하면 어떻게 될까요?",
+      qEn: "The US is reportedly planning a possible military operation in Cuba involving special operations forces. What do you think would happen if the US took military action against Cuba?",
+      lines: [
+        { en: "A new military operation could pull the United States into another long conflict.", ko: "새 군사작전은 미국을 또 다른 장기 분쟁으로 끌어들일 수 있습니다." },
+        { en: "Cuba is already suffering from blackouts and shortages of food and medicine.", ko: "쿠바는 이미 정전과 식량·의약품 부족으로 고통받고 있습니다." },
+        { en: "Diplomatic talks would be a better way to solve the problem.", ko: "외교 협상이 문제를 해결하는 더 나은 방법일 것입니다." }
+      ]
+    },
+    {
+      q: "싱가포르 기업 메가스피드가 고급 AI 칩을 중국으로 밀수한 혐의로 조사를 받고 있습니다. 첨단 AI 칩 수출을 통제해야 할까요?",
+      qEn: "Singapore-based Megaspeed is under investigation for allegedly smuggling advanced AI chips into China. Should exports of advanced AI chips be tightly controlled?",
+      lines: [
+        { en: "Advanced chips could be used for military or surveillance purposes in China.", ko: "첨단 칩은 중국에서 군사나 감시 목적으로 쓰일 수 있습니다." },
+        { en: "Strict export controls may slow down innovation and trade.", ko: "엄격한 수출 통제는 혁신과 무역을 늦출 수 있습니다." },
+        { en: "Companies should know exactly who is buying their products.", ko: "기업은 자기 제품을 누가 사는지 정확히 알아야 합니다." }
+      ]
+    },
+    {
+      q: "앤디 김 상원의원은 러트닉 상무장관이 억만장자 CEO들에게 특혜를 줬다며 사퇴를 촉구했습니다. 정치인이 자기가 규제하는 기업에 투자하는 것을 어떻게 봐야 할까요?",
+      qEn: "Senator Andy Kim called for Commerce Secretary Lutnick to resign, saying he gave a fast lane to billionaire CEOs. How should we view politicians who invest in companies they regulate?",
+      lines: [
+        { en: "Politicians should not profit from companies they are supposed to regulate.", ko: "정치인은 자기가 규제해야 할 기업에서 이익을 얻어서는 안 됩니다." },
+        { en: "Investments should be disclosed and reviewed by an independent body.", ko: "투자는 공개되고 독립 기구의 검토를 받아야 합니다." },
+        { en: "Even the appearance of a conflict of interest damages public trust.", ko: "이해충돌처럼 보이는 것만으로도 국민의 신뢰가 무너집니다." }
+      ]
+    },
+    {
+      q: "마두로 체포 작전에 베팅한 특수부대원은 전신사기로 유죄, 다른 네 혐의는 무죄를 받았습니다. 이 엇갈린 평결을 어떻게 해석할 수 있을까요?",
+      qEn: "The Special Forces soldier who bet on the Maduro raid was convicted of wire fraud but acquitted on four other charges. How do you interpret this split verdict?",
+      lines: [
+        { en: "The jury believed he broke the law, but not all of the charges were proven.", ko: "배심원단은 그가 법을 어겼다고 봤지만 모든 혐의가 입증된 것은 아니었습니다." },
+        { en: "It suggests that punishing insider trading on prediction markets is complicated.", ko: "예측시장 내부자거래를 처벌하는 일이 복잡하다는 것을 보여 줍니다." },
+        { en: "The case may set an important example for future trials.", ko: "이 사건은 앞으로의 재판에 중요한 본보기가 될 수 있습니다." }
+      ]
+    },
+    {
+      q: "이란과 이라크가 폭력성과 성적 콘텐츠를 이유로 ‘그랜드 테프트 오토 6’을 금지했습니다. 정부가 게임을 법으로 금지하는 것이 옳을까요?",
+      qEn: "Iran and Iraq banned Grand Theft Auto VI, citing its violence and sexual content. Is it right for governments to ban video games?",
+      lines: [
+        { en: "Parents, not governments, should decide what children can play.", ko: "아이들이 무엇을 할 수 있는지는 정부가 아니라 부모가 정해야 합니다." },
+        { en: "Age ratings are better than a complete ban.", ko: "완전한 금지보다는 연령 등급제가 더 낫습니다." },
+        { en: "Banning a popular game may only make people want it more.", ko: "인기 게임을 금지하면 오히려 사람들이 더 갖고 싶어할 수 있습니다." }
+      ]
+    }
+  ],
+  "2026-12-21-2":   [
+    {
+      q: "크리스마스 여행철에 대륙을 가로지르는 겨울 폭풍이 수백만 명의 이동을 위협하고 있습니다. 이런 폭풍에 어떻게 대비해야 할까요?",
+      qEn: "A cross-country winter storm is threatening travel for millions of people during the Christmas travel rush. How should people prepare for a storm like this?",
+      lines: [
+        { en: "Travelers should check their flights early and have a backup plan.", ko: "여행자는 항공편을 일찍 확인하고 대비책을 마련해야 합니다." },
+        { en: "It is safer to stay home and delay the trip until the weather clears.", ko: "집에 머물며 날씨가 나아질 때까지 여행을 미루는 편이 안전합니다." },
+        { en: "Keeping warm clothes, food, and water in the car is always wise.", ko: "차 안에 따뜻한 옷과 음식, 물을 챙겨 두는 것이 항상 현명합니다." }
+      ]
+    },
+    {
+      q: "노로바이러스가 미국 곳곳에서 확산하며 학교가 문을 닫았습니다. 연말 모임에서 어떻게 예방해야 할까요?",
+      qEn: "Norovirus is spreading widely across the US and some schools have shut down. How can people avoid getting sick at holiday gatherings?",
+      lines: [
+        { en: "Washing hands with soap and water is the most effective way to stay safe.", ko: "비누와 물로 손을 씻는 것이 가장 효과적인 예방법입니다." },
+        { en: "Hand sanitizer alone does not work well against norovirus.", ko: "손 소독제만으로는 노로바이러스에 잘 듣지 않습니다." },
+        { en: "People with symptoms should stay home and avoid preparing food for others.", ko: "증상이 있으면 집에 머물며 다른 사람을 위한 음식 준비를 피해야 합니다." }
+      ]
+    },
+    {
+      q: "트럼프 대통령이 온타리오호를 ‘레이크 아메리카’로 부르자 뉴욕주 로체스터시와 먼로 카운티가 소송을 냈습니다. 이 이름 변경을 어떻게 봐야 할까요?",
+      qEn: "Rochester and Monroe County are suing the Trump administration after President Trump called Lake Ontario ‘Lake America.’ What do you think about this name change?",
+      lines: [
+        { en: "Changing the name of a lake has real economic costs for local businesses.", ko: "호수 이름을 바꾸면 지역 기업에 실제 경제적 비용이 생깁니다." },
+        { en: "The name of Lake Ontario has been shared with Canada for a long time.", ko: "온타리오호라는 이름은 오랫동안 캐나다와 함께 써 온 것입니다." },
+        { en: "A lawsuit seems like a reasonable way to challenge the decision.", ko: "소송은 그 결정에 이의를 제기하는 합리적인 방법으로 보입니다." }
+      ]
+    },
+    {
+      q: "교황 레오가 성탄 연설에서 성직자 성학대 문제를 투명하게 다루라고 촉구했습니다. 교회는 앞으로 어떻게 변해야 할까요?",
+      qEn: "Pope Leo used his Christmas address to call for transparency on clerical sexual abuse. How should the Church change in the future?",
+      lines: [
+        { en: "Church leaders should be held accountable when they cover up abuse.", ko: "성학대를 은폐한 교회 지도자는 책임을 져야 합니다." },
+        { en: "Victims need to be heard and supported with real resources.", ko: "피해자들은 이야기를 듣고 실질적인 지원을 받아야 합니다." },
+        { en: "Independent review boards could help rebuild trust.", ko: "독립적인 조사 기구가 신뢰를 회복하는 데 도움이 될 수 있습니다." }
+      ]
+    },
+    {
+      q: "포 시즌스의 프랭키 밸리가 92세로 별세했습니다. 1960년대 음악이나 기억에 남는 옛날 노래가 있나요?",
+      qEn: "Frankie Valli, the front man of the Four Seasons, has died at 92. What do you remember about music from the 1960s or old songs that stay with you?",
+      lines: [
+        { en: "His high voice made songs like Sherry unforgettable.", ko: "그의 높은 목소리는 ‘셰리’ 같은 노래를 잊지 못하게 합니다." },
+        { en: "Old songs often remind people of their childhood and family.", ko: "옛날 노래는 사람들에게 어린 시절과 가족을 떠올리게 합니다." },
+        { en: "Jersey Boys helped younger fans discover the Four Seasons.", ko: "뮤지컬 ‘저지 보이스’는 젊은 팬들이 포 시즌스를 알게 해 주었습니다." }
+      ]
+    }
   ]
 };
