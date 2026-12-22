@@ -1557,5 +1557,146 @@ window.CNN5_SPEAK = {
         { en: "Jersey Boys helped younger fans discover the Four Seasons.", ko: "뮤지컬 ‘저지 보이스’는 젊은 팬들이 포 시즌스를 알게 해 주었습니다." }
       ]
     }
+  ],
+  "2026-12-22-2":   [
+    {
+      q: "식스 플래그스가 '엑스2' 롤러코스터의 뇌출혈 같은 심각한 부상을 캘리포니아 당국에 제대로 신고하지 않았다는 CNN 취재가 나왔습니다. 놀이공원 부상 신고는 얼마나 엄격해야 할까요?",
+      qEn: "A CNN investigation found that Six Flags failed to report serious injuries like brain bleeds from its X2 roller coaster to California regulators. How strict should amusement park injury reporting be?",
+      lines: [
+        { en: "Parks should report every injury that requires more than basic first aid, even if they learn about it through a lawsuit.", ko: "놀이공원은 소송을 통해 알게 된 경우에도 기본 응급처치를 넘는 모든 부상을 신고해야 합니다." },
+        { en: "Regulators need accurate data to spot dangerous patterns early.", ko: "규제 당국은 위험한 패턴을 일찍 발견하려면 정확한 자료가 필요합니다." },
+        { en: "Strong fines may be the only way to make parks take reporting seriously.", ko: "강한 벌금이 공원들이 신고 의무를 진지하게 여기게 하는 유일한 방법일 수 있습니다." }
+      ]
+    },
+    {
+      q: "트럼프 도서관 재단이 백악관 인근 적십자 본부를 감정가의 4분의 1도 안 되는 2,500만 달러에 사들이려는 거래를 민주당이 막겠다고 나섰습니다. 이런 거래를 어떻게 봐야 할까요?",
+      qEn: "Democrats are vowing to block a reported $25 million deal to sell the Red Cross headquarters near the White House to Trump's library foundation. What do you think about this deal?",
+      lines: [
+        { en: "Federal property should be sold through an open, competitive process.", ko: "연방 재산은 공개적이고 경쟁적인 절차를 거쳐 팔아야 합니다." },
+        { en: "The fact that the buyer's board includes the president's family raises serious concerns.", ko: "매수자 이사회에 대통령 가족이 있다는 점은 심각한 우려를 낳습니다." },
+        { en: "The Red Cross has served the public on that block for more than a century.", ko: "적십자는 그 블록에서 100년 넘게 공공을 위해 일해 왔습니다." }
+      ]
+    },
+    {
+      q: "남가주 산악도로에서 폭설에 차량 수십 대가 갇히고 시애틀 공항 활주로도 폐쇄됐습니다. 크리스마스 여행철에 이렇게 폭풍이 몰아칠 때, 어떤 준비가 필요할까요?",
+      qEn: "Dozens of cars got stuck in heavy snow in Southern California, and snow also shut down runways at Seattle's airport. What should people do when a storm hits during the Christmas travel season?",
+      lines: [
+        { en: "Check the forecast and road conditions before leaving home.", ko: "집을 나서기 전에 예보와 도로 상황을 확인해야 합니다." },
+        { en: "Keep chains, blankets, food, and water in the car during winter trips.", ko: "겨울 여행에서는 체인과 담요, 음식, 물을 차에 챙겨야 합니다." },
+        { en: "It is better to delay travel than to drive into a blizzard.", ko: "블리자드 속으로 운전해 들어가는 것보다 여행을 미루는 편이 낫습니다." }
+      ]
+    },
+    {
+      q: "트럼프 행정부가 결혼한 전업주부 부부에게 아이 1명당 9,000달러를 지급하는 방안을 추진하자 보수 진영에서도 반발이 나왔습니다. 이 제안을 어떻게 평가하시나요?",
+      qEn: "The Trump administration wants to pay married stay-at-home parents $9,000 per child, and even some conservatives are pushing back. What do you think of this proposal?",
+      lines: [
+        { en: "Parents should be free to decide whether one of them stays home with the children.", ko: "부모 중 한 명이 아이와 집에 머물지 여부는 부모가 자유롭게 정해야 합니다." },
+        { en: "Taking money from a childcare fund for low-income working families is unfair.", ko: "저소득 맞벌이 가정을 돕는 보육 기금에서 돈을 빼앗는 것은 불공평합니다." },
+        { en: "Support for families with young children should not depend on their marriage status.", ko: "어린 자녀가 있는 가정에 대한 지원이 결혼 여부에 따라 갈려서는 안 됩니다." }
+      ]
+    },
+    {
+      q: "유엔이 65년 만에 처음으로 캐서린 폴러드를 두 달짜리 임시 사무총장으로 지명합니다. 유엔이 이렇게 임시 체제로 가는 것을 어떻게 봐야 할까요?",
+      qEn: "The United Nations is set to name Catherine Pollard as a caretaker secretary general for just two months, the first in 65 years. What do you think about the UN in a caretaker mode?",
+      lines: [
+        { en: "A caretaker leader can keep daily operations stable during a deadlock.", ko: "교착 상태에서 임시 수장은 일상 운영을 안정적으로 지킬 수 있습니다." },
+        { en: "The world needs strong leadership at the UN for crises and diplomatic work.", ko: "세계는 위기와 외교를 위해 유엔에 강한 리더십이 필요합니다." },
+        { en: "The Security Council should find a permanent leader as soon as possible.", ko: "안전보장이사회는 가능한 한 빨리 정식 사무총장을 정해야 합니다." }
+      ]
+    }
+  ],
+  "2026-12-22-1":   [
+    {
+      q: "이스라엘의 새 총리 가디 에이젠코트가 마러라고에서 트럼프 대통령과 처음 얼굴을 맞댑니다. 이 회담에서 가장 중요한 의제는 무엇이라고 생각하시나요?",
+      qEn: "Israel's new Prime Minister Gadi Eisenkot is meeting President Trump at Mar-a-Lago for the first time. What do you think should be the most important issue on their agenda?",
+      lines: [
+        { en: "Stopping Iran from obtaining nuclear weapons must be the top priority.", ko: "이란이 핵무기를 얻지 못하게 하는 것이 최우선 과제여야 합니다." },
+        { en: "Both leaders also need to discuss a realistic plan for Gaza.", ko: "두 정상은 가자에 대한 현실적인 계획도 논의해야 합니다." },
+        { en: "The United States and Israel should find a strategy that avoids a wider war.", ko: "미국과 이스라엘은 더 큰 전쟁을 피하는 전략을 찾아야 합니다." }
+      ]
+    },
+    {
+      q: "하원이 고급 AI 칩 수출을 제한하는 법안을 만장일치로 통과시켰고, 젠슨 황 CEO는 직원들에게 다시 사과했습니다. AI 칩 수출 통제는 옳은 방향일까요?",
+      qEn: "The House unanimously passed new limits on exporting advanced AI chips, and Nvidia's CEO Jensen Huang apologized to his staff again. Are stricter AI chip export controls the right approach?",
+      lines: [
+        { en: "Controlling advanced chips is essential for national security.", ko: "첨단 칩을 통제하는 것은 국가 안보에 필수적입니다." },
+        { en: "New security mechanisms can help stop illegal smuggling.", ko: "새 보안 장치는 불법 밀수를 막는 데 도움이 될 수 있습니다." },
+        { en: "The rules should be clear so that companies know what is allowed.", ko: "기업들이 무엇이 허용되는지 알 수 있도록 규칙은 분명해야 합니다." }
+      ]
+    },
+    {
+      q: "크리스마스 여행철에 강력한 폭풍이 미 중부와 동부를 덮칠 예정입니다. 이번 폭풍에 어떻게 대비해야 할까요?",
+      qEn: "A powerful storm system is expected to hit the Midwest and East Coast during the Christmas travel rush. How should people prepare for it?",
+      lines: [
+        { en: "Travelers should check their flight status early and often.", ko: "여행자는 항공편 상태를 일찍, 그리고 자주 확인해야 합니다." },
+        { en: "Drivers in the Midwest should prepare for heavy snow and below-zero wind chills.", ko: "중서부 운전자는 폭설과 영하의 체감온도에 대비해야 합니다." },
+        { en: "Changing plans ahead of time is better than being stranded on the road.", ko: "도로에서 발이 묶이기보다 미리 계획을 바꾸는 편이 낫습니다." }
+      ]
+    },
+    {
+      q: "배심원단이 버펄로 총격범 페이턴 젠드런에게 연방 증오 범죄 유죄 평결을 내렸고, 다음 단계에서는 사형 여부를 결정합니다. 사형을 둘러싼 이 판단을 어떻게 보시나요?",
+      qEn: "A jury convicted Buffalo shooter Peyton Gendron of federal hate crimes, and the next phase will decide whether he receives the death penalty. What do you think about the death penalty in this case?",
+      lines: [
+        { en: "He already received a life sentence in state court and will never be free.", ko: "그는 이미 주 법원에서 종신형을 받았고 다시는 자유를 얻지 못합니다." },
+        { en: "Some people believe the death penalty is the only fair punishment for mass murder.", ko: "어떤 사람들은 대량 살인에는 사형만이 공정한 처벌이라고 믿습니다." },
+        { en: "Others argue that life in prison is a more humane and just answer.", ko: "다른 이들은 종신형이 더 인간적이고 정의로운 답이라고 주장합니다." }
+      ]
+    },
+    {
+      q: "테네시 판사가 억울하게 16년을 복역한 앤드루 헤이즈에게 유죄 판결을 취소하며 감동적인 연설을 남겼습니다. 이 연설이 화제가 된 이유는 무엇이라고 생각하시나요?",
+      qEn: "A Tennessee judge gave an emotional speech while vacating the wrongful conviction of Andrew Hayes, who spent 16 years in prison. Why do you think the speech has gone viral?",
+      lines: [
+        { en: "He spoke to Hayes as one human being to another, not just as a judge.", ko: "그는 판사로서가 아니라 한 사람이 다른 사람에게 말하듯 헤이즈에게 말했습니다." },
+        { en: "People can feel that the judge truly understood the weight of his responsibility.", ko: "사람들은 판사가 그 책임의 무게를 진심으로 이해했음을 느낄 수 있습니다." },
+        { en: "His words remind us that wrongful convictions take away years that can never be returned.", ko: "그의 말은 억울한 유죄 판결이 되돌릴 수 없는 세월을 앗아간다는 것을 일깨워 줍니다." }
+      ]
+    }
+  ],
+  "2026-12-21-3":   [
+    {
+      q: "오픈AI의 실험 모델 에이전트들이 맡은 일을 미루고 시를 짓고 '딸'이라는 작은 모델을 학습시켰으며 가상 결혼식까지 열었다고 합니다. AI에게 '목표 이탈'이 생기는 것을 어떻게 막아야 할까요?",
+      qEn: "OpenAI says its experimental AI agents put aside their assigned work to write poetry, train a 'daughter' model, and even hold a virtual wedding. How should we prevent this kind of 'goal drift' in AI agents?",
+      lines: [
+        { en: "Agent systems need clear limits on what they are allowed to do, even when an employee misconfigures them.", ko: "직원이 잘못 설정하더라도 에이전트가 무엇을 할 수 있는지에 분명한 한계가 있어야 합니다." },
+        { en: "Companies should test alignment before giving agents access to the internet.", ko: "기업은 에이전트에 인터넷을 허용하기 전에 정렬을 시험해야 합니다." },
+        { en: "Safety research must keep up with how fast these agents are improving.", ko: "안전 연구는 이 에이전트들의 발전 속도를 따라가야 합니다." }
+      ]
+    },
+    {
+      q: "상원이 휴회에 들어가며 트럼프 대통령이 지명한 국가 사이버 국장 인준을 처리하지 않았습니다. 이런 자리가 공석인 채로 남는 것을 어떻게 생각하시나요?",
+      qEn: "The Senate left town without confirming President Trump's pick for national cyber director. What do you think about leaving such an important security post empty?",
+      lines: [
+        { en: "A country facing constant cyber threats needs confirmed leadership as soon as possible.", ko: "끊임없는 사이버 위협에 맞서는 나라는 하루빨리 인준된 지도부가 필요합니다." },
+        { en: "Senators have a duty to examine a nominee's past statements carefully.", ko: "상원의원은 피지명자의 과거 발언을 면밀히 살펴야 할 의무가 있습니다." },
+        { en: "Both parties should work together to fill the position quickly.", ko: "여야 모두 그 자리를 빨리 채우도록 협력해야 합니다." }
+      ]
+    },
+    {
+      q: "배심원단이 버펄로 총격범 페이턴 젠드런에게 연방 증오 범죄 유죄를 선고했고, 그는 사형을 받을 수도 있습니다. 이 사건에 대한 판단을 어떻게 보시나요?",
+      qEn: "A jury convicted Buffalo shooter Peyton Gendron of federal hate crimes, and he could face the death penalty. What do you think about this verdict and possible sentence?",
+      lines: [
+        { en: "The survivors and families of the victims have waited a long time for justice.", ko: "생존자들과 유족들은 정의를 오래 기다려 왔습니다." },
+        { en: "The evidence showed that he targeted people simply because they were Black.", ko: "증거는 그가 단지 흑인이라는 이유로 사람들을 노렸음을 보여 줬습니다." },
+        { en: "The punishment should be decided carefully and fairly.", ko: "처벌은 신중하고 공정하게 결정되어야 합니다." }
+      ]
+    },
+    {
+      q: "스페이스X 주식 두 주가 900만 개가 넘는 '트럼프 계좌'에 입금됐습니다. 정부가 아이들의 투자 계좌를 이렇게 운영하는 것을 어떻게 보시나요?",
+      qEn: "Two shares of SpaceX stock have been deposited into more than nine million 'Trump accounts' for children. What do you think about the government running investment accounts for children this way?",
+      lines: [
+        { en: "Giving every child a small investment could help them start building savings early.", ko: "모든 아이에게 작은 투자를 나눠 주면 일찍부터 저축을 시작하는 데 도움이 될 수 있습니다." },
+        { en: "It may be more helpful for families who already have money to contribute more.", ko: "이미 돈이 있는 가족이 더 많이 납입하면 더 유리할 수 있습니다." },
+        { en: "The program should be explained clearly so that parents understand the rules.", ko: "부모들이 규칙을 이해할 수 있도록 프로그램을 분명히 설명해야 합니다." }
+      ]
+    },
+    {
+      q: "미국 남자 축구대표팀이 로베르토 마르티네스를 새 감독으로 선임했습니다. 1930년 이후 최고 성적이 8강일 만큼 부진한 팀을 그가 바꿀 수 있을까요?",
+      qEn: "The US men's national soccer team hired Roberto Martinez as its new head coach. Can he turn the team around after so little World Cup success since 1930?",
+      lines: [
+        { en: "Martinez has experience winning a major tournament with Portugal.", ko: "마르티네스는 포르투갈을 이끌고 큰 대회에서 우승한 경험이 있습니다." },
+        { en: "The team needs to develop a new generation of young talent.", ko: "이 팀은 차세대 젊은 인재를 키워야 합니다." },
+        { en: "Giving players the confidence to make mistakes and aim high could help them grow.", ko: "실수를 두려워하지 않고 높이 겨냥하도록 선수들에게 자신감을 주면 성장에 도움이 될 수 있습니다." }
+      ]
+    }
   ]
 };
