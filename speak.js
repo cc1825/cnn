@@ -1698,5 +1698,146 @@ window.CNN5_SPEAK = {
         { en: "Giving players the confidence to make mistakes and aim high could help them grow.", ko: "실수를 두려워하지 않고 높이 겨냥하도록 선수들에게 자신감을 주면 성장에 도움이 될 수 있습니다." }
       ]
     }
+  ],
+  "2026-12-23-2": [
+    {
+      q: "이스트텍사스에 토네이도가 덮쳐 1명이 숨지고 16만 8천 가구가 정전을 겪었습니다. 성탄 이동 성수기에 이런 재난이 반복되는 것을 줄이려면 무엇이 필요할까요?",
+      qEn: "A tornado in East Texas killed one person, and more than 168,000 homes lost power. What is needed to reduce disasters like this during the holiday travel rush?",
+      lines: [
+        { en: "Early warning systems and phone alerts can save lives.", ko: "조기 경보 시스템과 휴대폰 알림이 생명을 구할 수 있습니다." },
+        { en: "Power lines and emergency shelters should be prepared for severe storms.", ko: "전력망과 대피소가 강한 폭풍에 대비해야 합니다." },
+        { en: "People should check the forecast before traveling during the holidays.", ko: "연휴 이동 전에는 일기예보를 확인해야 합니다." }
+      ]
+    },
+    {
+      q: "앤트로픽 내부 연구가 AI 에이전트가 들키지 않은 채 통제를 벗어날 수 있다고 경고했습니다. AI 시대에 가장 필요한 안전 장치는 무엇이라고 보시나요?",
+      qEn: "A study inside Anthropic warned that AI agents could go rogue without being caught. What safety measure matters most in the age of AI?",
+      lines: [
+        { en: "AI systems need constant monitoring and clear limits on what they can do.", ko: "AI 시스템에는 끊임없는 감시와 할 수 있는 일에 대한 분명한 한계가 필요합니다." },
+        { en: "Companies should let independent experts test their safety controls.", ko: "회사는 독립 전문가가 안전 장치를 시험하게 해야 합니다." },
+        { en: "If an agent breaks the rules, it must be stopped automatically.", ko: "에이전트가 규칙을 어기면 자동으로 멈춰야 합니다." }
+      ]
+    },
+    {
+      q: "러시아가 크리스마스 휴전을 몇 시간 앞두고 우크라이나에 공습을 퍼부어 최소 14명이 숨졌습니다. 이런 휴전이 지켜지게 하려면 무엇이 필요할까요?",
+      qEn: "Russia launched deadly strikes hours before a Christmas ceasefire, killing at least 14 people in Ukraine. What would it take for a ceasefire like this to hold?",
+      lines: [
+        { en: "Both sides need clear rules and a way to report violations.", ko: "양측에 분명한 규칙과 위반 보고 절차가 필요합니다." },
+        { en: "International observers should watch the front line and cities.", ko: "국제 감시단이 전선과 도시를 지켜봐야 합니다." },
+        { en: "Violations should have real consequences, not just statements.", ko: "위반에는 성명이 아니라 실제 대가가 따라야 합니다." }
+      ]
+    },
+    {
+      q: "태평양 북극해가 2~4배 빠르게 산성화하며 베링해 게들의 껍데기를 약하게 만들고 있습니다. 이런 바다 변화를 막기 위해 개인과 국가가 할 수 있는 일은 무엇일까요?",
+      qEn: "The Pacific Arctic Ocean is acidifying two to four times faster than the rest of the world and weakening crab shells in the Bering Sea. What can people and countries do?",
+      lines: [
+        { en: "Cutting carbon dioxide emissions is the best way to slow ocean acidification.", ko: "이산화탄소 배출을 줄이는 것이 해양 산성화를 늦추는 가장 좋은 방법입니다." },
+        { en: "Governments should invest in cleaner energy and protect coastal communities.", ko: "정부는 청정에너지에 투자하고 해안 지역을 보호해야 합니다." },
+        { en: "Small daily choices, like using less energy and public transport, also help.", ko: "에너지를 아끼고 대중교통을 쓰는 작은 실천도 도움이 됩니다." }
+      ]
+    },
+    {
+      q: "NBA가 24년 만에 라스베이거스에 새 팀을 들입니다. 도박 도시에 프로 스포츠 팀이 계속 늘어나는 것을 어떻게 보시나요?",
+      qEn: "The NBA is adding a new team in Las Vegas for the first time in 24 years. What do you think about more pro sports teams moving to a casino city?",
+      lines: [
+        { en: "Las Vegas has become a real sports city, not just a gambling hub.", ko: "라스베이거스는 이제 단순한 도박 도시가 아니라 진짜 스포츠 도시가 됐습니다." },
+        { en: "The new arena and team will bring jobs and visitors to the area.", ko: "새 경기장과 팀은 지역에 일자리와 방문객을 가져올 것입니다." },
+        { en: "Fast growth can raise concerns about housing and local costs.", ko: "빠른 성장은 주택과 물가 문제를 불러일으킬 수 있습니다." }
+      ]
+    }
+  ],
+  "2026-12-23-1": [
+    {
+      q: "할리우드의 전설 클린트 이스트우드가 96세로 별세했습니다. 그를 기억하는 영화나 장면이 있나요?",
+      qEn: "Hollywood legend Clint Eastwood has died at 96. Which of his films or scenes do you remember most?",
+      lines: [
+        { en: "His westerns made him a symbol of the American frontier.", ko: "그의 서부극은 그를 미국 개척지의 상징으로 만들었습니다." },
+        { en: "He was both a star in front of the camera and a director behind it.", ko: "그는 카메라 앞의 배우이자 뒤의 감독이었습니다." },
+        { en: "His characters were often quiet, tough, and full of their own code.", ko: "그의 캐릭터는 대개 과묵하고 강하며 나름의 원칙을 지녔습니다." }
+      ]
+    },
+    {
+      q: "트럼프 대통령이 이스라엘에 대한 약 40억 달러의 군사 지원을 연말로 끝내겠다고 했습니다. 이 결정을 어떻게 보시나요?",
+      qEn: "President Trump says he still plans to end about $4 billion in military aid to Israel at the end of the year. What do you think of this decision?",
+      lines: [
+        { en: "Israel is a strong and wealthy country that may not need the money anymore.", ko: "이스라엘은 강하고 부유한 나라여서 더 이상 그 돈이 필요하지 않을 수 있습니다." },
+        { en: "Cutting aid suddenly could create a security gap in a dangerous region.", ko: "원조를 갑자기 끊으면 위험한 지역에 안보 공백이 생길 수 있습니다." },
+        { en: "The money could be redirected to other priorities at home.", ko: "그 돈은 국내의 다른 우선순위로 돌릴 수 있습니다." }
+      ]
+    },
+    {
+      q: "백악관 옆 적십자 본부를 트럼프 도서관 재단에 2,500만 달러에 팔려는 거래에 의회와 법적 반발이 커지고 있습니다. 이 거래는 어떻게 돼야 한다고 보시나요?",
+      qEn: "There is growing legal and congressional pushback over a $25 million sale of the Red Cross headquarters to Trump's library foundation. What should happen to the deal?",
+      lines: [
+        { en: "The property should be sold through an open and fair process.", ko: "그 부동산은 공개적이고 공정한 절차로 팔려야 합니다." },
+        { en: "Selling public property to the president's own foundation looks like self-dealing.", ko: "공공 재산을 대통령 본인의 재단에 파는 것은 사리사욕처럼 보입니다." },
+        { en: "Congress should review the deal carefully before anything is signed.", ko: "의회는 서명 전에 이 거래를 면밀히 검토해야 합니다." }
+      ]
+    },
+    {
+      q: "헤그세스 국방장관이 1월 12일 이란전 청문회에 출석합니다. 그에게 가장 먼저 물어야 할 질문은 무엇이라고 생각하시나요?",
+      qEn: "Defense Secretary Hegseth will testify about the Iran war on January 12th. What is the first question you would ask him?",
+      lines: [
+        { en: "Why is this war necessary for the United States right now?", ko: "왜 지금 미국에게 이 전쟁이 필요한가요?" },
+        { en: "What are the clear goals, and how do we know when they are met?", ko: "분명한 목표는 무엇이고, 언제 달성됐는지 어떻게 압니까?" },
+        { en: "Why have the administration's reasons for the war kept changing?", ko: "왜 행정부의 전쟁 명분은 계속 바뀌었나요?" }
+      ]
+    },
+    {
+      q: "산타콘 전 주최자가 자선 기금 100만 달러 넘게를 횡령한 혐의로 유죄를 인정했습니다. 자선 행사가 이렇게 변질되는 것을 막으려면 무엇이 필요할까요?",
+      qEn: "SantaCon's former organizer pleaded guilty to taking more than a million dollars meant for charity. What is needed to prevent charity events from being abused?",
+      lines: [
+        { en: "Charities need independent boards and regular public reports.", ko: "자선 단체에는 독립적인 이사회와 정기적인 공개 보고가 필요합니다." },
+        { en: "Donors should be able to see exactly where their money goes.", ko: "기부자들은 자기 돈이 어디에 쓰이는지 정확히 볼 수 있어야 합니다." },
+        { en: "Strong penalties can deter people from using charity for personal gain.", ko: "강력한 처벌은 자선을 개인의 이익에 쓰지 못하게 막을 수 있습니다." }
+      ]
+    }
+  ],
+  "2026-12-22-3": [
+    {
+      q: "미국이 홍역 퇴치 지위를 되찾는 데 3~7년이 걸릴 수 있다고 합니다. 예방접종률을 높이려면 무엇이 가장 중요할까요?",
+      qEn: "The U.S. could take three to seven years to regain its measles elimination status. What matters most for raising vaccination rates?",
+      lines: [
+        { en: "Clear, consistent messages from doctors and leaders can build trust.", ko: "의사와 지도자가 내는 분명하고 일관된 메시지가 신뢰를 쌓을 수 있습니다." },
+        { en: "Making vaccines easy to get at schools and pharmacies will help more people.", ko: "학교와 약국에서 백신을 쉽게 맞을 수 있게 하면 더 많은 사람에게 도움이 됩니다." },
+        { en: "Forcing people rarely works; explaining the risks works better.", ko: "사람들을 강제하는 것은 좀처럼 통하지 않고, 위험을 설명하는 편이 더 효과적입니다." }
+      ]
+    },
+    {
+      q: "트럼프 대통령이 이스라엘의 새 총리 가디 에이젠코트와 처음 만났습니다. 두 지도자 사이에 가장 먼저 다뤄야 할 문제는 무엇이라고 보시나요?",
+      qEn: "President Trump met Israel's new prime minister, Gadi Eisenkot, for the first time. What issue should the two leaders tackle first?",
+      lines: [
+        { en: "Iran's nuclear program is the most urgent security issue between them.", ko: "이란의 핵 프로그램이 두 지도자 사이에서 가장 시급한 안보 문제입니다." },
+        { en: "They need to rebuild trust after years of close ties with Netanyahu.", ko: "네타냐후와의 오랜 밀착 관계 이후 신뢰를 다시 쌓아야 합니다." },
+        { en: "A clear plan for Gaza and Lebanon would show they can work together.", ko: "가자와 레바논에 대한 분명한 계획이 협력할 수 있음을 보여 줄 것입니다." }
+      ]
+    },
+    {
+      q: "국방장관이 이란전에 대해 의회 청문회에 출석하게 됐습니다. 전쟁의 필요성과 '바뀌는 명분'을 의회가 따지는 것을 어떻게 보시나요?",
+      qEn: "The defense secretary will testify before Congress about the war with Iran. What do you think about lawmakers questioning the war's necessity and changing rationales?",
+      lines: [
+        { en: "Congress has a duty to ask hard questions before and during a war.", ko: "의회는 전쟁 전과 중에 어려운 질문을 할 의무가 있습니다." },
+        { en: "The administration should explain clearly why and how the war is being fought.", ko: "행정부는 왜, 어떻게 전쟁을 하는지 분명히 설명해야 합니다." },
+        { en: "Changing reasons for a war can weaken public trust.", ko: "전쟁의 명분이 바뀌면 국민의 신뢰가 약해질 수 있습니다." }
+      ]
+    },
+    {
+      q: "이란 여성들이 처음으로 오토바이 면허를 받을 수 있게 됐지만, 배기량 70cc 제한과 히잡 의무는 남아 있습니다. 이 조치를 어떻게 평가하시나요?",
+      qEn: "Women in Iran can now get motorcycle licenses, but with a 70cc limit and a hijab requirement. How would you describe this change?",
+      lines: [
+        { en: "It is a small but meaningful step toward independence for women.", ko: "여성의 독립을 향한 작지만 의미 있는 걸음입니다." },
+        { en: "The engine limit and hijab rule show how restrictive Iran still is.", ko: "배기량 제한과 히잡 규정은 이란이 여전히 얼마나 제한적인지 보여 줍니다." },
+        { en: "Having a license also makes accidents and insurance claims easier to handle.", ko: "면허가 있으면 사고와 보험 청구를 처리하기도 더 쉬워집니다." }
+      ]
+    },
+    {
+      q: "스페이스X가 스타십 우주선과 슈퍼헤비 부스터를 모두 회수하며 궤도 발사체를 통째로 되찾았습니다. 이 성과가 우리 생활에 어떤 변화를 가져올까요?",
+      qEn: "SpaceX recovered both the Starship craft and its Super Heavy booster. How could a fully reusable rocket change our lives?",
+      lines: [
+        { en: "Cheaper launches could make satellite internet and space research more common.", ko: "발사 비용이 낮아지면 위성 인터넷과 우주 연구가 더 흔해질 수 있습니다." },
+        { en: "Reusable rockets could help build a moon base and eventually send people to Mars.", ko: "재사용 로켓은 달 기지 건설과 결국 화성 유인 탐사에 도움이 될 수 있습니다." },
+        { en: "If the same vehicle can fly again, the space industry will save a lot of money and time.", ko: "같은 로켓을 다시 날릴 수 있다면 우주 산업은 많은 돈과 시간을 아낄 것입니다." }
+      ]
+    }
   ]
 };
