@@ -1839,5 +1839,100 @@ window.CNN5_SPEAK = {
         { en: "If the same vehicle can fly again, the space industry will save a lot of money and time.", ko: "같은 로켓을 다시 날릴 수 있다면 우주 산업은 많은 돈과 시간을 아낄 것입니다." }
       ]
     }
+  ],
+  "2026-12-24-1": [
+    {
+      q: "성탄 연휴 대이동이 시작된 날, 겨울 폭풍이 북동부를 덮쳐 홍수·강풍과 항공편 지연이 번지고 있습니다. 오늘 여행하는 사람은 어떻게 대비해야 할까요?",
+      qEn: "A winter storm is bringing flooding, strong winds and flight delays to the Northeast on one of the busiest travel days. How should people traveling today prepare?",
+      lines: [
+        { en: "You should always have a plan B, like a train or a later flight.", ko: "항상 플랜 B, 예를 들어 기차나 다음 항공편을 준비해 두는 게 좋습니다." },
+        { en: "Check your airline app often because delays and cancellations can change quickly.", ko: "지연과 결항은 빠르게 바뀌니 항공사 앱을 자주 확인해야 합니다." },
+        { en: "Leave extra time for the road and avoid driving near flooded areas.", ko: "이동 시간을 넉넉히 잡고 침수 지역 근처 운전은 피해야 합니다." }
+      ]
+    },
+    {
+      q: "싱가포르 검찰이 엔비디아 칩 밀수 의혹의 중심에 선 메가스피드를 다음 주 형사 기소할 예정입니다. 반도체 수출 통제와 처벌은 밀수를 막을 수 있을까요?",
+      qEn: "Singapore prosecutors will charge Megaspeed over an alleged Nvidia chip smuggling operation. Can export controls and penalties really stop chip smuggling?",
+      lines: [
+        { en: "Strong penalties can make smuggling riskier for companies and brokers.", ko: "강한 처벌은 기업과 중개자에게 밀수를 더 위험한 일로 만들 수 있습니다." },
+        { en: "Countries need to share customs data to catch chip smuggling early.", ko: "각국이 세관 정보를 공유해야 반도체 밀수를 일찍 잡아낼 수 있습니다." },
+        { en: "Companies should also check who their customers really are.", ko: "기업도 고객이 실제로 누구인지 확인해야 합니다." }
+      ]
+    },
+    {
+      q: "러시아와 우크라이나가 크리스마스 임시 휴전에 합의했지만, 양측은 서로 위반했다고 주장하고 있습니다. 이 휴전이 진짜 평화로 이어질 수 있을까요?",
+      qEn: "Russia and Ukraine agreed to a temporary Christmas truce, but both sides accuse each other of violations. Can this truce lead to real peace?",
+      lines: [
+        { en: "A short truce can be a first step if both sides keep their promises.", ko: "양측이 약속을 지킨다면 짧은 휴전도 첫걸음이 될 수 있습니다." },
+        { en: "A neutral monitoring channel is needed to report violations fairly.", ko: "위반을 공정하게 보고할 중립적인 감시 채널이 필요합니다." },
+        { en: "Without trust, even a small violation can break the ceasefire.", ko: "신뢰가 없으면 작은 위반 하나로도 휴전이 깨질 수 있습니다." }
+      ]
+    },
+    {
+      q: "국제우주정거장의 우주비행사 두 명이 냉각 회로 고장으로 성탄 이브에 긴급 우주유영에 나섰습니다. 이런 우주정거장 사고를 어떻게 보시나요?",
+      qEn: "Two astronauts performed an urgent spacewalk on Christmas Eve after a cooling loop failed. What do you think about this kind of accident on the space station?",
+      lines: [
+        { en: "Spacewalks are dangerous, so astronauts should train for emergencies again and again.", ko: "우주유영은 위험하니 우주비행사들은 비상 상황을 반복해 훈련해야 합니다." },
+        { en: "The space station is old, so spare parts and repairs matter more than ever.", ko: "우주정거장은 낡아서 예비 부품과 수리가 어느 때보다 중요합니다." },
+        { en: "Teamwork between the crew and mission control keeps the station safe.", ko: "승무원과 관제팀의 협력이 정거장을 안전하게 지킵니다." }
+      ]
+    },
+    {
+      q: "서울의 장난감 의사 티티 김이 망가진 봉제인형과 장난감을 고치며 오래된 기억을 지켜 주고 있습니다. 버리기 아까운 물건을 고쳐 쓰는 일을 어떻게 생각하시나요?",
+      qEn: "Toy doctor Titi Kim in Seoul repairs worn-out dolls and toys to protect old memories. What do you think about repairing things instead of throwing them away?",
+      lines: [
+        { en: "Repairing an old toy is not just fixing cloth; it is keeping a memory.", ko: "오래된 장난감을 고치는 것은 천을 잇는 게 아니라 기억을 지키는 일입니다." },
+        { en: "I try to repair things before I buy something new.", ko: "저는 새것을 사기 전에 고쳐 쓰려고 합니다." },
+        { en: "A person's favorite toy can be a lifelong friend.", ko: "누군가에게 가장 좋은 장난감은 평생의 친구가 될 수 있습니다." }
+      ]
+    }
+  ],
+  "2026-12-23-3": [
+    {
+      q: "성탄 대이동이 시작된 날 폭풍이 전국을 덮치며 애틀랜타 공항도 지연과 결항으로 갈렸습니다. 큰 공항이 폭풍에 강해지려면 무엇이 필요할까요?",
+      qEn: "A winter storm hit the country on getaway day, and Atlanta's airport saw both smooth trips and cancellations. What would make big airports stronger against storms?",
+      lines: [
+        { en: "Airports should send clear alerts to passengers when flights are delayed.", ko: "항공편이 지연되면 공항은 승객에게 분명한 알림을 보내야 합니다." },
+        { en: "Extra staff and better backup systems can help during holiday travel.", ko: "연휴 이동 기간에는 추가 인력과 더 나은 예비 시스템이 도움이 됩니다." },
+        { en: "Passengers should have a backup plan in case of cancellations.", ko: "승객들은 결항에 대비한 플랜 B를 준비해야 합니다." }
+      ]
+    },
+    {
+      q: "의회가 AI 칩 수출 규제 법안을 통과시켰지만 트럼프 대통령은 무역전쟁과 증시 하락을 우려하며 서명을 망설이고 있습니다. 대통령이 거부권을 써야 할까요?",
+      qEn: "Congress passed a bill to curb AI chip exports, but President Trump is worried about a trade war and the stock market. Should he veto the bill?",
+      lines: [
+        { en: "I think the president should sign it because chip smuggling is a security issue.", ko: "반도체 밀수가 안보 문제이므로 대통령이 서명해야 한다고 생각합니다." },
+        { en: "The bill should protect farmers and markets from a trade war.", ko: "법안은 농민과 시장을 무역전쟁으로부터 지켜야 합니다." },
+        { en: "Congress has enough votes to override a veto, so both sides should talk first.", ko: "의회가 거부권을 뒤집을 표를 갖고 있으니 양측이 먼저 대화해야 합니다." }
+      ]
+    },
+    {
+      q: "탈레반에 4년 넘게 억류된 미국인 마흐무드 하비비의 사망이 유전자 검사로 확인됐습니다. 해외에서 억류된 자국민의 유해를 돌려받으려면 무엇이 필요할까요?",
+      qEn: "The death of Mahmoud Habibi, detained by the Taliban for more than four years, was confirmed by DNA. What is needed to bring home the remains of citizens held abroad?",
+      lines: [
+        { en: "Diplomatic pressure from the United States is very important in cases like this.", ko: "이런 경우에는 미국의 외교적 압박이 매우 중요합니다." },
+        { en: "The family deserves to bury him according to their tradition.", ko: "유족은 그들의 전통에 따라 안장할 권리가 있습니다." },
+        { en: "DNA tests can bring families an answer after years of waiting.", ko: "DNA 검사는 오랜 기다림 끝에 유족에게 답을 줄 수 있습니다." }
+      ]
+    },
+    {
+      q: "남아프리카공화국에서 불법 광부 용의자 9명이 경찰과의 총격전에서 숨졌습니다. 버려진 광산의 불법 채굴 문제를 어떻게 풀 수 있을까요?",
+      qEn: "Nine suspected illegal miners were killed in a shootout with police in South Africa. How can the problem of illegal mining in abandoned mines be solved?",
+      lines: [
+        { en: "Police should investigate whether the shooting was fair and lawful.", ko: "경찰은 총격이 정당하고 적법했는지 조사해야 합니다." },
+        { en: "The government needs to find jobs and safer ways for informal miners to work.", ko: "정부는 비공식 광부들에게 일자리와 더 안전한 일자리를 찾아 줘야 합니다." },
+        { en: "Abandoned mines should be sealed or monitored to stop illegal mining.", ko: "불법 채굴을 막으려면 버려진 광산을 봉하거나 감시해야 합니다." }
+      ]
+    },
+    {
+      q: "NASA의 보이저 1호가 45년 전 문서를 꺼내 고친 덕에 다시 과학 데이터를 보내고 있습니다. 오래된 기술을 다시 꺼내 쓰는 일을 어떻게 보시나요?",
+      qEn: "NASA's Voyager 1 is sending science data again after engineers used records from 45 years ago. What do you think about reusing old technology and old records?",
+      lines: [
+        { en: "Old records can be a treasure when new systems do not tell us enough.", ko: "새 시스템이 충분한 답을 주지 못할 때 오래된 기록은 보물이 될 수 있습니다." },
+        { en: "Engineers who read old documents with care can save a lot of time.", ko: "오래된 문서를 꼼꼼히 읽는 엔지니어는 많은 시간을 아낄 수 있습니다." },
+        { en: "Voyager 1 shows that careful repair can keep something alive for decades.", ko: "보이저 1호는 신중한 수리가 한 가지를 수십 년 살려 둘 수 있음을 보여 줍니다." }
+      ]
+    }
   ]
 };
+
