@@ -1933,6 +1933,52 @@ window.CNN5_SPEAK = {
         { en: "Voyager 1 shows that careful repair can keep something alive for decades.", ko: "보이저 1호는 신중한 수리가 한 가지를 수십 년 살려 둘 수 있음을 보여 줍니다." }
       ]
     }
+  ]  ,
+  "2026-12-25-1": [
+    {
+      q: "연말 특집에서 두 진행자는 2026년 '분위기 파악을 가장 못 한 상'을 젠슨 황에게 줬습니다. 올해 '세상 물정 모르는 순간'을 하나 꼽는다면 어떤 것이었나요?",
+      qEn: "The hosts gave their 'least likely to read the room' award for 2026 to Jensen Huang. What moment in 2026 would you nominate as the most out of touch?",
+      lines: [
+        { en: "My pick for the most out-of-touch moment is when one of those clips went viral for the wrong reason.", ko: "제가 고른 '세상 물정 모름'은 밈이 엉뚱한 이유로 퍼진 순간입니다." },
+        { en: "Being out of touch is easy to spot, but hard to admit in ourselves.", ko: "세상 물정 모르는 것은 남이야 보이지만 우리 자신은 인정하기 어렵죠." },
+        { en: "Jensen Huang won because his story had money, memes, and politics all at once.", ko: "젠슨 황이 뽑힌 건 돈, 밈, 정치가 한꺼번에 얽혔기 때문입니다." }
+      ]
+    },
+    {
+      q: "'미어 이즈 모어 상'은 한 해에 가장 많은 걸 해낸 사람에게 돌아갔습니다. 올해 당신이 '더 할 줄 아는 사람'으로 추천하고 싶은 사람은 누구인가요?",
+      qEn: "The More Is More Award went to someone who did the most in 2026. Who would you nominate for doing the most this year?",
+      lines: [
+        { en: "I would give the award to my friend, who worked full time and finished school this year.", ko: "저는 올해 풀타임으로 일하면서 학교도 마친 친구에게 상을 주고 싶습니다." },
+        { en: "Doing the most is not about quantity; it is about refusing to leave anything undone.", ko: "가장 많은 걸 해내는 건 양이 아니라 아무것도 남겨 두지 않겠다는 태도입니다." },
+        { en: "I think she has more to give, and I can't wait to see what comes next.", ko: "그에게는 아직 보여 줄 게 더 있고, 다음이 기대됩니다." }
+      ]
+    },
+    {
+      q: "두 진행자는 첫 회칙을 AI로 쓴 교황에게 '뜻밖의 정치 감각 상'을 줬습니다. 종교나 권위를 가진 사람이 정치적 메시지를 내는 것, 어떻게 보시나요?",
+      qEn: "The hosts gave their 'surprisingly politically savvy' award to the Pope, who wrote his first encyclical about AI. Should religious leaders speak out on political issues?",
+      lines: [
+        { en: "A religious leader is allowed to speak on public issues when faith and people's lives are at stake.", ko: "믿음과 사람들의 삶이 걸린 문제라면 종교 지도자도 공적 발언을 할 수 있습니다." },
+        { en: "People trust a religious leader more when the message is moral, not political.", ko: "메시지가 정치가 아니라 도덕적일 때 사람들은 더 신뢰합니다." },
+        { en: "It might be an issue, because his views do not match everyone who follows him.", ko: "가르침을 따르는 사람들의 생각이 저마다 달라 문제가 될 수도 있습니다." }
+      ]
+    },
+    {
+      q: "메타의 AI 에이전트가 인스타그램 DM에 불쑥 말을 걸어 사람들은 '새 클리피'라고 불렀습니다. AI 도우미가 먼저 말을 거는 것, 편리한가요, 성가신가요?",
+      qEn: "Meta's AI agent keeps popping up in Instagram DMs, and the hosts called it the new Clippy. Is an assistant that speaks first convenient or annoying?",
+      lines: [
+        { en: "It is annoying when an AI keeps interrupting what I am trying to do.", ko: "제가 하려던 일을 AI가 자꾸 방해하면 짜증이 납니다." },
+        { en: "I do not need help, so I would rather it wait until I ask.", ko: "도움이 필요 없으니 제가 물을 때까지 기다렸으면 합니다." },
+        { en: "If it can make a reservation, it is convenient, as long as I can turn it off.", ko: "예약까지 해 준다면 끌 수 있다는 조건하에는 편리합니다." }
+      ]
+    },
+    {
+      q: "'테이크 오어 티'에서 두 사람은 AI로 결혼 서약을 쓰는 것과 '프렌즈기빙' 파투를 두고 의견을 맞췄습니다. 2026년에서 지우고 싶은 유행 하나, 또는 AI로 결혼 서약을 써도 되는지 말해 보세요.",
+      qEn: "In Take or Tea, the hosts rejected AI-written wedding vows and debated bailing on Friendsgiving. What trend from 2026 would you erase, and should people ask AI to write their vows?",
+      lines: [
+        { en: "I would erase the trend of putting someone's eyes and mouth on a random object.", ko: "저는 아무 물체에나 눈과 입을 합성하는 유행을 지우고 싶습니다." },
+        { en: "You have one job at your wedding, so write your vows yourself.", ko: "결혼식에서 할 일은 하나뿐이니 서약서는 직접 쓰세요." },
+        { en: "Bailing on friends on Thanksgiving seems mean, but ordering a lobster salad is fine.", ko: "추수감사절에 친구들 약속을 파투하는 건 매정하지만 랍스터 샐러드 주문은 괜찮습니다." }
+      ]
+    }
   ]
 };
-
