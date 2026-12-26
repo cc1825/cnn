@@ -1980,5 +1980,52 @@ window.CNN5_SPEAK = {
         { en: "Bailing on friends on Thanksgiving seems mean, but ordering a lobster salad is fine.", ko: "추수감사절에 친구들 약속을 파투하는 건 매정하지만 랍스터 샐러드 주문은 괜찮습니다." }
       ]
     }
+  ],
+  "2026-12-26-1": [
+    {
+      q: "알래스카 오지 마을에 하늘에서 칠면조와 선물을 떨어뜨리는 파일럿이 있습니다. 가장 가까운 가게가 200마일 떨어진 곳에서 산다면, 어떤 점이 가장 힘들까요?",
+      qEn: "A pilot airdrops turkeys and gifts to remote Alaska families. If the closest grocery store were 200 miles away, what would be the hardest part of daily life?",
+      lines: [
+        { en: "The hardest part would be not being able to get fresh food or medicine quickly.", ko: "가장 힘든 건 신선한 음식이나 약을 빨리 구하지 못한다는 점일 겁니다." },
+        { en: "You would have to plan your whole winter before the rivers freeze.", ko: "강이 얼기 전에 겨울 전체를 미리 계획해야 하겠죠." },
+        { en: "Living that far out would make every neighbor feel like family.", ko: "그렇게 멀리 떨어져 살면 이웃 하나하나가 가족처럼 느껴질 겁니다." }
+      ]
+    },
+    {
+      q: "에스더는 어린 시절 이웃이 하늘에서 떨어뜨려 준 칠면조를 기억하고 같은 일을 되살렸습니다. 어릴 때 받은 친절이 오래 기억에 남는 이유는 무엇이라고 생각하나요?",
+      qEn: "Esther revived a tradition from her childhood, when a neighbor airdropped turkeys for her family. Why do you think acts of kindness from childhood stay with us?",
+      lines: [
+        { en: "A small kindness can matter more when you are young and far from everything.", ko: "어리고 모든 것에서 멀리 떨어져 있을 때 작은 친절이 더 크게 다가옵니다." },
+        { en: "I can still remember the people who helped my family when I was a child.", ko: "저는 어릴 때 우리 가족을 도와준 사람들을 아직도 기억합니다." },
+        { en: "Kindness stays because it shows you that someone is thinking about you.", ko: "누군가 나를 생각하고 있다는 걸 보여 주기 때문에 친절은 오래 남습니다." }
+      ]
+    },
+    {
+      q: "에스더는 칠면조가 떨어지는 걸 보려고 밖에 나오는 가족을 확인한 뒤에만 던진다고 합니다. 이런 '마음이 통하는' 순간이 배달을 더 뜻깊게 만들까요?",
+      qEn: "Esther says she only drops a turkey after she sees a family come out of the cabin. Does that kind of connection make a delivery more meaningful?",
+      lines: [
+        { en: "It is not just about food; it is about being seen and remembered.", ko: "그건 음식만의 문제가 아니라 누군가가 나를 보고 기억해 준다는 뜻입니다." },
+        { en: "Seeing the family come out turns a delivery into a shared moment.", ko: "가족이 나오는 걸 보는 순간 배달은 함께 나누는 시간이 됩니다." },
+        { en: "That connection makes the gift feel personal, not like a drop from a stranger.", ko: "그 연결 덕분에 선물이 낯선 사람이 던진 것이 아니라 내 일처럼 느껴집니다." }
+      ]
+    },
+    {
+      q: "에스더 팀은 처음으로 크리스마스에 장난감과 장화를 하늘에서 떨어뜨렸습니다. 지난봄 화재로 겨울 장비를 모두 잃은 가족에게 꼭 필요한 것을 선물하는 일은 어떤 의미가 있을까요?",
+      qEn: "Esther's team made their first Christmas toy drop, bringing toys and new winter boots to a family who lost their winter gear in a fire. What does it mean to give people exactly what they need?",
+      lines: [
+        { en: "A practical gift can feel like someone really understands your situation.", ko: "실용적인 선물은 누군가 내 처지를 정말 이해한다는 느낌을 줍니다." },
+        { en: "It gives the family a fresh start when they had lost almost everything.", ko: "거의 모든 것을 잃은 가족에게 새 출발을 열어 줍니다." },
+        { en: "The best gifts are not the most expensive ones, but the ones you truly need.", ko: "가장 좋은 선물은 가장 비싼 것이 아니라 정말 필요한 것입니다." }
+      ]
+    },
+    {
+      q: "에스더는 '사람들이 고맙다고 말해 줄 때가 가장 보람 있다'고 합니다. 돈을 벌지 못하는 자원봉사를 계속하게 만드는 힘은 무엇이라고 생각하나요?",
+      qEn: "Esther says the most rewarding part is the response she gets from grateful families. What keeps people doing volunteer work that does not pay?",
+      lines: [
+        { en: "For many volunteers, making a real difference in someone's life is its own reward.", ko: "많은 자원봉사자에게 누군가의 삶을 실제로 바꾸는 일 자체가 보상입니다." },
+        { en: "Kindness to strangers is humbling and makes you very thankful.", ko: "낯선 이에게 베푸는 친절은 사람을 겸허하게 하고 감사하게 만듭니다." },
+        { en: "The thank-you from a family can keep you going for a whole year.", ko: "한 가족의 감사 인사가 일 년 내내 힘을 줍니다." }
+      ]
+    }
   ]
 };
