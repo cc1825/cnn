@@ -2028,4 +2028,52 @@ window.CNN5_SPEAK = {
       ]
     }
   ]
+
+  ,"2026-12-27-1": [
+    {
+      q: "맥도날드는 인도에서 소고기 대신 마하라자 맥을, 필리핀 졸리비는 단 스파게티를 팝니다. 세계적인 체인이 한국 메뉴로 내놓았으면 하는 우리 음식 한 가지는 무엇인가요?",
+      qEn: "Fast-food chains adapt menus to local tastes, like the Maharaja Mac in India or sweet spaghetti in the Philippines. What Korean dish would you like a global chain to put on its menu?",
+      lines: [
+        { en: "I would love to see a global chain sell tteokbokki in a cup.", ko: "저는 세계적인 체인이 컵 떡볶이를 팔았으면 좋겠습니다." },
+        { en: "A bulgogi burger is already popular, but I would add kimchi fried rice.", ko: "불고기 버거는 이미 인기가 많지만, 저는 김치볶음밥을 더하고 싶습니다." },
+        { en: "Localizing the menu shows respect for the local food and culture.", ko: "메뉴를 현지화하는 것은 현지 음식과 문화에 대한 존중을 보여 줍니다." }
+      ]
+    },
+    {
+      q: "두리안은 호텔과 비행기에서도 반입을 막을 만큼 냄새가 지독하지만 사람들은 사랑합니다. 냄새는 강하지만 맛있었던 음식이 있나요?",
+      qEn: "Durian smells so strong that hotels ban it, yet people love it. Have you ever tried a food that smelled strange but tasted great?",
+      lines: [
+        { en: "Durian chips are a good first step for beginners.", ko: "두리안 칩은 초보자에게 좋은 첫걸음입니다." },
+        { en: "I was scared at first, but the taste kicked in after the first bite.", ko: "처음엔 무서웠지만, 첫입을 먹고 나니 맛이 훅 올라왔습니다." },
+        { en: "Some foods prove that you should not judge by the smell.", ko: "어떤 음식은 냄새만으로 판단하면 안 된다는 걸 보여 줍니다." }
+      ]
+    },
+    {
+      q: "치폴레는 한국에서 자기 메뉴를 한국식으로 바꾸지 않고 '미국 메뉴를 거침없이' 내세우겠다고 합니다. 이건 자신감일까요, 실수일까요?",
+      qEn: "Chipotle says it will keep its American menu in Korea instead of Koreanizing it. Is that confidence or a mistake?",
+      lines: [
+        { en: "I think it is a mistake, because Koreans expect local flavors.", ko: "한국인들은 현지 맛을 기대하기 때문에 실수라고 생각합니다." },
+        { en: "They are sticking to their guns, and that confidence might work.", ko: "그들은 소신을 지키고 있고, 그 자신감이 통할 수도 있습니다." },
+        { en: "The line was down the block, but Chipotle is twice as expensive as a Korean lunch.", ko: "줄이 블록을 넘어섰지만, 치폴레는 한국 점심의 두 배나 비쌉니다." }
+      ]
+    },
+    {
+      q: "일하는 한국인 중 패스트푸드를 정기적으로 먹는 사람은 10%뿐인데도, 서울에는 외국 패스트푸드 체인이 쏟아져 들어옵니다. 어떻게 설명할 수 있을까요?",
+      qEn: "Only 10% of working Koreans eat fast food regularly, yet foreign chains keep opening in Seoul. How can you explain that?",
+      lines: [
+        { en: "People want to try something new and talk about it online.", ko: "사람들은 새로운 것을 먹어 보고 온라인에서 이야기하고 싶어 합니다." },
+        { en: "Urbanization and a rising middle class drive the demand for fast food.", ko: "도시화와 중산층의 성장이 패스트푸드 수요를 이끕니다." },
+        { en: "It might just be a fad, and some brands will have to adjust.", ko: "그저 한때 유행일 수 있고, 어떤 브랜드는 적응해야 할 겁니다." }
+      ]
+    },
+    {
+      q: "패스트푸드는 맛있지만 아시아 전역에서 비만과 아동 비만이 빠르게 늘고 있습니다. 맛있게 즐기면서 건강을 지키려면 어떻게 해야 할까요?",
+      qEn: "Fast food is delicious, but obesity and childhood obesity are rising across Asia. How can we enjoy fast food and stay healthy?",
+      lines: [
+        { en: "Fast food is fine once in a while, but we should not eat it on a regular basis.", ko: "패스트푸드는 가끔 먹으면 괜찮지만 정기적으로 먹으면 안 됩니다." },
+        { en: "Delicious food should come with a caution label.", ko: "맛있는 음식에는 경고 문구가 따라야 합니다." },
+        { en: "We should be careful not to get used to the fast-food culture too early.", ko: "패스트푸드 문화에 너무 일찍 익숙해지지 않도록 조심해야 합니다." }
+      ]
+    }
+  ]
 };
