@@ -2076,4 +2076,99 @@ window.CNN5_SPEAK = {
       ]
     }
   ]
+,
+  "2026-12-28-1": [
+    {
+      q: "미국이 쿠바의 군사 시설과 해군 조선소를 '정밀 타격'으로 파괴했다고 트럼프 대통령이 발표했습니다. 이런 군사 타격이 쿠바 정권을 압박하는 데 효과가 있을까요?",
+      qEn: "The U.S. launched a precision strike on military sites in Cuba. Do you think military strikes are an effective way to pressure the Cuban government?",
+      lines: [
+        { en: "I don't think airstrikes will make the Cuban government give up power.", ko: "저는 공습이 쿠바 정부가 권력을 포기하게 만들 거라고 생각하지 않습니다." },
+        { en: "The attack might only make the tension between the two countries worse.", ko: "이번 공격은 두 나라 사이의 긴장을 더 악화시킬 뿐일 수 있습니다." },
+        { en: "Pressure works better when it comes with diplomacy.", ko: "압박은 외교와 함께할 때 더 효과가 있습니다." }
+      ]
+    },
+    {
+      q: "CNN은 대통령의 주장을 독자적으로 확인하지 못했다고 밝혔습니다. 전쟁이나 군사 작전에 관한 주장을 들을 때 무엇을 먼저 확인해야 할까요?",
+      qEn: "CNN said it could not independently verify the president's claims. What should you check first when you hear claims about a war or a military operation?",
+      lines: [
+        { en: "I always check whether more than one source reports the same thing.", ko: "저는 항상 여러 출처가 같은 내용을 보도하는지 확인합니다." },
+        { en: "We should wait for evidence before we believe a claim completely.", ko: "주장을 완전히 믿기 전에 증거를 기다려야 합니다." },
+        { en: "Social media posts are not enough to prove something.", ko: "소셜미디어 게시물만으로는 무언가를 증명하기에 부족합니다." }
+      ]
+    },
+    {
+      q: "대형 노이스터가 연휴 이동을 위협하고 있습니다. 여행을 앞두고 갑자기 날씨가 나빠지면 어떻게 대비하시나요?",
+      qEn: "A major nor'easter is threatening holiday travel. How do you prepare when bad weather suddenly changes your travel plans?",
+      lines: [
+        { en: "I check flight updates and keep a plan B in mind.", ko: "저는 항공편 소식을 확인하고 플랜 B를 생각해 둡니다." },
+        { en: "It is safer to delay a trip than to drive through a storm.", ko: "폭풍 속을 뚫고 운전하는 것보다 여행을 미루는 게 안전합니다." },
+        { en: "I pack extra food and a charger in case of power outages.", ko: "정전에 대비해 먹을 것과 충전기를 더 챙깁니다." }
+      ]
+    },
+    {
+      q: "트럼프는 첨단 AI 칩의 대중 수출을 막는 법안에 서명하지 않고 거부권도 쓰지 않았습니다. 첨단 기술 수출을 규제하는 것이 옳다고 보시나요?",
+      qEn: "Trump refused to sign a bill restricting advanced AI chip exports to China, but he also did not veto it. Do you think countries should restrict exports of advanced technology?",
+      lines: [
+        { en: "I think export controls are necessary for national security.", ko: "저는 국가 안보를 위해 수출 통제가 필요하다고 생각합니다." },
+        { en: "Restrictions can also hurt farmers and start a trade war.", ko: "규제는 농민에게 피해를 주고 무역전쟁을 시작할 수도 있습니다." },
+        { en: "Countries need to talk and find a balance.", ko: "각국은 대화하고 균형점을 찾아야 합니다." }
+      ]
+    },
+    {
+      q: "우주비행사들이 국제우주정거장의 공조 장치를 고치려고 6시간 넘는 우주유영을 했습니다. 우주에서 작업하는 일의 가장 큰 어려움은 무엇이라고 생각하시나요?",
+      qEn: "Astronauts spent more than six hours on a spacewalk to fix an air conditioning unit on the International Space Station. What do you think is the hardest part of working in space?",
+      lines: [
+        { en: "Working in space looks exciting but very dangerous.", ko: "우주에서 일하는 것은 흥미로워 보이지만 매우 위험합니다." },
+        { en: "Astronauts must stay calm when something goes wrong far from Earth.", ko: "우주비행사들은 지구에서 멀리 떨어진 곳에서 문제가 생겨도 침착해야 합니다." },
+        { en: "I respect them for risking their lives for science.", ko: "저는 과학을 위해 목숨을 거는 그들을 존경합니다." }
+      ]
+    }
+  ],
+  "2026-12-28-2": [
+    {
+      q: "미국이 쿠바를 공습한 뒤 쿠바는 미국과 외교 관계를 끊겠다고 발표했습니다. 두 나라의 관계가 이렇게 악화된 뒤 다시 대화를 시작할 수 있을까요?",
+      qEn: "After the U.S. struck Cuba, Cuba announced it is breaking diplomatic ties with the U.S. Do you think the two countries can start talking again after such a breakdown?",
+      lines: [
+        { en: "It will be very hard to talk again while tensions are so high.", ko: "긴장이 이렇게 높은 동안에는 다시 대화하기 매우 어려울 겁니다." },
+        { en: "Diplomatic ties are easier to break than to rebuild.", ko: "외교 관계는 끊는 것이 다시 쌓는 것보다 쉽습니다." },
+        { en: "Both sides need a reason to come back to the table.", ko: "양쪽 모두 협상 테이블로 돌아올 이유가 필요합니다." }
+      ]
+    },
+    {
+      q: "아바나 특파원은 쿠바 군의 장비가 오래됐다며, 권력을 유지하려는 정부가 선제 공격을 할 가능성은 낮다고 봤습니다. 그 설명이 설득력 있나요?",
+      qEn: "CNN's Havana bureau chief says Cuba's military equipment is old and that a government wanting to stay in power is unlikely to attack first. Do you find his explanation convincing?",
+      lines: [
+        { en: "It makes sense that a government wants to stay in power.", ko: "정부가 권력을 유지하고 싶어 한다는 건 이해가 됩니다." },
+        { en: "The idea that Cuba would attack the U.S. first is hard to swallow.", ko: "쿠바가 미국을 먼저 공격하리라는 생각은 믿기 어렵습니다." },
+        { en: "Still, a small miscalculation could lead to a bigger danger.", ko: "그래도 작은 오판이 더 큰 위험으로 이어질 수 있습니다." }
+      ]
+    },
+    {
+      q: "'폭탄 사이클론'이 북동부를 강타해 1,400편 넘는 항공편이 지연됐습니다. 이름이 위협적인 이런 폭풍에 대비하려면 무엇이 필요할까요?",
+      qEn: "A bomb cyclone is battering the Northeast and more than 1,400 flights have been delayed. What do people need to deal with a storm with such a dramatic name?",
+      lines: [
+        { en: "People should follow weather alerts and avoid traveling today.", ko: "사람들은 기상 경보를 따르고 오늘 이동을 피해야 합니다." },
+        { en: "Power outages are likely when winds are this strong.", ko: "바람이 이렇게 강하면 정전이 나기 쉽습니다." },
+        { en: "I would prepare water, food, and a flashlight in advance.", ko: "물과 음식, 손전등을 미리 준비해 두겠습니다." }
+      ]
+    },
+    {
+      q: "캔자스시티 상공에서 승인 없이 고도를 낮춘 민간 제트기 때문에 델타 항공편에 공중 충돌 경보가 울렸습니다. 항공 안전 기술은 어디까지 믿을 수 있을까요?",
+      qEn: "A Delta flight got a mid-air collision alert near Kansas City when a private jet descended without approval. How much should we trust technology like TCAS to keep planes safe?",
+      lines: [
+        { en: "TCAS is useful because it warns pilots before a collision happens.", ko: "TCAS는 충돌 전에 조종사에게 알려 주기 때문에 유용합니다." },
+        { en: "Technology helps, but pilots still have to respond quickly.", ko: "기술은 도움이 되지만, 조종사의 빠른 대응이 여전히 필요합니다." },
+        { en: "Private jets should follow the same rules as commercial flights.", ko: "개인용 제트기도 상업 항공편과 같은 규칙을 따라야 합니다." }
+      ]
+    },
+    {
+      q: "싱가포르 검찰이 엔비디아 칩 밀수 의혹으로 메가스피드를 형사 기소했습니다. 첨단 칩을 둘러싼 밀수를 막으려면 어떻게 해야 할까요?",
+      qEn: "Singapore prosecutors filed criminal charges against Megaspeed over an alleged Nvidia chip smuggling scandal. What would you do to stop chip smuggling?",
+      lines: [
+        { en: "Companies should face criminal charges when they break export rules.", ko: "기업은 수출 규정을 어기면 형사 책임을 져야 합니다." },
+        { en: "Tracking tools can help, but the servers are easy to move across borders.", ko: "추적 수단도 도움이 되지만, 서버는 국경을 넘기 쉽습니다." },
+        { en: "Countries should share information to stop smuggling together.", ko: "각국은 밀수를 막기 위해 정보를 함께 공유해야 합니다." }
+      ]
+    }
+  ]
 };
