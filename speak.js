@@ -2171,4 +2171,99 @@ window.CNN5_SPEAK = {
       ]
     }
   ]
+,
+  "2026-12-29-1": [
+    {
+      q: "트럼프 대통령은 쿠바의 군사 시설을 타격한 결정을 옹호했고, 유엔 안전보장이사회는 오늘 쿠바 상황을 논의합니다. 미국의 이번 타격에 대해 어떻게 생각하시나요?",
+      qEn: "President Trump defended the strike on a military facility in Cuba, and the UN Security Council is meeting on Cuba today. What do you think about the U.S. strike?",
+      lines: [
+        { en: "I worry that military action will make the situation worse, not better.", ko: "저는 군사행동이 상황을 나아지게 하기보다 더 나쁘게 만들까 걱정됩니다." },
+        { en: "President Trump said Cuba posed a direct threat, but there were no signs of an imminent attack.", ko: "트럼프 대통령은 쿠바가 직접적 위협이었다고 했지만 임박한 공격의 징후는 없었습니다." },
+        { en: "The UN Secretary General called the strikes a violation of international law.", ko: "유엔 사무총장은 이번 타격을 국제법 위반이라고 불렀습니다." }
+      ]
+    },
+    {
+      q: "CNN 취재 결과 식스플래그가 X2 롤러코스터와 관련된 심각한 부상을 캘리포니아 규제 당국에 신고하지 않은 것으로 드러났습니다. 놀이공원은 이런 부상을 반드시 신고해야 할까요?",
+      qEn: "A CNN investigation found that Six Flags failed to report severe injuries linked to its X2 roller coaster to California regulators. Should amusement parks be required to report these injuries?",
+      lines: [
+        { en: "Yes, parks must report every serious injury so that regulators can act quickly.", ko: "네, 규제 당국이 빨리 대응할 수 있도록 공원은 모든 중상을 신고해야 합니다." },
+        { en: "If a family had known the dangers of that ride, they could have prevented her suffering.", ko: "가족이 그 놀이기구의 위험을 알았더라면 그녀의 고통을 막을 수 있었을 것입니다." },
+        { en: "The fact that Six Flags only reported a headache after the rider sued is shocking.", ko: "식스플래그가 탑승객이 소송을 낸 뒤에야 두통만 보고했다는 사실은 충격적입니다." }
+      ]
+    },
+    {
+      q: "엘니뇨의 영향을 받은 폭풍이 캘리포니아를 강타하며 두 자릿수 인치의 비와 산간 폭설이 예고됐습니다. 이상 기후가 잦아진 시대에 어떻게 대비해야 할까요?",
+      qEn: "El Nino-fueled storms are hitting California, with double-digit rainfall and mountain snow in the forecast. How should we prepare for more frequent extreme weather?",
+      lines: [
+        { en: "We should follow the forecasts closely and avoid travel during the worst storms.", ko: "예보를 잘 살피고 가장 심한 폭풍이 올 때는 이동을 피해야 합니다." },
+        { en: "Local governments need to prepare for flash flooding and power outages.", ko: "지방 정부는 돌발 홍수와 정전에 대비해야 합니다." },
+        { en: "I keep an emergency kit at home with water, food, and a flashlight.", ko: "저는 집에 물과 음식, 손전등을 담은 비상 키트를 준비해 둡니다." }
+      ]
+    },
+    {
+      q: "엘리자베스 홈스가 사기 유죄 판결을 뒤집으려는 가운데, 오랫동안 그녀를 대리해 온 변호인들이 해임을 요청했습니다. 이 소식을 어떻게 보시나요?",
+      qEn: "Elizabeth Holmes is trying to overturn her fraud conviction, but her longtime lawyers are set to drop her as a client. How do you see this news?",
+      lines: [
+        { en: "It looks like her fight to overturn the conviction is getting even harder.", ko: "그녀의 유죄 판결 뒤집기 싸움이 더 어려워지는 것 같습니다." },
+        { en: "She claims the government hid evidence from her defense team.", ko: "그녀는 정부가 변호인단에 증거를 숨겼다고 주장합니다." },
+        { en: "Whatever happens, she is still serving a nine-year prison sentence.", ko: "어떤 일이 있어도 그녀는 여전히 9년형을 복역 중입니다." }
+      ]
+    },
+    {
+      q: "애틀랜타 동물원이 실시간 판다 카메라를 공개해 어디서든 판다를 볼 수 있게 됐습니다. 이런 동물원의 온라인 공개가 어떤 점에서 가치가 있다고 생각하시나요?",
+      qEn: "Zoo Atlanta launched a live panda cam, so panda fans can watch the pandas from anywhere. What value do you see in zoos sharing animals online?",
+      lines: [
+        { en: "It gives people a chance to see rare animals without traveling far.", ko: "멀리 가지 않고도 희귀한 동물을 볼 기회를 줍니다." },
+        { en: "I love that the live panda cam shows how much time pandas spend sleeping and eating bamboo.", ko: "실시간 판다 카메라가 판다가 얼마나 많이 자고 대나무를 먹는지 보여 주는 게 좋습니다." },
+        { en: "It can also teach children why protecting giant pandas matters.", ko: "대왕판다를 보호해야 하는 이유를 아이들에게 가르칠 수도 있습니다." }
+      ]
+    }
+  ],
+  "2026-12-29-2": [
+    {
+      q: "유엔 안전보장이사회가 미국의 쿠바 공습 뒤 긴급 회의를 열었고, 아바나 특파원은 쿠바인들의 의견이 갈린다고 전했습니다. 특파원의 현장 설명 중 가장 인상적인 부분은 무엇인가요?",
+      qEn: "The UN Security Council held an emergency meeting after the U.S. strikes on Cuba, and CNN's Havana bureau chief said opinions among Cubans are divided. What stood out most in his report?",
+      lines: [
+        { en: "It was striking that many Cubans still support their government out of pride and patriotism.", ko: "많은 쿠바인이 자부심과 애국심으로 정부를 지지한다는 점이 인상적이었습니다." },
+        { en: "People shouted at American diplomats in front of the U.S. Embassy, and he said it felt like cries from a different era.", ko: "미국 대사관 앞에서 사람들이 미국 외교관들에게 소리를 질렀고, 그는 다른 시대의 외침 같았다고 했습니다." },
+        { en: "He also explained that most days people have no power or water and food has become prohibitively expensive.", ko: "그는 또 대부분의 날 전기도 물도 없고 음식이 감당 못 하게 비싸졌다고 설명했습니다." }
+      ]
+    },
+    {
+      q: "워싱턴포스트 설문에서 미국 응답자의 58%가 쿠바 군사기지 공습에 반대했습니다. 여론이 이렇게 반대 쪽으로 기울었는데도 군사행동을 결정하는 것을 어떻게 생각하시나요?",
+      qEn: "A Washington Post poll found that 58 percent of American respondents oppose the airstrikes on the military base in Cuba. What do you think when leaders take military action despite public opposition?",
+      lines: [
+        { en: "I think leaders should listen carefully when most people oppose military action.", ko: "대부분의 사람이 군사행동에 반대할 때 지도자는 신중하게 들어야 한다고 생각합니다." },
+        { en: "Only 27 percent were in support and 15 percent were unsure.", ko: "27%만 찬성했고 15%는 잘 모르겠다고 했습니다." },
+        { en: "Public opinion matters, but leaders still need to explain their reasons clearly.", ko: "여론도 중요하지만 지도자는 자기 이유를 분명히 설명해야 합니다." }
+      ]
+    },
+    {
+      q: "엘니뇨의 영향으로 '대기 강'이 캘리포니아를 겨냥하면서 평년 겨울 한 철치 비가 쏟아질 수 있습니다. 이런 폭우에 대비하려면 무엇이 가장 중요할까요?",
+      qEn: "El Nino is driving a series of atmospheric rivers toward California, and some places could see a winter's worth of rain. What matters most in preparing for this kind of heavy rain?",
+      lines: [
+        { en: "Flash flooding is the biggest risk, so people should avoid low-lying areas.", ko: "돌발 홍수가 가장 큰 위험이니 낮은 지역을 피해야 합니다." },
+        { en: "The ground gets saturated quickly, so the water has nowhere to go.", ko: "땅이 금방 물을 머금어 물이 갈 곳이 없어집니다." },
+        { en: "I would keep an eye on forecasts and strong winds along the coast.", ko: "예보와 해안의 강한 바람을 계속 살펴보겠습니다." }
+      ]
+    },
+    {
+      q: "푸틴은 핀란드 영공에 들어간 러시아 순항미사일이 항로를 벗어난 실수라고 주장했지만, 유럽 외교관들은 경고였을 수 있다고 의심합니다. 어느 쪽 설명이 더 믿을 만한가요?",
+      qEn: "Putin said the Russian cruise missile that entered Finland's airspace strayed off course by accident, but European diplomats suspect it was meant as a warning. Which explanation do you find more believable?",
+      lines: [
+        { en: "Putin called it an unintentional technical malfunction and said Russia would investigate.", ko: "푸틴은 의도치 않은 기술적 고장이라고 하며 러시아가 조사하겠다고 했습니다." },
+        { en: "Many analysts doubt that a missile could enter NATO airspace by mistake.", ko: "많은 분석가들은 미사일이 실수로 NATO 영공에 들어갈 수 있다고 믿지 않습니다." },
+        { en: "Finland's leader said nothing like this must happen again, and I agree.", ko: "핀란드 지도자는 이런 일이 다시 있어서는 안 된다고 했고, 저도 동의합니다." }
+      ]
+    },
+    {
+      q: "오리건에서 무장하지 않은 26살 여성이 주차장에서 경찰관의 총에 숨졌고, 바디캠 영상은 검찰에 넘겨졌습니다. 경찰의 바디캠 영상이 이런 사건에서 어떤 역할을 해야 한다고 보시나요?",
+      qEn: "In Oregon, an unarmed 26-year-old woman was shot and killed by a police officer in a parking lot, and the body camera footage was given to prosecutors. What role should body camera footage play in cases like this?",
+      lines: [
+        { en: "Body camera footage gives the public a clear view of what really happened.", ko: "바디캠 영상은 실제로 무슨 일이 있었는지 국민에게 분명히 보여 줍니다." },
+        { en: "The officer said he was flagged down and gave two verbal warnings before he fired.", ko: "경찰관은 누군가 자신을 불러 세웠고 구두 경고를 두 번 한 뒤 쐈다고 했습니다." },
+        { en: "Investigators found no weapon on her or among her belongings, so the footage needs to be reviewed carefully.", ko: "수사관들은 그녀와 소지품에서 무기를 찾지 못했으니 영상을 신중히 검토해야 합니다." }
+      ]
+    }
+  ]
 };
