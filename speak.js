@@ -2266,4 +2266,99 @@ window.CNN5_SPEAK = {
       ]
     }
   ]
+,
+  "2026-12-30-1": [
+    {
+      q: "트럼프 대통령은 쿠바 공격을 옹호하며 먼로주의를 강화하겠다고 했고, 월츠 미국 유엔 대사는 유엔 안보리에서 '커져 가는 군사 위협'을 막으려는 조치라고 주장했습니다. 이 공격을 어떻게 보시나요?",
+      qEn: "President Trump defended the strikes on Cuba and vowed to strengthen the Monroe Doctrine, and U.S. Ambassador Mike Waltz told the UN Security Council the action was meant to counter a growing military threat. What do you think of the strikes?",
+      lines: [
+        { en: "I worry that a military strike can make things worse instead of safer.", ko: "저는 군사 타격이 안전을 높이기보다 상황을 더 나쁘게 만들 수 있다고 걱정합니다." },
+        { en: "Waltz said the president acted to prevent a threat from a capability that we have watched develop.", ko: "월츠는 대통령이 지켜봐 온 능력에서 비롯된 위협을 막으려고 행동했다고 말했습니다." },
+        { en: "It matters whether there was an imminent attack or only a growing threat.", ko: "임박한 공격이 있었는지, 아니면 커져 가는 위협뿐이었는지가 중요합니다." }
+      ]
+    },
+    {
+      q: "쿠바에 발이 묶인 미국인은 공격을 계획하면서 국무부 여행 경보를 2단계로 둔 것이 시민들에게 얄팍하고 무책임하게 느껴졌다고 했습니다. 정부의 여행 경보를 어떻게 읽어야 할까요?",
+      qEn: "An American stranded in Cuba said the State Department's level two travel advisory felt disingenuous and irresponsible when an attack was reportedly being planned. How should we read government travel advisories?",
+      lines: [
+        { en: "Travel advisories should reflect the real risk people might face.", ko: "여행 경보는 사람들이 실제로 맞닥뜨릴 수 있는 위험을 반영해야 합니다." },
+        { en: "It felt a little disingenuous to be told it was only a level two.", ko: "경보가 2단계에 불과하다는 말은 좀 얄팍하게 느껴졌습니다." },
+        { en: "I always check the State Department ratings and risk levels ahead of time.", ko: "저는 늘 국무부의 등급과 위험 수준을 미리 확인합니다." }
+      ]
+    },
+    {
+      q: "캘리포니아가 '대기 강' 폭풍에 대비하는 가운데 로즈볼 경기와 로즈 퍼레이드 일정이 날씨 때문에 '당일 결정'이 될 수 있습니다. 100년 넘게 취소된 적 없는 행사를 날씨 때문에 미뤄야 할까요?",
+      qEn: "California is bracing for atmospheric river storms, and the Rose Bowl and Rose Parade could become a game time decision because of the weather. Should events that have never been canceled in more than 100 years be postponed for weather?",
+      lines: [
+        { en: "Safety should come first, even for a tradition of more than 100 years.", ko: "100년이 넘은 전통이라도 안전이 먼저여야 합니다." },
+        { en: "Organizers said the game will still kick off as scheduled for now.", ko: "주최 측은 현재로서는 경기가 예정대로 시작한다고 했습니다." },
+        { en: "They are facing more intense weather conditions, especially when it comes to wind.", ko: "그들은 특히 바람을 두고 더 거센 기상 조건에 직면해 있습니다." }
+      ]
+    },
+    {
+      q: "민주당은 의회를 장악하면 빅테크 CEO들을 불러 AI 규제를 논의하는 청문회를 열 예정입니다. 앤스로픽, 알파벳, 메타, 오픈AI 같은 회사 대표들이 직접 증언해야 할까요?",
+      qEn: "Democrats will hold a hearing with top tech CEOs on AI regulation once they take control of Congress. Should leaders of companies like Anthropic, Alphabet, Meta, and OpenAI testify in person?",
+      lines: [
+        { en: "Yes, the people building AI should answer questions in public.", ko: "네, AI를 만드는 사람들이 공개적으로 질문에 답해야 합니다." },
+        { en: "They signed an agreement to self-police their companies earlier this year.", ko: "그들은 올해 초 자사 자율 단속 협약에 서명했습니다." },
+        { en: "A hearing in early February is a good chance to ask about AI regulation.", ko: "2월 초 청문회는 AI 규제를 묻는 좋은 기회입니다." }
+      ]
+    },
+    {
+      q: "유나이티드항공 승객이 이륙 직전 충전기 화재로 팔에 심한 화상을 입었고, 조종사는 기내 화재를 알렸습니다. 비행기 안에서 전자기기 충전을 어떻게 해야 할까요?",
+      qEn: "A United Airlines passenger was burned when his charger caught fire right before takeoff, and the pilots called in the cabin fire. How should we handle charging devices on planes?",
+      lines: [
+        { en: "Use only approved chargers and never leave a device charging unattended.", ko: "승인된 충전기만 쓰고 충전 중인 기기를 두고 자리를 뜨지 마세요." },
+        { en: "The pilots said the device was sealed off in a containment bag.", ko: "조종사들은 그 기기를 격리용 봉투에 밀봉해 두었다고 말했습니다." },
+        { en: "If something smokes or catches fire, tell the crew right away.", ko: "무언가 연기가 나거나 불이 붙으면 즉시 승무원에게 알리세요." }
+      ]
+    }
+  ],
+  "2026-12-30-2": [
+    {
+      q: "엘니뇨의 영향을 받은 '대기 강'이 캘리포니아를 흠뻑 적시면서 로즈 퍼레이드가 위태로워졌고, 산불로 생긴 불탄 자국의 토사 유출이 우려됩니다. 이런 폭우에 어떻게 대비해야 할까요?",
+      qEn: "A series of atmospheric rivers fueled by El Nino is drenching California, threatening the Rose Parade and raising concerns about debris flow in burn scars. How should we prepare for this kind of rain?",
+      lines: [
+        { en: "People who live near burn scars should be on high alert for mudslides.", ko: "불탄 자국 근처에 사는 사람들은 산사태에 바짝 경계해야 합니다." },
+        { en: "LA County has pre-positioned equipment and personnel to keep people safe.", ko: "LA 카운티는 주민의 안전을 지키려고 장비와 인력을 미리 배치했습니다." },
+        { en: "Even a little rain can send a spiral into life in Southern California.", ko: "조그만 비에도 남부 캘리포니아의 삶이 흔들릴 수 있습니다." }
+      ]
+    },
+    {
+      q: "교황 레오가 미국과 쿠바에 진실하고 건설적인 대화를 촉구했고, 민주당은 의회를 장악하면 트럼프 대통령의 전쟁 권한을 제한하는 법안을 발의하겠다고 합니다. 대통령의 전쟁 권한은 어떻게 견제해야 할까요?",
+      qEn: "Pope Leo urged the U.S. and Cuba to engage in sincere and constructive dialogue, and Democrats plan to introduce a bill to curb the president's war powers. How should Congress check the president's war powers?",
+      lines: [
+        { en: "Congress should vote before the country goes to war.", ko: "나라가 전쟁에 나서기 전에 의회가 표결해야 합니다." },
+        { en: "Previous attempts to rein in Trump have not gotten anywhere.", ko: "트럼프를 제어하려던 이전 시도들은 성과가 없었습니다." },
+        { en: "Democrats have threatened to withhold certain funding in the new year.", ko: "민주당은 새해에 특정 예산을 묶어 두겠다고 경고했습니다." }
+      ]
+    },
+    {
+      q: "환경보호청(EPA)이 내일 예정이었던 오염 기록 온라인 아카이브 폐쇄를 연기했습니다. 50개 넘는 단체가 반발했고요. 이런 공공 기록은 계속 공개해야 할까요?",
+      qEn: "The EPA postponed tomorrow's scheduled shutdown of its online pollution records archive after pushback from more than 50 organizations. Should archives like this stay publicly accessible?",
+      lines: [
+        { en: "Yes, this archive lets researchers go back decades to see what people were exposed to.", ko: "네, 이 보관소 덕분에 연구자들이 수십 년 전으로 돌아가 사람들이 무엇에 노출됐는지 볼 수 있습니다." },
+        { en: "The consequences of pollution aren't always immediately apparent.", ko: "오염의 결과는 항상 즉시 드러나지는 않습니다." },
+        { en: "It's unclear whether the agency is just postponing the closure or reconsidering it altogether.", ko: "단순히 연기하는 것인지, 폐쇄를 아예 재고하는 것인지는 불분명합니다." }
+      ]
+    },
+    {
+      q: "메타의 AI 총책임자 알렉산더 왕이 창업자 행사에서 한 불쾌한 발언으로 곤경에 빠진 뒤 '멍청하고 틀렸다'며 사과했지만 맥락이 잘렸다고도 했습니다. 기업 임원의 이런 발언을 어떻게 봐야 할까요?",
+      qEn: "Meta's AI chief Alexandr Wang is in hot water over offensive remarks he made at a founders' event, and he apologized but said the reporting was taken out of context. How should we judge remarks like these?",
+      lines: [
+        { en: "Leaders should be careful, even in a small private setting.", ko: "지도자는 작은 비공개 자리에서도 신중해야 합니다." },
+        { en: "He called his own language dumb and wrong.", ko: "그는 자신의 표현이 멍청하고 틀렸다고 했습니다." },
+        { en: "The New York Times says the quotes were not taken out of context.", ko: "뉴욕타임스는 인용이 맥락에서 잘려 나간 게 아니라고 했습니다." }
+      ]
+    },
+    {
+      q: "몽골이 11살짜리 미국 출신 소년을 10번째 보그드로 즉위시켰고, 중국은 달라이 라마 무리의 간섭을 반대하며 반발했습니다. 종교 지도자의 선출을 둘러싼 이 갈등을 어떻게 보시나요?",
+      qEn: "Mongolia enthroned an 11-year-old U.S.-born boy as the 10th Bogd, and China objected to interference from the Dalai Lama clique. What do you think about this clash over choosing a spiritual leader?",
+      lines: [
+        { en: "It's a thorny issue because China and the Dalai Lama have long clashed over it.", ko: "중국과 달라이 라마가 오래 충돌해 온 문제라 첨예합니다." },
+        { en: "China claims authority over spiritual affairs related to Tibetan Buddhism.", ko: "중국은 티베트 불교와 관련된 영적 문제에 대한 권한을 주장합니다." },
+        { en: "No Mongolian government officials attended the ceremony, likely to avoid angering Beijing.", ko: "몽골 정부 관계자는 베이징을 자극하지 않으려는 듯 즉위식에 참석하지 않았습니다." }
+      ]
+    }
+  ]
 };
