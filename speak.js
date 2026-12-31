@@ -2361,4 +2361,52 @@ window.CNN5_SPEAK = {
       ]
     }
   ]
+,
+  "2026-12-31-1": [
+    {
+      q: "아르테미스 2 승무원들이 반세기 만에 처음으로 달 곁을 돌아왔습니다. 사람을 다시 달로 보내는 일에 세금을 써야 할까요?",
+      qEn: "The Artemis II crew went back to the Moon for the first time in more than 50 years. Should taxpayers spend money to send people to the Moon again?",
+      lines: [
+        { en: "Sending people back to the Moon is worth the cost because it pushes science forward.", ko: "사람을 다시 달로 보내는 일은 과학을 앞으로 밀어 주기 때문에 그만한 값어치가 있습니다." },
+        { en: "The mission was also a crucial test for a planned lunar landing in early 2028.", ko: "그 임무는 2028년 초 예정된 달 착륙을 위한 중요한 시험이기도 했습니다." },
+        { en: "I think the money could be better spent on problems here on Earth.", ko: "저는 그 돈을 지구의 문제에 쓰는 편이 더 낫다고 생각합니다." }
+      ]
+    },
+    {
+      q: "미국은 26년 만에 홍역 퇴치 지위를 잃었고, 전문가들은 백신을 맞지 않은 사람들 사이에서 홍역이 얼마나 쉽게 퍼지는지 경고합니다. 백신 접종을 어떻게 늘려야 할까요?",
+      qEn: "The U.S. lost its measles elimination status after 26 years, and experts warn how easily measles spreads among unvaccinated people. How can we raise vaccination rates?",
+      lines: [
+        { en: "Measles spreads so easily that a person with measles could infect nine out of ten close contacts who are unvaccinated.", ko: "홍역은 너무 쉽게 퍼져서, 백신을 맞지 않은 가까운 접촉자 10명 중 9명을 감염시킬 수 있습니다." },
+        { en: "Someone who was unvaccinated would have a 90 percent chance of getting measles two hours later.", ko: "백신을 맞지 않은 사람은 두 시간이 지난 뒤에도 90% 확률로 홍역에 걸립니다." },
+        { en: "We need clear public messages that encourage parents to vaccinate their children.", ko: "부모들이 아이에게 백신을 맞추도록 이끄는 분명한 공공 메시지가 필요합니다." }
+      ]
+    },
+    {
+      q: "연방 이민 단속이 거센 반발과 두 건의 사망 총격으로 이어졌고, 국경순찰대 요원은 2급 살인 혐의로 기소됐습니다. 이민 단속 권한은 어떻게 견제해야 할까요?",
+      qEn: "The federal immigration crackdown sparked a backlash and two fatal shootings, and a Border Patrol agent has been charged with second-degree murder. How should immigration enforcement be held in check?",
+      lines: [
+        { en: "Federal agents should be held accountable when they use deadly force.", ko: "연방 요원이 치명적인 무력을 쓸 때에는 책임을 물어야 합니다." },
+        { en: "Two fatal shootings in Minneapolis intensified scrutiny of ICE operations.", ko: "미니애폴리스에서 일어난 두 건의 사망 총격은 ICE 작전에 대한 감시를 거세게 만들었습니다." },
+        { en: "A nationwide arrest warrant was issued for the Border Patrol agent charged with second-degree murder.", ko: "2급 살인으로 기소된 국경순찰대 요원에게는 전국 체포영장이 발부됐습니다." }
+      ]
+    },
+    {
+      q: "미국과 이스라엘의 이란 공격 뒤 호르무즈 해협이 위협받자, 트럼프 대통령은 석유를 받는 나라들이 그 통로를 돌봐야 한다고 말했습니다. 세계의 항로를 지키는 책임은 누구에게 있을까요?",
+      qEn: "After the U.S. and Israel attacked Iran, the Strait of Hormuz was threatened, and President Trump said the countries that receive oil must take care of that passage. Whose responsibility is it to protect the world's shipping routes?",
+      lines: [
+        { en: "The countries that receive oil through the Strait of Hormuz must help keep that passage safe.", ko: "호르무즈 해협을 통해 석유를 받는 나라들은 그 통로를 안전하게 지키는 데 함께해야 합니다." },
+        { en: "The fighting sent shockwaves through energy markets around the world.", ko: "그 전투는 전 세계 에너지 시장에 충격파를 보냈습니다." },
+        { en: "A lasting resolution remains elusive, so diplomatic efforts should continue.", ko: "항구적인 해결이 아직 요원하기 때문에 외교적 노력이 계속돼야 합니다." }
+      ]
+    },
+    {
+      q: "민주당은 중간선거에서 주지사 선거 6곳, 하원 선거구 48곳, 상원 의석 9석을 뒤집었습니다. 이 결과가 앞으로의 정책에 어떤 변화를 가져올까요?",
+      qEn: "Democrats flipped six governor's races, 48 House districts, and nine Senate seats in the midterm elections. What changes will this result bring to policy?",
+      lines: [
+        { en: "Voters sent a resounding message that they want lower costs and an end to corruption.", ko: "유권자들은 생활비를 낮추고 부패를 끝내라는 강력한 메시지를 보냈습니다." },
+        { en: "Democrats also flipped nine Senate seats, the most for the party in that chamber in some 70 years.", ko: "민주당은 상원 의석 9석도 뒤집었는데, 이는 70년 가까이 만에 이 의회에서 당이 거둔 최다 탈환입니다." },
+        { en: "Now we will see whether the new Congress can get things done on Capitol Hill.", ko: "이제 새 의회가 의회에서 실제로 일을 해낼 수 있을지 지켜볼 일입니다." }
+      ]
+    }
+  ]
 };
