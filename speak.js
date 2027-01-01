@@ -3,6 +3,53 @@
    앱은 window.CNN5_SPEAK[에피소드 날짜] 를 읽는다. 새 에피소드에 이 항목이 없으면 '말해 보기' 자리는 숨겨진다.
    data.js 는 build/make_data6.py 가 다시 만들므로 이 파일은 따로 둔다(빌드에 덮이지 않는다). */
 window.CNN5_SPEAK = {
+  "2027-01-01-1": [
+    {
+      q: "매일 스트릭과 단체 채팅으로 초연결 사회에 살면서도 외로움의 위기에 있다고 합니다. 늘 연락하지 않으면서 진짜로 연결되는 비결은 뭘까요?",
+      qEn: "We live in a hyper-connected society yet face a loneliness crisis. How can we stay truly connected without being in constant contact?",
+      lines: [
+        { en: "We can skip the small talk and dive right into a deeper conversation.", ko: "스몰토크를 건너뛰고 바로 깊은 대화로 들어갈 수 있습니다." },
+        { en: "Tiny gestures like sending an article or a reel can keep a relationship alive.", ko: "기사나 릴스를 보내는 작은 몸짓이 관계를 살려 둘 수 있습니다." },
+        { en: "Being in constant contact is not the same as being truly connected.", ko: "늘 연락하고 지내는 것과 진짜로 연결돼 있는 것은 다릅니다." }
+      ]
+    },
+    {
+      q: "애덤 그랜트는 삶의 관계를 함께 노는 '팔', 목표를 좇는 '동맹', 속을 나누는 '동반자'로 나눕니다. 지금 당신에게 가장 필요한 관계는 어느 쪽인가요?",
+      qEn: "Adam Grant divides our relationships into pals, allies, and companions. Which kind do you need most right now?",
+      lines: [
+        { en: "I think I have a lot of allies but very few real companions.", ko: "저는 동맹은 많은데 진짜 동반자는 거의 없는 것 같습니다." },
+        { en: "A pal is someone you simply have fun with, and that is enough.", ko: "팔은 그냥 함께 즐거운 사람이고, 그걸로 충분합니다." },
+        { en: "We often put too much pressure on one person to be everything to us.", ko: "우리는 종종 한 사람에게 모든 것이 되어 달라고 너무 큰 압력을 줍니다." }
+      ]
+    },
+    {
+      q: "누군가 속마음을 털어놓을 때 곧바로 자기 이야기로 돌려 버리는 '대화의 나르시시즘'이 위험 신호라고 합니다. 상대가 상처를 나눌 때 어떻게 반응하는 게 맞을까요?",
+      qEn: "Conversational narcissism is a red flag when someone opens up to you. How should you respond when they share something vulnerable?",
+      lines: [
+        { en: "I should ask whether they want a soapbox, a tissue box, or a toolbox.", ko: "상대가 연단이 필요한지, 티슈가 필요한지, 아니면 공구함이 필요한지 물어봐야 합니다." },
+        { en: "Instead of turning it to myself, I want to show an empathetic response.", ko: "이야기를 내 쪽으로 돌리지 않고 공감하는 반응을 보이고 싶습니다." },
+        { en: "Sometimes people just want a fun distraction, not a solution.", ko: "때로는 사람들이 해결책이 아니라 그냥 재미있는 기분 전환을 원합니다." }
+      ]
+    },
+    {
+      q: "잘 맞는 궁합은 예측하기 어렵지만 '안 맞을 사람'은 걸러 낼 수 있다고 합니다. 배우자나 친구를 고를 때 무엇을 가장 중요하게 보시나요?",
+      qEn: "Compatibility is hard to predict, but incompatibility is easier to spot. What matters most to you when choosing a partner or a friend?",
+      lines: [
+        { en: "I think what is truly unacceptable in a partner is a pretty short list.", ko: "제 생각에는 파트너에게 정말 받아들일 수 없는 것들은 꽤 짧은 목록입니다." },
+        { en: "We can screen out people who do not share our common values.", ko: "공통된 가치관이 없는 사람들은 미리 걸러 낼 수 있습니다." },
+        { en: "Thinking of my friends, everyone is really different, and I like that.", ko: "제 친구들을 떠올리면 다들 정말 다르고, 저는 그게 좋습니다." }
+      ]
+    },
+    {
+      q: "명절에 정치 때문에 가족 식탁이 얼어붙기 쉽습니다. 애덤 그랜트는 '정치인이 아닌 사람 중 누구를 대통령으로?'라는 게임을 권합니다. 당신의 가족과 친구는 무엇을 함께하면 가까워질까요?",
+      qEn: "Politics often freezes the holiday dinner table. Adam Grant suggests a game: who would you elect president if it could be anyone? What brings your family or friends closer?",
+      lines: [
+        { en: "We should spend time with family a little more like we would with friends.", ko: "가족과 보내는 시간을 친구와 보낼 때처럼 좀 더 꾸려 보면 좋겠습니다." },
+        { en: "Finding shared role models can give us a good foundation for the future.", ko: "함께 우러러볼 롤모델을 찾으면 앞으로의 좋은 바탕이 됩니다." },
+        { en: "Even when we disagree, we can find some common ground.", ko: "의견이 다르더라도 우리는 공통점을 찾을 수 있습니다." }
+      ]
+    }
+  ],
   "2026-12-15-3": [
     {
       q: "연방 요원이 시민 총격 사망으로 주 검찰에 기소됐습니다. 연방 요원의 직무 행위를 주 법원이 심판하는 것, 어떻게 보시나요?",
